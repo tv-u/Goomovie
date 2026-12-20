@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-gg-bg: #080b10;
+  --color-gg-surface: #101720;
+  --color-gg-card: #171f2a;
+  --color-gg-accent: #00a8e1;
+  --color-gg-accent-hover: #0092c4;
+  --color-gg-lime: #b8f35a;
+  --color-gg-muted: #a7b0bd;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00a8e1;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom thin horizontal scrollbar for OTT rails */
+.cinema-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 176, 189, 0.28) transparent;
+}
+.cinema-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+.cinema-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cinema-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(167, 176, 189, 0.28);
+  border-radius: 9999px;
+}
+
+/* Top 10 OTT ranking numeral outline */
+.top10-numeral {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: rgba(8, 11, 16, 0.88);
+  -webkit-text-stroke: 2.5px rgba(167, 176, 189, 0.72);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+html:not(.dark) .top10-numeral {
+  color: rgba(255, 255, 255, 0.9);
+  -webkit-text-stroke: 2.5px rgba(16, 23, 32, 0.6);
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

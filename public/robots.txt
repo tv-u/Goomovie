@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /search
+
+Sitemap: https://googoo-movies.example/sitemap-index.xml
+Sitemap: https://googoo-movies.example/sitemap.xml

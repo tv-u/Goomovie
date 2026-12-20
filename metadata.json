@@ -1,0 +1,6 @@
+{
+  "name": "GOOGOO MOVIES",
+  "description": "Cinematic entertainment discovery and streaming hub powered by TMDB metadata and frameXTV playback with watch history, My List, and secure player controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
