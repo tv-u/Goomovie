@@ -16,12 +16,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Sync TMDB catalog
+      - name: Sync TMDB catalog (when API key is configured)
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           SITE_URL: ${{ vars.SITE_URL || 'https://tv-u.github.io/Goomovie' }}
         run: |
-          node scripts/sync-tmdb.mjs
+          if [ -n "$TMDB_API_KEY" ]; then
+            node scripts/sync-tmdb.mjs
+          else
+            echo "TMDB_API_KEY secret not set — skipping live TMDB sync and refreshing sitemaps from existing catalog."
+          fi
           node scripts/validate-catalog.mjs
           node scripts/generate-sitemap.mjs
       - name: Commit updated catalog

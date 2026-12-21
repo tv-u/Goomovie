@@ -9,23 +9,31 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
+
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-          fi
-      - run: npm run lint
-      - run: node scripts/validate-catalog.mjs
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Validate catalog
+        run: node scripts/validate-catalog.mjs
+
       - name: Verify GitHub Pages subpath build
         env:
           GITHUB_PAGES: 'true'
           VITE_BASE_PATH: '/Goomovie/'
           VITE_STATIC_HOST: 'true'
           SITE_URL: 'https://tv-u.github.io/Goomovie'
-        run: npm run build
+        run: |
+          npm run build
+          test -f dist/index.html
+          test -f dist/404.html
+          grep -q '/Goomovie/assets/' dist/index.html
