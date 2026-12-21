@@ -51,7 +51,7 @@ export function CollectionsPage({
                 src={featured?.backdrop || featured?.poster || HERO_BACKDROP}
                 alt={ind.label}
                 referrerPolicy="no-referrer"
-                loading="lazy"
+                loading="eager"
                 className="absolute inset-0 h-full w-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/65 to-[#8758FF]/10" />

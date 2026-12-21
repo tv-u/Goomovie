@@ -56,7 +56,7 @@ function PromoBannerCard({
         src={bgImage}
         alt={`${banner.title} spotlight`}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
       />
