@@ -1,1084 +1,703 @@
 [
   {
     "id": "693134",
-    "slug": "dune-part-two",
+    "slug": "693134-dune-part-two-2024",
     "permalink": "/movie/693134-dune-part-two-2024",
     "title": "Dune: Part Two",
     "mediaType": "movie",
     "category": "movie",
     "year": 2024,
-    "rating": 8.2,
-    "genres": [
-      "Sci-Fi",
-      "Adventure",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt15239678/img"
   },
   {
     "id": "157336",
-    "slug": "interstellar",
+    "slug": "157336-interstellar-2014",
     "permalink": "/movie/157336-interstellar-2014",
     "title": "Interstellar",
     "mediaType": "movie",
     "category": "movie",
     "year": 2014,
-    "rating": 8.4,
-    "genres": [
-      "Sci-Fi",
-      "Adventure",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0816692/img"
   },
   {
     "id": "550",
-    "slug": "fight-club",
+    "slug": "550-fight-club-1999",
     "permalink": "/movie/550-fight-club-1999",
     "title": "Fight Club",
     "mediaType": "movie",
     "category": "movie",
     "year": 1999,
-    "rating": 8.4,
-    "genres": [
-      "Drama",
-      "Thriller"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "1399",
-    "slug": "game-of-thrones",
-    "permalink": "/tv/1399-game-of-thrones-2011",
-    "title": "Game of Thrones",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2011,
-    "rating": 8.5,
-    "genres": [
-      "Fantasy",
-      "Drama",
-      "Action & Adventure"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "1396",
-    "slug": "breaking-bad",
-    "permalink": "/tv/1396-breaking-bad-2008",
-    "title": "Breaking Bad",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2008,
-    "rating": 8.9,
-    "genres": [
-      "Drama",
-      "Crime",
-      "Thriller"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "85937",
-    "slug": "demon-slayer",
-    "permalink": "/anime/85937-demon-slayer-2019",
-    "title": "Demon Slayer: Kimetsu no Yaiba",
-    "mediaType": "tv",
-    "category": "anime",
-    "year": 2019,
-    "rating": 8.7,
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Fantasy"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "106379",
-    "slug": "fallout",
-    "permalink": "/tv/106379-fallout-2024",
-    "title": "Fallout",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2024,
-    "rating": 8.3,
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Action & Adventure",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "126308",
-    "slug": "shogun",
-    "permalink": "/tv/126308-shogun-2024",
-    "title": "Shōgun",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2024,
-    "rating": 8.5,
-    "genres": [
-      "Drama",
-      "History",
-      "War & Politics"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Japanese",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0137523/img"
   },
   {
     "id": "533535",
-    "slug": "deadpool-and-wolverine",
+    "slug": "533535-deadpool-and-wolverine-2024",
     "permalink": "/movie/533535-deadpool-and-wolverine-2024",
     "title": "Deadpool & Wolverine",
     "mediaType": "movie",
     "category": "movie",
     "year": 2024,
-    "rating": 7.7,
-    "genres": [
-      "Action",
-      "Comedy",
-      "Sci-Fi"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt6263850/img"
   },
   {
     "id": "558449",
-    "slug": "gladiator-ii",
+    "slug": "558449-gladiator-ii-2024",
     "permalink": "/movie/558449-gladiator-ii-2024",
     "title": "Gladiator II",
     "mediaType": "movie",
     "category": "movie",
     "year": 2024,
-    "rating": 6.8,
-    "genres": [
-      "Action",
-      "Adventure",
-      "History"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "94605",
-    "slug": "arcane",
-    "permalink": "/tv/94605-arcane-2021",
-    "title": "Arcane",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2021,
-    "rating": 8.7,
-    "genres": [
-      "Animation",
-      "Sci-Fi & Fantasy",
-      "Action & Adventure"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt9218128/img"
   },
   {
     "id": "872585",
-    "slug": "oppenheimer",
+    "slug": "872585-oppenheimer-2023",
     "permalink": "/movie/872585-oppenheimer-2023",
     "title": "Oppenheimer",
     "mediaType": "movie",
     "category": "movie",
     "year": 2023,
-    "rating": 8.1,
-    "genres": [
-      "Drama",
-      "History"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "100088",
-    "slug": "the-last-of-us",
-    "permalink": "/tv/100088-the-last-of-us-2023",
-    "title": "The Last of Us",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2023,
-    "rating": 8.6,
-    "genres": [
-      "Drama",
-      "Action & Adventure"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "94997",
-    "slug": "house-of-the-dragon",
-    "permalink": "/tv/94997-house-of-the-dragon-2022",
-    "title": "House of the Dragon",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2022,
-    "rating": 8.4,
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Drama",
-      "Action & Adventure"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt15398776/img"
   },
   {
     "id": "579974",
-    "slug": "rrr",
+    "slug": "579974-rrr-2022",
     "permalink": "/movie/579974-rrr-2022",
     "title": "RRR",
     "mediaType": "movie",
     "category": "movie",
     "year": 2022,
-    "rating": 7.8,
-    "genres": [
-      "Action",
-      "Drama",
-      "History"
-    ],
-    "country": "IN",
-    "language": "TE",
     "audioTags": [
       "Hindi",
       "English",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt8178634/img"
   },
   {
     "id": "360814",
-    "slug": "dangal",
+    "slug": "360814-dangal-2016",
     "permalink": "/movie/360814-dangal-2016",
     "title": "Dangal",
     "mediaType": "movie",
     "category": "movie",
     "year": 2016,
-    "rating": 7.9,
-    "genres": [
-      "Drama",
-      "History",
-      "Action"
-    ],
-    "country": "IN",
-    "language": "HI",
     "audioTags": [
       "Hindi",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt5074352/img"
   },
   {
     "id": "20453",
-    "slug": "3-idiots",
+    "slug": "20453-3-idiots-2009",
     "permalink": "/movie/20453-3-idiots-2009",
     "title": "3 Idiots",
     "mediaType": "movie",
     "category": "movie",
     "year": 2009,
-    "rating": 8,
-    "genres": [
-      "Comedy",
-      "Drama"
-    ],
-    "country": "IN",
-    "language": "HI",
     "audioTags": [
       "Hindi",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt1187043/img"
   },
   {
     "id": "256040",
-    "slug": "baahubali-the-beginning",
+    "slug": "256040-baahubali-the-beginning-2015",
     "permalink": "/movie/256040-baahubali-the-beginning-2015",
     "title": "Baahubali: The Beginning",
     "mediaType": "movie",
     "category": "movie",
     "year": 2015,
-    "rating": 7.5,
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ],
-    "country": "IN",
-    "language": "TE",
     "audioTags": [
       "Hindi",
       "English",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt2631186/img"
   },
   {
     "id": "19404",
-    "slug": "dilwale-dulhania-le-jayenge",
+    "slug": "19404-dilwale-dulhania-le-jayenge-1995",
     "permalink": "/movie/19404-dilwale-dulhania-le-jayenge-1995",
     "title": "Dilwale Dulhania Le Jayenge",
     "mediaType": "movie",
     "category": "movie",
     "year": 1995,
-    "rating": 8.5,
-    "genres": [
-      "Comedy",
-      "Drama",
-      "Romance"
-    ],
-    "country": "IN",
-    "language": "HI",
     "audioTags": [
       "Hindi",
       "English"
     ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "93405",
-    "slug": "squid-game",
-    "permalink": "/tv/93405-squid-game-2021",
-    "title": "Squid Game",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2021,
-    "rating": 7.9,
-    "genres": [
-      "Action & Adventure",
-      "Mystery",
-      "Drama",
-      "Thriller"
-    ],
-    "country": "KR",
-    "language": "KO",
-    "audioTags": [
-      "Korean",
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0112870/img"
   },
   {
     "id": "496243",
-    "slug": "parasite",
+    "slug": "496243-parasite-2019",
     "permalink": "/movie/496243-parasite-2019",
     "title": "Parasite",
     "mediaType": "movie",
     "category": "movie",
     "year": 2019,
-    "rating": 8.5,
-    "genres": [
-      "Drama",
-      "Thriller",
-      "Comedy"
-    ],
-    "country": "KR",
-    "language": "KO",
     "audioTags": [
       "Korean",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt6751668/img"
   },
   {
     "id": "396535",
-    "slug": "train-to-busan",
+    "slug": "396535-train-to-busan-2016",
     "permalink": "/movie/396535-train-to-busan-2016",
     "title": "Train to Busan",
     "mediaType": "movie",
     "category": "movie",
     "year": 2016,
-    "rating": 7.8,
-    "genres": [
-      "Action",
-      "Horror",
-      "Thriller"
-    ],
-    "country": "KR",
-    "language": "KO",
     "audioTags": [
       "Korean",
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt5700672/img"
   },
   {
     "id": "670",
-    "slug": "oldboy",
+    "slug": "670-oldboy-2003",
     "permalink": "/movie/670-oldboy-2003",
     "title": "Oldboy",
     "mediaType": "movie",
     "category": "movie",
     "year": 2003,
-    "rating": 8.3,
-    "genres": [
-      "Drama",
-      "Thriller",
-      "Mystery",
-      "Action"
-    ],
-    "country": "KR",
-    "language": "KO",
     "audioTags": [
       "Korean",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0364569/img"
   },
   {
     "id": "27205",
-    "slug": "inception",
+    "slug": "27205-inception-2010",
     "permalink": "/movie/27205-inception-2010",
     "title": "Inception",
     "mediaType": "movie",
     "category": "movie",
     "year": 2010,
-    "rating": 8.4,
-    "genres": [
-      "Action",
-      "Sci-Fi",
-      "Thriller"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt1375666/img"
   },
   {
     "id": "155",
-    "slug": "the-dark-knight",
+    "slug": "155-the-dark-knight-2008",
     "permalink": "/movie/155-the-dark-knight-2008",
     "title": "The Dark Knight",
     "mediaType": "movie",
     "category": "movie",
     "year": 2008,
-    "rating": 8.5,
-    "genres": [
-      "Action",
-      "Crime",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0468569/img"
   },
   {
     "id": "438631",
-    "slug": "dune",
+    "slug": "438631-dune-2021",
     "permalink": "/movie/438631-dune-2021",
     "title": "Dune",
     "mediaType": "movie",
     "category": "movie",
     "year": 2021,
-    "rating": 7.8,
-    "genres": [
-      "Sci-Fi",
-      "Adventure",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt1160419/img"
   },
   {
     "id": "603",
-    "slug": "the-matrix",
+    "slug": "603-the-matrix-1999",
     "permalink": "/movie/603-the-matrix-1999",
     "title": "The Matrix",
     "mediaType": "movie",
     "category": "movie",
     "year": 1999,
-    "rating": 8.2,
-    "genres": [
-      "Action",
-      "Sci-Fi"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0133093/img"
   },
   {
     "id": "238",
-    "slug": "the-godfather",
+    "slug": "238-the-godfather-1972",
     "permalink": "/movie/238-the-godfather-1972",
     "title": "The Godfather",
     "mediaType": "movie",
     "category": "movie",
     "year": 1972,
-    "rating": 8.7,
-    "genres": [
-      "Drama",
-      "Crime"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0068646/img"
   },
   {
     "id": "680",
-    "slug": "pulp-fiction",
+    "slug": "680-pulp-fiction-1994",
     "permalink": "/movie/680-pulp-fiction-1994",
     "title": "Pulp Fiction",
     "mediaType": "movie",
     "category": "movie",
     "year": 1994,
-    "rating": 8.5,
-    "genres": [
-      "Thriller",
-      "Crime",
-      "Comedy"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0110912/img"
   },
   {
     "id": "424",
-    "slug": "schindlers-list",
+    "slug": "424-schindlers-list-1993",
     "permalink": "/movie/424-schindlers-list-1993",
     "title": "Schindler's List",
     "mediaType": "movie",
     "category": "movie",
     "year": 1993,
-    "rating": 8.6,
-    "genres": [
-      "Drama",
-      "History",
-      "War"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0108052/img"
   },
   {
     "id": "244786",
-    "slug": "whiplash",
+    "slug": "244786-whiplash-2014",
     "permalink": "/movie/244786-whiplash-2014",
     "title": "Whiplash",
     "mediaType": "movie",
     "category": "movie",
     "year": 2014,
-    "rating": 8.4,
-    "genres": [
-      "Drama",
-      "Music"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt2582802/img"
   },
   {
     "id": "313369",
-    "slug": "la-la-land",
+    "slug": "313369-la-la-land-2016",
     "permalink": "/movie/313369-la-la-land-2016",
     "title": "La La Land",
     "mediaType": "movie",
     "category": "movie",
     "year": 2016,
-    "rating": 7.9,
-    "genres": [
-      "Comedy",
-      "Drama",
-      "Romance",
-      "Music"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt3783958/img"
   },
   {
     "id": "424694",
-    "slug": "bohemian-rhapsody",
+    "slug": "424694-bohemian-rhapsody-2018",
     "permalink": "/movie/424694-bohemian-rhapsody-2018",
     "title": "Bohemian Rhapsody",
     "mediaType": "movie",
     "category": "movie",
     "year": 2018,
-    "rating": 8,
-    "genres": [
-      "Music",
-      "Drama",
-      "History"
-    ],
-    "country": "GB",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt1727824/img"
   },
   {
     "id": "515042",
-    "slug": "free-solo",
+    "slug": "515042-free-solo-2018",
     "permalink": "/movie/515042-free-solo-2018",
     "title": "Free Solo",
     "mediaType": "movie",
     "category": "movie",
     "year": 2018,
-    "rating": 7.9,
-    "genres": [
-      "Documentary",
-      "Adventure"
-    ],
-    "country": "US",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt7775622/img"
   },
   {
     "id": "682110",
-    "slug": "my-octopus-teacher",
+    "slug": "682110-my-octopus-teacher-2020",
     "permalink": "/movie/682110-my-octopus-teacher-2020",
     "title": "My Octopus Teacher",
     "mediaType": "movie",
     "category": "movie",
     "year": 2020,
-    "rating": 8.2,
-    "genres": [
-      "Documentary"
-    ],
-    "country": "ZA",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "87108",
-    "slug": "chernobyl",
-    "permalink": "/tv/87108-chernobyl-2019",
-    "title": "Chernobyl",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2019,
-    "rating": 8.7,
-    "genres": [
-      "Drama",
-      "History"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "129",
-    "slug": "spirited-away",
-    "permalink": "/anime/129-spirited-away-2001",
-    "title": "Spirited Away",
-    "mediaType": "movie",
-    "category": "anime",
-    "year": 2001,
-    "rating": 8.5,
-    "genres": [
-      "Animation",
-      "Fantasy",
-      "Family"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "372058",
-    "slug": "your-name",
-    "permalink": "/anime/372058-your-name-2016",
-    "title": "Your Name.",
-    "mediaType": "movie",
-    "category": "anime",
-    "year": 2016,
-    "rating": 8.5,
-    "genres": [
-      "Animation",
-      "Romance",
-      "Drama"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "37854",
-    "slug": "one-piece",
-    "permalink": "/anime/37854-one-piece-1999",
-    "title": "One Piece",
-    "mediaType": "tv",
-    "category": "anime",
-    "year": 1999,
-    "rating": 8.7,
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Comedy"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "1429",
-    "slug": "attack-on-titan",
-    "permalink": "/anime/1429-attack-on-titan-2013",
-    "title": "Attack on Titan",
-    "mediaType": "tv",
-    "category": "anime",
-    "year": 2013,
-    "rating": 8.7,
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "95479",
-    "slug": "jujutsu-kaisen",
-    "permalink": "/anime/95479-jujutsu-kaisen-2020",
-    "title": "Jujutsu Kaisen",
-    "mediaType": "tv",
-    "category": "anime",
-    "year": 2020,
-    "rating": 8.6,
-    "genres": [
-      "Animation",
-      "Action & Adventure",
-      "Sci-Fi & Fantasy"
-    ],
-    "country": "JP",
-    "language": "JA",
-    "audioTags": [
-      "Japanese",
-      "English",
-      "Hindi"
-    ],
-    "updatedAt": "2026-12-20"
-  },
-  {
-    "id": "66732",
-    "slug": "stranger-things",
-    "permalink": "/tv/66732-stranger-things-2016",
-    "title": "Stranger Things",
-    "mediaType": "tv",
-    "category": "tv",
-    "year": 2016,
-    "rating": 8.6,
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Mystery",
-      "Drama"
-    ],
-    "country": "US",
-    "language": "EN",
-    "audioTags": [
-      "English",
-      "Hindi",
-      "Multi-Audio"
-    ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt12888462/img"
   },
   {
     "id": "205596",
-    "slug": "the-imitation-game",
+    "slug": "205596-the-imitation-game-2014",
     "permalink": "/movie/205596-the-imitation-game-2014",
     "title": "The Imitation Game",
     "mediaType": "movie",
     "category": "movie",
     "year": 2014,
-    "rating": 8,
-    "genres": [
-      "History",
-      "Drama",
-      "Thriller"
-    ],
-    "country": "GB",
-    "language": "EN",
     "audioTags": [
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt2084970/img"
   },
   {
     "id": "194",
-    "slug": "amelie",
+    "slug": "194-amelie-2001",
     "permalink": "/movie/194-amelie-2001",
     "title": "Amélie",
     "mediaType": "movie",
     "category": "movie",
     "year": 2001,
-    "rating": 7.9,
-    "genres": [
-      "Comedy",
-      "Romance"
-    ],
-    "country": "FR",
-    "language": "FR",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0211915/img"
   },
   {
     "id": "77338",
-    "slug": "the-intouchables",
+    "slug": "77338-the-intouchables-2011",
     "permalink": "/movie/77338-the-intouchables-2011",
     "title": "The Intouchables",
     "mediaType": "movie",
     "category": "movie",
     "year": 2011,
-    "rating": 8.3,
-    "genres": [
-      "Drama",
-      "Comedy"
-    ],
-    "country": "FR",
-    "language": "FR",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt1675434/img"
   },
   {
     "id": "1417",
-    "slug": "pans-labyrinth",
+    "slug": "1417-pans-labyrinth-2006",
     "permalink": "/movie/1417-pans-labyrinth-2006",
     "title": "Pan's Labyrinth",
     "mediaType": "movie",
     "category": "movie",
     "year": 2006,
-    "rating": 7.8,
-    "genres": [
-      "Fantasy",
-      "Drama",
-      "War"
-    ],
-    "country": "ES",
-    "language": "ES",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0457430/img"
   },
   {
     "id": "598",
-    "slug": "city-of-god",
+    "slug": "598-city-of-god-2002",
     "permalink": "/movie/598-city-of-god-2002",
     "title": "City of God",
     "mediaType": "movie",
     "category": "movie",
     "year": 2002,
-    "rating": 8.4,
-    "genres": [
-      "Drama",
-      "Crime"
-    ],
-    "country": "BR",
-    "language": "PT",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0317248/img"
   },
   {
     "id": "146",
-    "slug": "crouching-tiger-hidden-dragon",
+    "slug": "146-crouching-tiger-hidden-dragon-2000",
     "permalink": "/movie/146-crouching-tiger-hidden-dragon-2000",
     "title": "Crouching Tiger, Hidden Dragon",
     "mediaType": "movie",
     "category": "movie",
     "year": 2000,
-    "rating": 7.4,
-    "genres": [
-      "Adventure",
-      "Drama",
-      "Action",
-      "Romance"
-    ],
-    "country": "CN",
-    "language": "ZH",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0190332/img"
   },
   {
     "id": "843",
-    "slug": "in-the-mood-for-love",
+    "slug": "843-in-the-mood-for-love-2000",
     "permalink": "/movie/843-in-the-mood-for-love-2000",
     "title": "In the Mood for Love",
     "mediaType": "movie",
     "category": "movie",
     "year": 2000,
-    "rating": 8.1,
-    "genres": [
-      "Drama",
-      "Romance"
-    ],
-    "country": "HK",
-    "language": "ZH",
     "audioTags": [
       "Multi-Audio",
       "English"
     ],
-    "updatedAt": "2026-12-20"
+    "poster": "https://images.metahub.space/poster/medium/tt0118694/img"
+  },
+  {
+    "id": "1399",
+    "slug": "1399-game-of-thrones-2011",
+    "permalink": "/tv/1399-game-of-thrones-2011",
+    "title": "Game of Thrones",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2011,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt0944947/img"
+  },
+  {
+    "id": "1396",
+    "slug": "1396-breaking-bad-2008",
+    "permalink": "/tv/1396-breaking-bad-2008",
+    "title": "Breaking Bad",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2008,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt0903747/img"
+  },
+  {
+    "id": "106379",
+    "slug": "106379-fallout-2024",
+    "permalink": "/tv/106379-fallout-2024",
+    "title": "Fallout",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt12637874/img"
+  },
+  {
+    "id": "126308",
+    "slug": "126308-shogun-2024",
+    "permalink": "/tv/126308-shogun-2024",
+    "title": "Shōgun",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "audioTags": [
+      "English",
+      "Japanese",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt2788316/img"
+  },
+  {
+    "id": "94605",
+    "slug": "94605-arcane-2021",
+    "permalink": "/tv/94605-arcane-2021",
+    "title": "Arcane",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt11126994/img"
+  },
+  {
+    "id": "100088",
+    "slug": "100088-the-last-of-us-2023",
+    "permalink": "/tv/100088-the-last-of-us-2023",
+    "title": "The Last of Us",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2023,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt3581920/img"
+  },
+  {
+    "id": "94997",
+    "slug": "94997-house-of-the-dragon-2022",
+    "permalink": "/tv/94997-house-of-the-dragon-2022",
+    "title": "House of the Dragon",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2022,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt11198330/img"
+  },
+  {
+    "id": "93405",
+    "slug": "93405-squid-game-2021",
+    "permalink": "/tv/93405-squid-game-2021",
+    "title": "Squid Game",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "audioTags": [
+      "Korean",
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt10919420/img"
+  },
+  {
+    "id": "87108",
+    "slug": "87108-chernobyl-2019",
+    "permalink": "/tv/87108-chernobyl-2019",
+    "title": "Chernobyl",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2019,
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt7366338/img"
+  },
+  {
+    "id": "66732",
+    "slug": "66732-stranger-things-2016",
+    "permalink": "/tv/66732-stranger-things-2016",
+    "title": "Stranger Things",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2016,
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt4574334/img"
+  },
+  {
+    "id": "85937",
+    "slug": "85937-demon-slayer-2019",
+    "permalink": "/anime/85937-demon-slayer-2019",
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 2019,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt9335498/img"
+  },
+  {
+    "id": "129",
+    "slug": "129-spirited-away-2001",
+    "permalink": "/anime/129-spirited-away-2001",
+    "title": "Spirited Away",
+    "mediaType": "movie",
+    "category": "anime",
+    "year": 2001,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt0245429/img"
+  },
+  {
+    "id": "372058",
+    "slug": "372058-your-name-2016",
+    "permalink": "/anime/372058-your-name-2016",
+    "title": "Your Name.",
+    "mediaType": "movie",
+    "category": "anime",
+    "year": 2016,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt5311514/img"
+  },
+  {
+    "id": "37854",
+    "slug": "37854-one-piece-1999",
+    "permalink": "/anime/37854-one-piece-1999",
+    "title": "One Piece",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 1999,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt0388629/img"
+  },
+  {
+    "id": "1429",
+    "slug": "1429-attack-on-titan-2013",
+    "permalink": "/anime/1429-attack-on-titan-2013",
+    "title": "Attack on Titan",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 2013,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt2560140/img"
+  },
+  {
+    "id": "95479",
+    "slug": "95479-jujutsu-kaisen-2020",
+    "permalink": "/anime/95479-jujutsu-kaisen-2020",
+    "title": "Jujutsu Kaisen",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 2020,
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://images.metahub.space/poster/medium/tt12343534/img"
   }
 ]

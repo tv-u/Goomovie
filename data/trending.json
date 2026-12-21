@@ -1,0 +1,609 @@
+[
+  {
+    "id": "693134",
+    "slug": "dune-part-two",
+    "permalink": "/movie/693134-dune-part-two-2024",
+    "title": "Dune: Part Two",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2024,
+    "rating": 8.2,
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+    "canonicalSlug": "693134-dune-part-two-2024"
+  },
+  {
+    "id": "533535",
+    "slug": "deadpool-and-wolverine",
+    "permalink": "/movie/533535-deadpool-and-wolverine-2024",
+    "title": "Deadpool & Wolverine",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2024,
+    "rating": 7.7,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Sci-Fi"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt6263850/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt6263850/img",
+    "canonicalSlug": "533535-deadpool-and-wolverine-2024"
+  },
+  {
+    "id": "558449",
+    "slug": "gladiator-ii",
+    "permalink": "/movie/558449-gladiator-ii-2024",
+    "title": "Gladiator II",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2024,
+    "rating": 6.8,
+    "genres": [
+      "Action",
+      "Adventure",
+      "History"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt9218128/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt9218128/img",
+    "canonicalSlug": "558449-gladiator-ii-2024"
+  },
+  {
+    "id": "106379",
+    "slug": "fallout",
+    "permalink": "/tv/106379-fallout-2024",
+    "title": "Fallout",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "rating": 8.3,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt12637874/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt12637874/img",
+    "canonicalSlug": "106379-fallout-2024"
+  },
+  {
+    "id": "126308",
+    "slug": "shogun",
+    "permalink": "/tv/126308-shogun-2024",
+    "title": "Shōgun",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "rating": 8.5,
+    "genres": [
+      "Drama",
+      "History",
+      "War & Politics"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Japanese",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt2788316/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt2788316/img",
+    "canonicalSlug": "126308-shogun-2024"
+  },
+  {
+    "id": "872585",
+    "slug": "oppenheimer",
+    "permalink": "/movie/872585-oppenheimer-2023",
+    "title": "Oppenheimer",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2023,
+    "rating": 8.1,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+    "canonicalSlug": "872585-oppenheimer-2023"
+  },
+  {
+    "id": "100088",
+    "slug": "the-last-of-us",
+    "permalink": "/tv/100088-the-last-of-us-2023",
+    "title": "The Last of Us",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2023,
+    "rating": 8.6,
+    "genres": [
+      "Drama",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt3581920/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt3581920/img",
+    "canonicalSlug": "100088-the-last-of-us-2023"
+  },
+  {
+    "id": "579974",
+    "slug": "rrr",
+    "permalink": "/movie/579974-rrr-2022",
+    "title": "RRR",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2022,
+    "rating": 7.8,
+    "genres": [
+      "Action",
+      "Drama",
+      "History"
+    ],
+    "country": "IN",
+    "language": "TE",
+    "audioTags": [
+      "Hindi",
+      "English",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt8178634/img",
+    "canonicalSlug": "579974-rrr-2022"
+  },
+  {
+    "id": "94997",
+    "slug": "house-of-the-dragon",
+    "permalink": "/tv/94997-house-of-the-dragon-2022",
+    "title": "House of the Dragon",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2022,
+    "rating": 8.4,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt11198330/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt11198330/img",
+    "canonicalSlug": "94997-house-of-the-dragon-2022"
+  },
+  {
+    "id": "438631",
+    "slug": "dune",
+    "permalink": "/movie/438631-dune-2021",
+    "title": "Dune",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2021,
+    "rating": 7.8,
+    "genres": [
+      "Sci-Fi",
+      "Adventure",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt1160419/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt1160419/img",
+    "canonicalSlug": "438631-dune-2021"
+  },
+  {
+    "id": "94605",
+    "slug": "arcane",
+    "permalink": "/tv/94605-arcane-2021",
+    "title": "Arcane",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "rating": 8.7,
+    "genres": [
+      "Animation",
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt11126994/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt11126994/img",
+    "canonicalSlug": "94605-arcane-2021"
+  },
+  {
+    "id": "93405",
+    "slug": "squid-game",
+    "permalink": "/tv/93405-squid-game-2021",
+    "title": "Squid Game",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "rating": 7.9,
+    "genres": [
+      "Action & Adventure",
+      "Mystery",
+      "Drama",
+      "Thriller"
+    ],
+    "country": "KR",
+    "language": "KO",
+    "audioTags": [
+      "Korean",
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+    "canonicalSlug": "93405-squid-game-2021"
+  },
+  {
+    "id": "682110",
+    "slug": "my-octopus-teacher",
+    "permalink": "/movie/682110-my-octopus-teacher-2020",
+    "title": "My Octopus Teacher",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2020,
+    "rating": 8.2,
+    "genres": [
+      "Documentary"
+    ],
+    "country": "ZA",
+    "language": "EN",
+    "audioTags": [
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+    "canonicalSlug": "682110-my-octopus-teacher-2020"
+  },
+  {
+    "id": "95479",
+    "slug": "jujutsu-kaisen",
+    "permalink": "/anime/95479-jujutsu-kaisen-2020",
+    "title": "Jujutsu Kaisen",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 2020,
+    "rating": 8.6,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "country": "JP",
+    "language": "JA",
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt12343534/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt12343534/img",
+    "canonicalSlug": "95479-jujutsu-kaisen-2020"
+  },
+  {
+    "id": "496243",
+    "slug": "parasite",
+    "permalink": "/movie/496243-parasite-2019",
+    "title": "Parasite",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2019,
+    "rating": 8.5,
+    "genres": [
+      "Drama",
+      "Thriller",
+      "Comedy"
+    ],
+    "country": "KR",
+    "language": "KO",
+    "audioTags": [
+      "Korean",
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+    "canonicalSlug": "496243-parasite-2019"
+  },
+  {
+    "id": "87108",
+    "slug": "chernobyl",
+    "permalink": "/tv/87108-chernobyl-2019",
+    "title": "Chernobyl",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2019,
+    "rating": 8.7,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt7366338/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt7366338/img",
+    "canonicalSlug": "87108-chernobyl-2019"
+  },
+  {
+    "id": "85937",
+    "slug": "demon-slayer",
+    "permalink": "/anime/85937-demon-slayer-2019",
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "mediaType": "tv",
+    "category": "anime",
+    "year": 2019,
+    "rating": 8.7,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Fantasy"
+    ],
+    "country": "JP",
+    "language": "JA",
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt9335498/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt9335498/img",
+    "canonicalSlug": "85937-demon-slayer-2019"
+  },
+  {
+    "id": "424694",
+    "slug": "bohemian-rhapsody",
+    "permalink": "/movie/424694-bohemian-rhapsody-2018",
+    "title": "Bohemian Rhapsody",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2018,
+    "rating": 8,
+    "genres": [
+      "Music",
+      "Drama",
+      "History"
+    ],
+    "country": "GB",
+    "language": "EN",
+    "audioTags": [
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt1727824/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt1727824/img",
+    "canonicalSlug": "424694-bohemian-rhapsody-2018"
+  },
+  {
+    "id": "515042",
+    "slug": "free-solo",
+    "permalink": "/movie/515042-free-solo-2018",
+    "title": "Free Solo",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2018,
+    "rating": 7.9,
+    "genres": [
+      "Documentary",
+      "Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt7775622/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt7775622/img",
+    "canonicalSlug": "515042-free-solo-2018"
+  },
+  {
+    "id": "360814",
+    "slug": "dangal",
+    "permalink": "/movie/360814-dangal-2016",
+    "title": "Dangal",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2016,
+    "rating": 7.9,
+    "genres": [
+      "Drama",
+      "History",
+      "Action"
+    ],
+    "country": "IN",
+    "language": "HI",
+    "audioTags": [
+      "Hindi",
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt5074352/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt5074352/img",
+    "canonicalSlug": "360814-dangal-2016"
+  },
+  {
+    "id": "396535",
+    "slug": "train-to-busan",
+    "permalink": "/movie/396535-train-to-busan-2016",
+    "title": "Train to Busan",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2016,
+    "rating": 7.8,
+    "genres": [
+      "Action",
+      "Horror",
+      "Thriller"
+    ],
+    "country": "KR",
+    "language": "KO",
+    "audioTags": [
+      "Korean",
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt5700672/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt5700672/img",
+    "canonicalSlug": "396535-train-to-busan-2016"
+  },
+  {
+    "id": "313369",
+    "slug": "la-la-land",
+    "permalink": "/movie/313369-la-la-land-2016",
+    "title": "La La Land",
+    "mediaType": "movie",
+    "category": "movie",
+    "year": 2016,
+    "rating": 7.9,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance",
+      "Music"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt3783958/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt3783958/img",
+    "canonicalSlug": "313369-la-la-land-2016"
+  },
+  {
+    "id": "66732",
+    "slug": "stranger-things",
+    "permalink": "/tv/66732-stranger-things-2016",
+    "title": "Stranger Things",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2016,
+    "rating": 8.6,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Mystery",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt4574334/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt4574334/img",
+    "canonicalSlug": "66732-stranger-things-2016"
+  },
+  {
+    "id": "372058",
+    "slug": "your-name",
+    "permalink": "/anime/372058-your-name-2016",
+    "title": "Your Name.",
+    "mediaType": "movie",
+    "category": "anime",
+    "year": 2016,
+    "rating": 8.5,
+    "genres": [
+      "Animation",
+      "Romance",
+      "Drama"
+    ],
+    "country": "JP",
+    "language": "JA",
+    "audioTags": [
+      "Japanese",
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt5311514/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt5311514/img",
+    "canonicalSlug": "372058-your-name-2016"
+  }
+]

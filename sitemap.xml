@@ -1,5 +1,514 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap-movies.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
-  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap-tv.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movies</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/kdrama</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/collections</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genres</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/reels</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/action</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/comedy</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/drama</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/sci-fi</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/horror</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/thriller</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/fantasy</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/romance</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/crime</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/animation</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/genre/documentary</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/country/US</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/country/IN</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/country/KR</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/country/JP</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/about</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/contact</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/privacy</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/terms</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/dmca</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/693134-dune-part-two-2024</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt15239678/img</image:loc><image:title>Dune: Part Two (2024)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/157336-interstellar-2014</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0816692/img</image:loc><image:title>Interstellar (2014)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/550-fight-club-1999</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0137523/img</image:loc><image:title>Fight Club (1999)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/533535-deadpool-and-wolverine-2024</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt6263850/img</image:loc><image:title>Deadpool &amp; Wolverine (2024)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/558449-gladiator-ii-2024</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt9218128/img</image:loc><image:title>Gladiator II (2024)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/872585-oppenheimer-2023</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt15398776/img</image:loc><image:title>Oppenheimer (2023)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/579974-rrr-2022</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt8178634/img</image:loc><image:title>RRR (2022)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/360814-dangal-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt5074352/img</image:loc><image:title>Dangal (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/20453-3-idiots-2009</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt1187043/img</image:loc><image:title>3 Idiots (2009)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/256040-baahubali-the-beginning-2015</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2631186/img</image:loc><image:title>Baahubali: The Beginning (2015)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/19404-dilwale-dulhania-le-jayenge-1995</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0112870/img</image:loc><image:title>Dilwale Dulhania Le Jayenge (1995)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/496243-parasite-2019</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt6751668/img</image:loc><image:title>Parasite (2019)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/396535-train-to-busan-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt5700672/img</image:loc><image:title>Train to Busan (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/670-oldboy-2003</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0364569/img</image:loc><image:title>Oldboy (2003)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/27205-inception-2010</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt1375666/img</image:loc><image:title>Inception (2010)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/155-the-dark-knight-2008</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0468569/img</image:loc><image:title>The Dark Knight (2008)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/438631-dune-2021</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt1160419/img</image:loc><image:title>Dune (2021)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/603-the-matrix-1999</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0133093/img</image:loc><image:title>The Matrix (1999)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/238-the-godfather-1972</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0068646/img</image:loc><image:title>The Godfather (1972)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/680-pulp-fiction-1994</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0110912/img</image:loc><image:title>Pulp Fiction (1994)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/424-schindlers-list-1993</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0108052/img</image:loc><image:title>Schindler&apos;s List (1993)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/244786-whiplash-2014</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2582802/img</image:loc><image:title>Whiplash (2014)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/313369-la-la-land-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt3783958/img</image:loc><image:title>La La Land (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/424694-bohemian-rhapsody-2018</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt1727824/img</image:loc><image:title>Bohemian Rhapsody (2018)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/515042-free-solo-2018</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt7775622/img</image:loc><image:title>Free Solo (2018)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/682110-my-octopus-teacher-2020</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt12888462/img</image:loc><image:title>My Octopus Teacher (2020)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/205596-the-imitation-game-2014</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2084970/img</image:loc><image:title>The Imitation Game (2014)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/194-amelie-2001</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0211915/img</image:loc><image:title>Amélie (2001)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/77338-the-intouchables-2011</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt1675434/img</image:loc><image:title>The Intouchables (2011)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/1417-pans-labyrinth-2006</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0457430/img</image:loc><image:title>Pan&apos;s Labyrinth (2006)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/598-city-of-god-2002</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0317248/img</image:loc><image:title>City of God (2002)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/146-crouching-tiger-hidden-dragon-2000</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0190332/img</image:loc><image:title>Crouching Tiger, Hidden Dragon (2000)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/movie/843-in-the-mood-for-love-2000</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0118694/img</image:loc><image:title>In the Mood for Love (2000)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/1399-game-of-thrones-2011</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0944947/img</image:loc><image:title>Game of Thrones (2011)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/1396-breaking-bad-2008</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0903747/img</image:loc><image:title>Breaking Bad (2008)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/106379-fallout-2024</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt12637874/img</image:loc><image:title>Fallout (2024)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/126308-shogun-2024</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2788316/img</image:loc><image:title>Shōgun (2024)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/94605-arcane-2021</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt11126994/img</image:loc><image:title>Arcane (2021)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/100088-the-last-of-us-2023</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt3581920/img</image:loc><image:title>The Last of Us (2023)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/94997-house-of-the-dragon-2022</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt11198330/img</image:loc><image:title>House of the Dragon (2022)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/93405-squid-game-2021</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt10919420/img</image:loc><image:title>Squid Game (2021)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/87108-chernobyl-2019</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt7366338/img</image:loc><image:title>Chernobyl (2019)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/tv/66732-stranger-things-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt4574334/img</image:loc><image:title>Stranger Things (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/85937-demon-slayer-2019</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt9335498/img</image:loc><image:title>Demon Slayer: Kimetsu no Yaiba (2019)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/129-spirited-away-2001</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0245429/img</image:loc><image:title>Spirited Away (2001)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/372058-your-name-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt5311514/img</image:loc><image:title>Your Name. (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/37854-one-piece-1999</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0388629/img</image:loc><image:title>One Piece (1999)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/1429-attack-on-titan-2013</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2560140/img</image:loc><image:title>Attack on Titan (2013)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/95479-jujutsu-kaisen-2020</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt12343534/img</image:loc><image:title>Jujutsu Kaisen (2020)</image:title></image:image>
+  </url>
+</urlset>

@@ -20,7 +20,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt0944947/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt0944947/img",
+    "canonicalSlug": "1399-game-of-thrones-2011"
   },
   {
     "id": "1396",
@@ -43,7 +46,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt0903747/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt0903747/img",
+    "canonicalSlug": "1396-breaking-bad-2008"
   },
   {
     "id": "106379",
@@ -66,7 +72,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt12637874/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt12637874/img",
+    "canonicalSlug": "106379-fallout-2024"
   },
   {
     "id": "126308",
@@ -89,7 +98,10 @@
       "Japanese",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt2788316/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt2788316/img",
+    "canonicalSlug": "126308-shogun-2024"
   },
   {
     "id": "94605",
@@ -112,7 +124,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt11126994/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt11126994/img",
+    "canonicalSlug": "94605-arcane-2021"
   },
   {
     "id": "100088",
@@ -134,7 +149,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt3581920/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt3581920/img",
+    "canonicalSlug": "100088-the-last-of-us-2023"
   },
   {
     "id": "94997",
@@ -157,7 +175,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt11198330/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt11198330/img",
+    "canonicalSlug": "94997-house-of-the-dragon-2022"
   },
   {
     "id": "93405",
@@ -182,7 +203,10 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+    "canonicalSlug": "93405-squid-game-2021"
   },
   {
     "id": "87108",
@@ -203,7 +227,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt7366338/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt7366338/img",
+    "canonicalSlug": "87108-chernobyl-2019"
   },
   {
     "id": "66732",
@@ -226,6 +253,9 @@
       "Hindi",
       "Multi-Audio"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt4574334/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt4574334/img",
+    "canonicalSlug": "66732-stranger-things-2016"
   }
 ]
