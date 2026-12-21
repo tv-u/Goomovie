@@ -1,0 +1,231 @@
+[
+  {
+    "id": "1399",
+    "slug": "game-of-thrones",
+    "permalink": "/tv/1399-game-of-thrones-2011",
+    "title": "Game of Thrones",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2011,
+    "rating": 8.5,
+    "genres": [
+      "Fantasy",
+      "Drama",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "1396",
+    "slug": "breaking-bad",
+    "permalink": "/tv/1396-breaking-bad-2008",
+    "title": "Breaking Bad",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2008,
+    "rating": 8.9,
+    "genres": [
+      "Drama",
+      "Crime",
+      "Thriller"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "106379",
+    "slug": "fallout",
+    "permalink": "/tv/106379-fallout-2024",
+    "title": "Fallout",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "rating": 8.3,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "126308",
+    "slug": "shogun",
+    "permalink": "/tv/126308-shogun-2024",
+    "title": "Shōgun",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2024,
+    "rating": 8.5,
+    "genres": [
+      "Drama",
+      "History",
+      "War & Politics"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Japanese",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "94605",
+    "slug": "arcane",
+    "permalink": "/tv/94605-arcane-2021",
+    "title": "Arcane",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "rating": 8.7,
+    "genres": [
+      "Animation",
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "100088",
+    "slug": "the-last-of-us",
+    "permalink": "/tv/100088-the-last-of-us-2023",
+    "title": "The Last of Us",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2023,
+    "rating": 8.6,
+    "genres": [
+      "Drama",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "94997",
+    "slug": "house-of-the-dragon",
+    "permalink": "/tv/94997-house-of-the-dragon-2022",
+    "title": "House of the Dragon",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2022,
+    "rating": 8.4,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Action & Adventure"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "93405",
+    "slug": "squid-game",
+    "permalink": "/tv/93405-squid-game-2021",
+    "title": "Squid Game",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2021,
+    "rating": 7.9,
+    "genres": [
+      "Action & Adventure",
+      "Mystery",
+      "Drama",
+      "Thriller"
+    ],
+    "country": "KR",
+    "language": "KO",
+    "audioTags": [
+      "Korean",
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "87108",
+    "slug": "chernobyl",
+    "permalink": "/tv/87108-chernobyl-2019",
+    "title": "Chernobyl",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2019,
+    "rating": 8.7,
+    "genres": [
+      "Drama",
+      "History"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi"
+    ],
+    "updatedAt": "2026-12-20"
+  },
+  {
+    "id": "66732",
+    "slug": "stranger-things",
+    "permalink": "/tv/66732-stranger-things-2016",
+    "title": "Stranger Things",
+    "mediaType": "tv",
+    "category": "tv",
+    "year": 2016,
+    "rating": 8.6,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Mystery",
+      "Drama"
+    ],
+    "country": "US",
+    "language": "EN",
+    "audioTags": [
+      "English",
+      "Hindi",
+      "Multi-Audio"
+    ],
+    "updatedAt": "2026-12-20"
+  }
+]

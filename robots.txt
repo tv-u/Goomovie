@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /search
+
+Sitemap: https://tv-u.github.io/Goomovie/sitemap-index.xml
+Sitemap: https://tv-u.github.io/Goomovie/sitemap.xml

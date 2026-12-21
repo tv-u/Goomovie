@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GOOGOO MOVIES</title>
+    <script>
+      // GitHub Pages SPA redirect preserving /Goomovie/ subpath, query string, and hash
+      (function () {
+        var loc = window.location;
+        var isGoomovie =
+          loc.pathname === '/Goomovie' || loc.pathname.indexOf('/Goomovie/') === 0;
+        var pathSegmentsToKeep = isGoomovie ? 1 : 0;
+        var base = loc.pathname
+          .split('/')
+          .slice(0, 1 + pathSegmentsToKeep)
+          .join('/');
+        var rest = loc.pathname
+          .slice(1)
+          .split('/')
+          .slice(pathSegmentsToKeep)
+          .join('/')
+          .replace(/&/g, '~and~');
+        var search = loc.search ? '&' + loc.search.slice(1).replace(/&/g, '~and~') : '';
+        loc.replace(
+          loc.protocol +
+            '//' +
+            loc.hostname +
+            (loc.port ? ':' + loc.port : '') +
+            base +
+            '/?/' +
+            rest +
+            search +
+            loc.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
