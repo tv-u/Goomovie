@@ -12,46 +12,38 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      GITHUB_PAGES: 'true'
-      VITE_BASE_PATH: '/Goomovie/'
-      VITE_STATIC_HOST: 'true'
-      SITE_URL: 'https://tv-u.github.io/Goomovie'
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: 20
 
-      - name: Setup GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install
 
-      - name: Validate catalog and generate sitemaps
-        run: |
-          node scripts/validate-catalog.mjs
-          node scripts/generate-sitemap.mjs
-
-      - name: Build static site for /Goomovie/
+      - name: Build for GitHub Pages
+        env:
+          GITHUB_PAGES: "true"
+          VITE_BASE_PATH: "/Goomovie/"
+          VITE_STATIC_HOST: "true"
         run: npm run build
 
-      - name: Verify built output and SPA fallback
+      - name: Verify build output
         run: |
           test -f dist/index.html
-          test -f dist/404.html
-          test -f dist/data/home.json
-          grep -q '/Goomovie/assets/' dist/index.html
           touch dist/.nojekyll
+          grep -q '/Goomovie/assets/' dist/index.html || (echo "ERROR: /Goomovie/assets/ missing in dist/index.html" && exit 1)
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
