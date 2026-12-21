@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://googoo-movies.example/tv/1399-game-of-thrones-2011</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/1396-breaking-bad-2008</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/106379-fallout-2024</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/126308-shogun-2024</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/94605-arcane-2021</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/100088-the-last-of-us-2023</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/94997-house-of-the-dragon-2022</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/93405-squid-game-2021</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/87108-chernobyl-2019</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://googoo-movies.example/tv/66732-stranger-things-2016</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/1399-game-of-thrones-2011</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/1396-breaking-bad-2008</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/106379-fallout-2024</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/126308-shogun-2024</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/94605-arcane-2021</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/100088-the-last-of-us-2023</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/94997-house-of-the-dragon-2022</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/93405-squid-game-2021</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/87108-chernobyl-2019</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tv-u.github.io/Goomovie/tv/66732-stranger-things-2016</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -5,8 +5,19 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+function normalizeBase(raw?: string): string {
+  if (!raw || raw === '/') return '/';
+  const withLeading = raw.startsWith('/') ? raw : `/${raw}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
 export default defineConfig(() => {
+  const basePath = normalizeBase(
+    process.env.VITE_BASE_PATH || (process.env.GITHUB_PAGES === 'true' ? '/Goomovie/' : '/'),
+  );
+
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
@@ -14,30 +25,30 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml'],
         manifest: {
-          id: '/',
+          id: basePath,
           name: 'GOOGOO MOVIES',
           short_name: 'GOOGOO',
           description: 'Entertainment discovery and streaming hub for movies, TV series, and anime.',
-          theme_color: '#08080a',
-          background_color: '#08080a',
+          theme_color: '#070B14',
+          background_color: '#070B14',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: basePath,
+          scope: basePath,
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: 'pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: 'pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -46,7 +57,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
-          navigateFallback: '/index.html',
+          navigateFallback: `${basePath}index.html`,
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
             {
@@ -94,12 +105,10 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
+      // Copies src/assets into dist/ so root-relative URLs still resolve
       // in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',

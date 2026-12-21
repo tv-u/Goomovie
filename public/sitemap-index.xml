@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://googoo-movies.example/sitemap.xml</loc><lastmod>2026-12-20</lastmod></sitemap>
-  <sitemap><loc>https://googoo-movies.example/sitemap-movies.xml</loc><lastmod>2026-12-20</lastmod></sitemap>
-  <sitemap><loc>https://googoo-movies.example/sitemap-tv.xml</loc><lastmod>2026-12-20</lastmod></sitemap>
-  <sitemap><loc>https://googoo-movies.example/sitemap-anime.xml</loc><lastmod>2026-12-20</lastmod></sitemap>
+  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
+  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap-movies.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
+  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap-tv.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
+  <sitemap><loc>https://tv-u.github.io/Goomovie/sitemap-anime.xml</loc><lastmod>2026-12-21</lastmod></sitemap>
 </sitemapindex>

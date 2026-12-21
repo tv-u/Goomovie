@@ -1,4 +1,5 @@
 import type {MediaItem} from '../types';
+import {withBasePath} from './router';
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(selector);
@@ -55,7 +56,10 @@ export function updateSEO(params: {
   breadcrumbs?: {name: string; url: string}[];
 }) {
   const origin = window.location.origin;
-  const fullUrl = `${origin}${params.path ?? window.location.pathname}`;
+  const siteRoot = `${origin}${withBasePath('/')}`.replace(/\/+$/, '');
+  const fullUrl = params.path
+    ? `${origin}${withBasePath(params.path)}`
+    : `${origin}${window.location.pathname}`;
   const fullTitle = `${params.title} | GOOGOO MOVIES`;
 
   if (params.lang) {
@@ -114,13 +118,13 @@ export function updateSEO(params: {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: `${origin}/`,
+              item: `${siteRoot}/`,
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: item.category === 'anime' ? 'Anime' : item.mediaType === 'tv' ? 'TV Series' : 'Movies',
-              item: `${origin}/${item.category === 'anime' ? 'anime' : item.mediaType === 'tv' ? 'tv' : 'movies'}`,
+              item: `${siteRoot}/${item.category === 'anime' ? 'anime' : item.mediaType === 'tv' ? 'tv' : 'movies'}`,
             },
             {
               '@type': 'ListItem',
@@ -137,10 +141,10 @@ export function updateSEO(params: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'GOOGOO MOVIES',
-      url: origin,
+      url: `${siteRoot}/`,
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${origin}/search?q={search_term_string}`,
+        target: `${siteRoot}/search?q={search_term_string}`,
         'query-input': 'required name=search_term_string',
       },
     });

@@ -1,7 +1,43 @@
 import type {RouteState} from '../types';
 
+const RAW_BASE = (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
+export const BASE_PATH = RAW_BASE === '/' ? '' : RAW_BASE;
+
+/** Removes the configured Vite base prefix (e.g. /Goomovie) from a browser pathname */
+export function stripBasePath(pathname: string): string {
+  if (!BASE_PATH) return pathname || '/';
+  if (pathname === BASE_PATH || pathname === `${BASE_PATH}/`) return '/';
+  if (pathname.startsWith(`${BASE_PATH}/`)) {
+    return pathname.slice(BASE_PATH.length) || '/';
+  }
+  return pathname || '/';
+}
+
+/** Prepends the configured Vite base prefix (e.g. /Goomovie) to an app-internal path */
+export function withBasePath(appPath: string): string {
+  const clean = appPath.startsWith('/') ? appPath : `/${appPath}`;
+  if (!BASE_PATH) return clean;
+  if (clean === '/') return `${BASE_PATH}/`;
+  return `${BASE_PATH}${clean}`;
+}
+
+/** Resolves a public/ static asset path relative to the active base URL */
+export function assetUrl(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, '');
+  return BASE_PATH ? `${BASE_PATH}/${clean}` : `/${clean}`;
+}
+
+export function isStaticHost(): boolean {
+  if (import.meta.env?.VITE_STATIC_HOST === 'true') return true;
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io')) {
+    return true;
+  }
+  return false;
+}
+
 export function parseRoute(pathname: string, search: string): RouteState {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const stripped = stripBasePath(pathname);
+  const clean = stripped.replace(/\/+$/, '') || '/';
   const parts = clean.split('/').filter(Boolean);
   const queryParams = new URLSearchParams(search);
 

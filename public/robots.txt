@@ -3,5 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /search
 
-Sitemap: https://googoo-movies.example/sitemap-index.xml
-Sitemap: https://googoo-movies.example/sitemap.xml
+Sitemap: https://tv-u.github.io/Goomovie/sitemap-index.xml
+Sitemap: https://tv-u.github.io/Goomovie/sitemap.xml

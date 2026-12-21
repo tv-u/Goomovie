@@ -11,7 +11,7 @@ import {
 import {cachedFetchJson} from './lib/api-cache';
 import {buildMediaPermalink} from './lib/permalinks';
 import type {LiveHomeFeeds} from './lib/rails';
-import {parseRoute} from './lib/router';
+import {assetUrl, isStaticHost, parseRoute, stripBasePath, withBasePath} from './lib/router';
 import {updateSEO} from './lib/seo';
 import {
   loadHistory,
@@ -45,7 +45,7 @@ import type {MediaItem, UserPreferences, WatchHistoryEntry} from './types';
 
 export default function App() {
   const [routeUrl, setRouteUrl] = useState<string>(
-    () => `${window.location.pathname}${window.location.search}`,
+    () => `${stripBasePath(window.location.pathname)}${window.location.search}`,
   );
   const [catalog, setCatalog] = useState<MediaItem[]>(CURATED_CATALOG);
   const [liveFeeds, setLiveFeeds] = useState<LiveHomeFeeds | null>(null);
@@ -71,7 +71,7 @@ export default function App() {
   // Listen to browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      setRouteUrl(`${window.location.pathname}${window.location.search}`);
+      setRouteUrl(`${stripBasePath(window.location.pathname)}${window.location.search}`);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -88,23 +88,28 @@ export default function App() {
 
     (async () => {
       try {
-        const status = await cachedFetchJson<{
-          configured?: boolean;
-          aiConfigured?: boolean;
-        }>('/api/tmdb/status', {ttlMs: 5 * 60 * 1000});
-
-        if (!active) return;
-        if (status) {
-          setAiAvailable(Boolean(status.aiConfigured));
-        }
-
         let payload: Record<string, unknown> | null = null;
-        if (status?.configured) {
-          setTmdbLive(true);
-          payload = await cachedFetchJson<Record<string, unknown>>('/api/tmdb/home');
+        if (isStaticHost()) {
+          // Pure static hosting (e.g. GitHub Pages): skip /api/* calls to avoid 404 console errors
+          payload = await cachedFetchJson<Record<string, unknown>>(assetUrl('data/home.json'));
         } else {
-          // Optional static GitHub Actions snapshot fallback (public/data/home.json)
-          payload = await cachedFetchJson<Record<string, unknown>>('/data/home.json');
+          const status = await cachedFetchJson<{
+            configured?: boolean;
+            aiConfigured?: boolean;
+          }>('/api/tmdb/status', {ttlMs: 5 * 60 * 1000});
+
+          if (!active) return;
+          if (status) {
+            setAiAvailable(Boolean(status.aiConfigured));
+          }
+
+          if (status?.configured) {
+            setTmdbLive(true);
+            payload = await cachedFetchJson<Record<string, unknown>>('/api/tmdb/home');
+          } else {
+            // Optional static GitHub Actions snapshot fallback (public/data/home.json)
+            payload = await cachedFetchJson<Record<string, unknown>>(assetUrl('data/home.json'));
+          }
         }
 
         if (!active || !payload) return;
@@ -177,8 +182,9 @@ export default function App() {
   }, [routeUrl]);
 
   const navigate = useCallback((path: string) => {
-    if (path === `${window.location.pathname}${window.location.search}`) return;
-    window.history.pushState({}, '', path);
+    const targetUrl = withBasePath(path);
+    if (targetUrl === `${window.location.pathname}${window.location.search}`) return;
+    window.history.pushState({}, '', targetUrl);
     setRouteUrl(path);
     window.scrollTo({top: 0, behavior: 'auto'});
   }, []);
@@ -277,8 +283,9 @@ export default function App() {
       const item = findCatalogItem(catalog, route.slug);
       if (item) {
         const canonicalPath = buildMediaPermalink(item);
-        if (window.location.pathname !== canonicalPath) {
-          window.history.replaceState({}, '', canonicalPath);
+        const fullCanonicalPath = withBasePath(canonicalPath);
+        if (window.location.pathname !== fullCanonicalPath) {
+          window.history.replaceState({}, '', fullCanonicalPath);
           setRouteUrl(canonicalPath);
         }
         setRecentlyViewed(pushRecentlyViewed(item.slug));
@@ -317,7 +324,12 @@ export default function App() {
       'Entertainment Hub',
       'Discover movies, TV series, and anime on GOOGOO MOVIES.',
     ];
-    updateSEO({title: t, description: d, path: window.location.pathname, lang: prefs.uiLang});
+    updateSEO({
+      title: t,
+      description: d,
+      path: stripBasePath(window.location.pathname),
+      lang: prefs.uiLang,
+    });
   }, [route, catalog, prefs.uiLang]);
 
   let content: React.ReactNode = null;

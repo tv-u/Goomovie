@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {isStaticHost} from '../lib/router';
 
 function LegalShell({
   title,
@@ -58,6 +59,13 @@ export function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isStaticHost()) {
+      setStatus('error');
+      setFeedback(
+        'This static GitHub Pages site does not include a mail server. Please use the GitHub repository Issues tab for catalog corrections, playback reports, or copyright inquiries.',
+      );
+      return;
+    }
     setStatus('submitting');
     setFeedback('');
     try {

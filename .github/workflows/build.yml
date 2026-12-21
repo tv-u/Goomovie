@@ -13,8 +13,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
-      - run: npm ci
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
       - run: npm run lint
       - run: node scripts/validate-catalog.mjs
-      - run: npm run build
+      - name: Verify GitHub Pages subpath build
+        env:
+          GITHUB_PAGES: 'true'
+          VITE_BASE_PATH: '/Goomovie/'
+          VITE_STATIC_HOST: 'true'
+          SITE_URL: 'https://tv-u.github.io/Goomovie'
+        run: npm run build
