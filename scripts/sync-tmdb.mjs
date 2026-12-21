@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {getTmdbKeys, tmdbGetJson} from './tmdb-client.mjs';
 
-const API_KEY = (process.env.TMDB_API_KEY || '').trim();
-const BASE = 'https://api.themoviedb.org/3';
+const TMDB_KEYS = getTmdbKeys();
 const OUT_DIR = path.resolve('public/data');
 const PAGES_PER_FEED = Math.min(5, Math.max(1, Number(process.env.TMDB_SYNC_PAGES || 3)));
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -105,19 +105,7 @@ function dedupe(items) {
 }
 
 async function tmdbGet(endpoint, params = {}) {
-  const url = new URL(`${BASE}${endpoint}`);
-  url.searchParams.set('api_key', API_KEY);
-  for (const [k, v] of Object.entries(params)) {
-    url.searchParams.set(k, v);
-  }
-  const res = await fetch(url.toString(), {
-    headers: {Accept: 'application/json'},
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!res.ok) {
-    throw new Error(`TMDB ${endpoint} failed with status ${res.status}`);
-  }
-  return res.json();
+  return tmdbGetJson(endpoint, params, 12000);
 }
 
 function normalizeTmdb(raw, fallbackType, genreMap) {
@@ -343,9 +331,9 @@ async function main() {
   const existingTv = readJsonArray('tv.json').map(normalizeExisting);
   const existingAnime = readJsonArray('anime.json').map(normalizeExisting);
 
-  if (!API_KEY) {
+  if (TMDB_KEYS.length === 0) {
     console.log(
-      'TMDB_API_KEY not set — preserving existing catalog, verifying missing posters, normalizing permalinks, and rebuilding feeds.',
+      'TMDB_API_KEY / TMDB_API_KEY_2 not set — preserving existing catalog, verifying missing posters, normalizing permalinks, and rebuilding feeds.',
     );
     const allExisting = dedupe([...existingMovies, ...existingTv, ...existingAnime]);
     const enriched = [];
@@ -380,6 +368,8 @@ async function main() {
     });
     return;
   }
+
+  console.log(`Live TMDB sync active using ${TMDB_KEYS.length} configured API key(s) with automatic failover.`);
 
   // Live TMDB full catalog sync
   const [movieGenresRes, tvGenresRes] = await Promise.all([

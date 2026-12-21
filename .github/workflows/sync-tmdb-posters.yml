@@ -1,31 +1,34 @@
-name: Sync TMDB Posters & Build
+name: Sync TMDB Posters
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  sync-posters:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-      - name: Sync TMDB poster metadata
+          node-version: '22'
+
+      - name: Sync TMDB poster metadata with dual-key failover
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-        run: node scripts/sync-tmdb-posters.mjs
-      - run: npm ci || npm install --no-audit --no-fund
-      - run: npm run build
-      - name: Deploy to GitHub Pages
-        if: hashFiles('dist/index.html') != ''
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
+        run: |
+          node scripts/sync-tmdb-posters.mjs
+          node scripts/validate-catalog.mjs
+
+      - name: Commit updated poster metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet || (git commit -m "chore(posters): sync TMDB poster URLs" && git push)

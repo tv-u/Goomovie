@@ -1,20 +1,54 @@
 name: TMDB Auto-Sync SEO
+
 on:
-  schedule: [{ cron: "0 */6 * * *" }]
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
+
 permissions:
   contents: write
+  actions: write
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - env: { TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }} }
-        run: node scripts/tmdb-autosync-seo.mjs
-      - run: |
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run TMDB auto-sync and SEO sitemap refresh
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://tv-u.github.io/Goomovie' }}
+        run: |
+          node scripts/sync-tmdb.mjs
+          node scripts/tmdb-autosync-seo.mjs
+          node scripts/validate-catalog.mjs
+          node scripts/generate-sitemap.mjs
+
+      - name: Commit updated catalog and sitemaps
+        id: commit
+        run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/tmdb-catalog.json public/sitemap*.xml public/robots.txt public/404.html index.html
-          git diff --cached --quiet || (git commit -m "chore(tmdb): auto-sync catalog & sitemaps" && git push)
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data public/sitemap*.xml public/robots.txt
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No catalog or sitemap changes to commit."
+          else
+            git commit -m "chore(tmdb): auto-sync catalog, posters & Google sitemaps"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

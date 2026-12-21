@@ -1,68 +1,77 @@
-import fs from "fs";
-import path from "path";
+import fs from 'node:fs';
+import path from 'node:path';
+import {getTmdbKeys, tmdbGetJson} from './tmdb-client.mjs';
 
 const root = process.cwd();
-const indexHtml = path.join(root, "index.html");
+const keys = getTmdbKeys();
 
-if (fs.existsSync(indexHtml)) {
-  let html = fs.readFileSync(indexHtml, "utf8");
-  if (!html.includes("image.tmdb.org")) {
-    html = html.replace(
-      "</head>",
-      `    <link rel="preconnect" href="https://image.tmdb.org" crossorigin="">\n    <link rel="dns-prefetch" href="https://image.tmdb.org">\n  </head>`
-    );
-    fs.writeFileSync(indexHtml, html);
+async function searchTmdb(title, year, isTv) {
+  if (keys.length === 0 || !title) return null;
+  const kind = isTv ? 'tv' : 'movie';
+  const params = {query: title, include_adult: 'false'};
+  if (year) params[isTv ? 'first_air_date_year' : 'year'] = String(year);
+  try {
+    const data = await tmdbGetJson(`/search/${kind}`, params, 8000);
+    return (data.results || []).find((r) => r.poster_path) || null;
+  } catch {
+    return null;
   }
 }
 
-const apiKey = process.env.TMDB_API_KEY || process.env.VITE_TMDB_API_KEY || "";
-
-async function searchTmdb(title, year, isTv) {
-  if (!apiKey || !title) return null;
-  const kind = isTv ? "tv" : "movie";
-  const url = new URL(`https://api.themoviedb.org/3/search/${kind}`);
-  url.searchParams.set("api_key", apiKey);
-  url.searchParams.set("query", title);
-  if (year) url.searchParams.set(isTv ? "first_air_date_year" : "year", String(year));
-  const res = await fetch(url);
-  if (!res.ok) return null;
-  const data = await res.json();
-  return (data.results || []).find((r) => r.poster_path) || null;
+async function normalizeFile(filePath) {
+  try {
+    const raw = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    if (!Array.isArray(raw)) return 0;
+    let changed = 0;
+    for (const item of raw) {
+      if (!item || typeof item !== 'object') continue;
+      if (item.poster_path && String(item.poster_path).startsWith('/')) {
+        const fullUrl = `https://image.tmdb.org/t/p/w500${item.poster_path}`;
+        if (!item.poster || !/^https?:\/\//.test(item.poster)) {
+          item.poster = fullUrl;
+          changed += 1;
+        }
+      } else if ((!item.poster || !/^https?:\/\//.test(item.poster)) && keys.length > 0) {
+        const match = await searchTmdb(
+          item.title,
+          item.year,
+          item.mediaType === 'tv' || item.media_type === 'tv',
+        );
+        if (match?.poster_path) {
+          item.poster = `https://image.tmdb.org/t/p/w500${match.poster_path}`;
+          if (match.backdrop_path && !item.backdrop) {
+            item.backdrop = `https://image.tmdb.org/t/p/w1280${match.backdrop_path}`;
+          }
+          changed += 1;
+        }
+      }
+    }
+    if (changed > 0) {
+      fs.writeFileSync(filePath, JSON.stringify(raw, null, 2));
+    }
+    return changed;
+  } catch {
+    return 0;
+  }
 }
 
-function walkJson(dir) {
-  if (!fs.existsSync(dir)) return;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory() && !["node_modules", "dist", ".git"].includes(entry.name)) {
-      walkJson(full);
-    } else if (entry.name.endsWith(".json") && !entry.name.includes("lock")) {
-      try {
-        const raw = JSON.parse(fs.readFileSync(full, "utf8"));
-        if (!Array.isArray(raw)) continue;
-        let changed = false;
-        for (const item of raw) {
-          if (!item || typeof item !== "object") continue;
-          if (item.poster_path && String(item.poster_path).startsWith("/")) {
-            const fullUrl = `https://image.tmdb.org/t/p/w342${item.poster_path}`;
-            if (item.poster !== fullUrl && item.posterUrl !== fullUrl) {
-              item.posterUrl = fullUrl;
-              changed = true;
-            }
-          }
-        }
-        if (changed) fs.writeFileSync(full, JSON.stringify(raw, null, 2));
-      } catch {
-        // skip non-catalog json
+async function main() {
+  const dataDir = path.join(root, 'public/data');
+  let totalUpdated = 0;
+  if (fs.existsSync(dataDir)) {
+    for (const file of ['movies.json', 'tv.json', 'anime.json']) {
+      const full = path.join(dataDir, file);
+      if (fs.existsSync(full)) {
+        totalUpdated += await normalizeFile(full);
       }
     }
   }
+  console.log(
+    `Poster sync complete: ${totalUpdated} updated | TMDB keys configured: ${keys.length}`,
+  );
 }
 
-walkJson(path.join(root, "public"));
-walkJson(path.join(root, "src"));
-console.log(
-  apiKey
-    ? "TMDB API key detected; catalog JSON normalized."
-    : "No TMDB_API_KEY set; runtime cache/helper ready and catalog JSON normalized."
-);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

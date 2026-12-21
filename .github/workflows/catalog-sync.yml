@@ -2,7 +2,7 @@ name: Sync TMDB Catalog
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '30 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
       - name: Sync TMDB catalog, verify posters, and rebuild Google-friendly sitemaps
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
           TMDB_SYNC_PAGES: '3'
           SITE_URL: ${{ vars.SITE_URL || 'https://tv-u.github.io/Goomovie' }}
         run: |
@@ -33,8 +34,6 @@ jobs:
 
       - name: Commit updated catalog and trigger live deployment
         id: commit
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

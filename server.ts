@@ -12,9 +12,30 @@ const PORT = Number(process.env.PORT) || 3000;
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 const ALLOWED_TYPES = new Set(['movie', 'tv']);
 
-function getTmdbKey(): string {
-  return (process.env.TMDB_API_KEY || '').trim();
+function getTmdbKeys(): string[] {
+  const candidates = [
+    process.env.TMDB_API_KEY,
+    process.env.TMDB_API_KEY_2,
+    process.env.TMDB_API_KEY_BACKUP,
+  ];
+  const seen = new Set<string>();
+  const keys: string[] = [];
+  for (const raw of candidates) {
+    const k = String(raw || '').trim();
+    if (k && !seen.has(k)) {
+      seen.add(k);
+      keys.push(k);
+    }
+  }
+  return keys;
 }
+
+function getTmdbKey(): string {
+  return getTmdbKeys()[0] || '';
+}
+
+const tmdbKeyCooldown = new Map<number, number>();
+let preferredTmdbKeyIndex = 0;
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -141,23 +162,53 @@ function mapTmdbItem(raw: TmdbRawItem, fallbackType: 'movie' | 'tv') {
 }
 
 async function fetchTmdb(endpoint: string, params: Record<string, string>) {
-  const apiKey = getTmdbKey();
-  if (!apiKey) {
+  const keys = getTmdbKeys();
+  if (keys.length === 0) {
     throw new Error('TMDB_NOT_CONFIGURED');
   }
-  const url = new URL(`${TMDB_BASE}${endpoint}`);
-  url.searchParams.set('api_key', apiKey);
-  for (const [k, v] of Object.entries(params)) {
-    url.searchParams.set(k, v);
+  const now = Date.now();
+  const order: number[] = [];
+  for (let offset = 0; offset < keys.length; offset += 1) {
+    const idx = (preferredTmdbKeyIndex + offset) % keys.length;
+    if ((tmdbKeyCooldown.get(idx) || 0) <= now) order.push(idx);
   }
-  const response = await fetch(url.toString(), {
-    headers: {Accept: 'application/json'},
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) {
-    throw new Error(`TMDB_HTTP_${response.status}`);
+  if (order.length === 0) {
+    for (let idx = 0; idx < keys.length; idx += 1) order.push(idx);
   }
-  return response.json();
+
+  let lastErr: Error | null = null;
+  for (const idx of order) {
+    const url = new URL(`${TMDB_BASE}${endpoint}`);
+    url.searchParams.set('api_key', keys[idx]);
+    for (const [k, v] of Object.entries(params)) {
+      url.searchParams.set(k, v);
+    }
+    try {
+      const response = await fetch(url.toString(), {
+        headers: {Accept: 'application/json'},
+        signal: AbortSignal.timeout(8000),
+      });
+      if (response.ok) {
+        preferredTmdbKeyIndex = idx;
+        return response.json();
+      }
+      lastErr = new Error(`TMDB_HTTP_${response.status}`);
+      if (
+        (response.status === 429 || response.status === 401 || response.status === 403 || response.status >= 500) &&
+        keys.length > 1
+      ) {
+        tmdbKeyCooldown.set(idx, Date.now() + 60_000);
+        continue;
+      }
+      throw lastErr;
+    } catch (err) {
+      lastErr = err as Error;
+      if (keys.length > 1 && idx !== order[order.length - 1]) {
+        continue;
+      }
+    }
+  }
+  throw lastErr || new Error('TMDB_FETCH_FAILED');
 }
 
 interface ContactRecord {
@@ -177,8 +228,10 @@ async function startServer() {
   app.use(express.json({limit: '128kb'}));
 
   app.get('/api/tmdb/status', (_req: Request, res: Response) => {
+    const keyCount = getTmdbKeys().length;
     res.json({
-      configured: Boolean(getTmdbKey()),
+      configured: keyCount > 0,
+      tmdbKeyCount: keyCount,
       aiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
     });
   });

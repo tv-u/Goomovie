@@ -12,38 +12,47 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: 'true'
+      VITE_BASE_PATH: '/Goomovie/'
+      VITE_STATIC_HOST: 'true'
+      SITE_URL: 'https://tv-u.github.io/Goomovie'
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22'
 
-      - name: Setup Pages
+      - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
-      - name: Build for GitHub Pages
-        env:
-          GITHUB_PAGES: "true"
-          VITE_BASE_PATH: "/Goomovie/"
-          VITE_STATIC_HOST: "true"
+      - name: Validate catalog and generate Google-friendly sitemaps
+        run: |
+          node scripts/validate-catalog.mjs
+          node scripts/generate-sitemap.mjs
+
+      - name: Build static site for /Goomovie/
         run: npm run build
 
-      - name: Verify build output
+      - name: Verify built output and SPA fallback
         run: |
           test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/data/home.json
+          grep -q '/Goomovie/assets/' dist/index.html
+          ! grep -q '/src/main.tsx' dist/404.html
           touch dist/.nojekyll
-          grep -q '/Goomovie/assets/' dist/index.html || (echo "ERROR: /Goomovie/assets/ missing in dist/index.html" && exit 1)
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
