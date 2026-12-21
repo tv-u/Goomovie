@@ -8,6 +8,12 @@ import {
   findCatalogItem,
   matchesGenreFilter,
 } from './data/catalog';
+import {
+  INDUSTRY_REGIONS,
+  WORLD_INDUSTRY_DIRECTORY,
+  findIndustryBySlug,
+  getRegionDef,
+} from './data/industries';
 import {cachedFetchJson} from './lib/api-cache';
 import {buildMediaPermalink} from './lib/permalinks';
 import type {LiveHomeFeeds} from './lib/rails';
@@ -29,6 +35,7 @@ import {CatalogPage} from './pages/CatalogPage';
 import {DetailsPage} from './pages/DetailsPage';
 import {CollectionsPage, GenresPage} from './pages/ExplorePages';
 import {HomePage} from './pages/HomePage';
+import {IndustriesDirectoryPage, IndustryDetailPage} from './pages/IndustriesPage';
 import {
   AboutPage,
   ContactPage,
@@ -313,6 +320,21 @@ export default function App() {
       }
     }
 
+    if (route.name === 'industry' && route.param) {
+      const industry = findIndustryBySlug(route.param);
+      if (industry) {
+        const region = getRegionDef(industry.regionId);
+        updateSEO({
+          title: `${industry.name} – ${region.shortLabel} Movies & Cinema`,
+          description: `${industry.description} Browse ${industry.countryName} (${industry.languageName}) movies mapped cleanly with TMDB metadata on GOOGOO MOVIES.`,
+          keywords: `${industry.name}, ${industry.countryName} cinema, ${industry.languageName} movies, ${region.label}, world cinema`,
+          path: `/industry/${industry.slug}`,
+          lang: prefs.uiLang,
+        });
+        return;
+      }
+    }
+
     const metaByRoute: Record<string, [string, string]> = {
       home: [
         'Movies, TV Series & Anime Hub',
@@ -321,6 +343,10 @@ export default function App() {
       movies: ['Movies Catalog', 'Browse curated feature films with genre, year, country filters, and canonical TMDB URLs.'],
       tv: ['TV Series Catalog', 'Explore television series with full season and episode navigation on GOOGOO MOVIES.'],
       anime: ['Anime Catalog', 'Discover anime series and films mapped cleanly via verified TMDB identifiers.'],
+      industries: [
+        `All ${WORLD_INDUSTRY_DIRECTORY.length} World Movie Industries`,
+        `Explore ${INDUSTRY_REGIONS.length} global regions including Bollywood, Tollywood, Kollywood, Hollywood, Korean Cinema, Anime, Nollywood, European Cinema, Middle East, and more.`,
+      ],
       reels: ['Reels Discovery', 'Short-form curated spotlights linking directly to full movies and episodes.'],
       search: ['AI Smart Search', 'Search worldwide movies, TV shows, and anime in any language with Gemini AI and TMDB metadata.'],
       'my-list': ['My List', 'Your locally saved watchlist of movies, TV series, and anime.'],
@@ -415,6 +441,26 @@ export default function App() {
     case 'collections':
       content = <CollectionsPage catalog={catalog} onNavigate={navigate} />;
       break;
+    case 'industries':
+      content = <IndustriesDirectoryPage catalog={catalog} onNavigate={navigate} />;
+      break;
+    case 'industry': {
+      const industry = route.param ? findIndustryBySlug(route.param) : undefined;
+      content = industry ? (
+        <IndustryDetailPage
+          industry={industry}
+          catalog={catalog}
+          myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          onNavigate={navigate}
+          onToggleSave={handleToggleSave}
+          onMergeCatalog={handleMergeCatalog}
+        />
+      ) : (
+        <NotFoundPage onNavigate={navigate} />
+      );
+      break;
+    }
     case 'genres':
       content = <GenresPage catalog={catalog} onNavigate={navigate} />;
       break;

@@ -1,0 +1,2635 @@
+{
+  "generatedAt": "2026-12-21T20:48:59.436Z",
+  "regionCount": 11,
+  "industryCount": 158,
+  "regions": [
+    {
+      "id": "india",
+      "label": "India Film Industries",
+      "shortLabel": "India"
+    },
+    {
+      "id": "north-america",
+      "label": "North America",
+      "shortLabel": "North America"
+    },
+    {
+      "id": "south-america",
+      "label": "South America",
+      "shortLabel": "South America"
+    },
+    {
+      "id": "europe",
+      "label": "Europe",
+      "shortLabel": "Europe"
+    },
+    {
+      "id": "east-asia",
+      "label": "East Asia",
+      "shortLabel": "East Asia"
+    },
+    {
+      "id": "southeast-asia",
+      "label": "Southeast Asia",
+      "shortLabel": "SE Asia"
+    },
+    {
+      "id": "south-asia",
+      "label": "South Asia (excl. India)",
+      "shortLabel": "South Asia"
+    },
+    {
+      "id": "middle-east",
+      "label": "Middle East",
+      "shortLabel": "Middle East"
+    },
+    {
+      "id": "africa",
+      "label": "Africa",
+      "shortLabel": "Africa"
+    },
+    {
+      "id": "oceania",
+      "label": "Oceania",
+      "shortLabel": "Oceania"
+    },
+    {
+      "id": "special",
+      "label": "International & Special Categories",
+      "shortLabel": "Special"
+    }
+  ],
+  "industries": [
+    {
+      "slug": "bollywood",
+      "name": "Bollywood",
+      "shortName": "Bollywood",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Hindi",
+      "languages": [
+        "hi"
+      ],
+      "permalink": "/industry/bollywood"
+    },
+    {
+      "slug": "tollywood",
+      "name": "Tollywood",
+      "shortName": "Tollywood",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Telugu",
+      "languages": [
+        "te"
+      ],
+      "permalink": "/industry/tollywood"
+    },
+    {
+      "slug": "kollywood",
+      "name": "Kollywood",
+      "shortName": "Kollywood",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Tamil",
+      "languages": [
+        "ta"
+      ],
+      "permalink": "/industry/kollywood"
+    },
+    {
+      "slug": "sandalwood",
+      "name": "Sandalwood",
+      "shortName": "Sandalwood",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Kannada",
+      "languages": [
+        "kn"
+      ],
+      "permalink": "/industry/sandalwood"
+    },
+    {
+      "slug": "mollywood",
+      "name": "Mollywood",
+      "shortName": "Mollywood",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Malayalam",
+      "languages": [
+        "ml"
+      ],
+      "permalink": "/industry/mollywood"
+    },
+    {
+      "slug": "bengali-cinema",
+      "name": "Bengali Cinema",
+      "shortName": "Bengali",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Bengali",
+      "languages": [
+        "bn"
+      ],
+      "permalink": "/industry/bengali-cinema"
+    },
+    {
+      "slug": "marathi-cinema",
+      "name": "Marathi Cinema",
+      "shortName": "Marathi",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Marathi",
+      "languages": [
+        "mr"
+      ],
+      "permalink": "/industry/marathi-cinema"
+    },
+    {
+      "slug": "gujarati-cinema",
+      "name": "Gujarati Cinema",
+      "shortName": "Gujarati",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Gujarati",
+      "languages": [
+        "gu"
+      ],
+      "permalink": "/industry/gujarati-cinema"
+    },
+    {
+      "slug": "punjabi-cinema",
+      "name": "Punjabi Cinema",
+      "shortName": "Punjabi",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Punjabi",
+      "languages": [
+        "pa"
+      ],
+      "permalink": "/industry/punjabi-cinema"
+    },
+    {
+      "slug": "bhojpuri-cinema",
+      "name": "Bhojpuri Cinema",
+      "shortName": "Bhojpuri",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Bhojpuri",
+      "languages": [
+        "bh"
+      ],
+      "permalink": "/industry/bhojpuri-cinema"
+    },
+    {
+      "slug": "odia-cinema",
+      "name": "Odia Cinema",
+      "shortName": "Odia",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Odia",
+      "languages": [
+        "or"
+      ],
+      "permalink": "/industry/odia-cinema"
+    },
+    {
+      "slug": "assamese-cinema",
+      "name": "Assamese Cinema",
+      "shortName": "Assamese",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Assamese",
+      "languages": [
+        "as"
+      ],
+      "permalink": "/industry/assamese-cinema"
+    },
+    {
+      "slug": "manipuri-cinema",
+      "name": "Manipuri Cinema",
+      "shortName": "Manipuri",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Manipuri",
+      "languages": [
+        "mni"
+      ],
+      "permalink": "/industry/manipuri-cinema"
+    },
+    {
+      "slug": "haryanvi-cinema",
+      "name": "Haryanvi Cinema",
+      "shortName": "Haryanvi",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Haryanvi",
+      "languages": [
+        "bgc",
+        "hi"
+      ],
+      "permalink": "/industry/haryanvi-cinema"
+    },
+    {
+      "slug": "chhattisgarhi-cinema",
+      "name": "Chhattisgarhi Cinema",
+      "shortName": "Chhattisgarhi",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Chhattisgarhi",
+      "languages": [
+        "hne",
+        "hi"
+      ],
+      "permalink": "/industry/chhattisgarhi-cinema"
+    },
+    {
+      "slug": "rajasthani-cinema",
+      "name": "Rajasthani Cinema",
+      "shortName": "Rajasthani",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Rajasthani",
+      "languages": [
+        "raj",
+        "hi"
+      ],
+      "permalink": "/industry/rajasthani-cinema"
+    },
+    {
+      "slug": "konkani-cinema",
+      "name": "Konkani Cinema",
+      "shortName": "Konkani",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Konkani",
+      "languages": [
+        "kok"
+      ],
+      "permalink": "/industry/konkani-cinema"
+    },
+    {
+      "slug": "tulu-cinema",
+      "name": "Tulu Cinema",
+      "shortName": "Tulu",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Tulu",
+      "languages": [
+        "tcy"
+      ],
+      "permalink": "/industry/tulu-cinema"
+    },
+    {
+      "slug": "kashmiri-cinema",
+      "name": "Kashmiri Cinema",
+      "shortName": "Kashmiri",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Kashmiri",
+      "languages": [
+        "ks"
+      ],
+      "permalink": "/industry/kashmiri-cinema"
+    },
+    {
+      "slug": "sindhi-cinema",
+      "name": "Sindhi Cinema",
+      "shortName": "Sindhi",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Sindhi",
+      "languages": [
+        "sd"
+      ],
+      "permalink": "/industry/sindhi-cinema"
+    },
+    {
+      "slug": "marathi-regional-cinema",
+      "name": "Marathi Regional Cinema",
+      "shortName": "Marathi Regional",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Marathi",
+      "languages": [
+        "mr"
+      ],
+      "permalink": "/industry/marathi-regional-cinema"
+    },
+    {
+      "slug": "indian-documentary-cinema",
+      "name": "Indian Documentary Cinema",
+      "shortName": "Indian Docs",
+      "regionId": "india",
+      "secondaryRegions": [],
+      "countryName": "India",
+      "countryCodes": [
+        "IN"
+      ],
+      "languageName": "Multiple",
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "permalink": "/industry/indian-documentary-cinema"
+    },
+    {
+      "slug": "hollywood",
+      "name": "Hollywood",
+      "shortName": "Hollywood",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "United States",
+      "countryCodes": [
+        "US"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/hollywood"
+    },
+    {
+      "slug": "hollywood-north",
+      "name": "Hollywood North",
+      "shortName": "Hollywood North",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "Canada",
+      "countryCodes": [
+        "CA"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/hollywood-north"
+    },
+    {
+      "slug": "mexican-cinema",
+      "name": "Mexican Cinema",
+      "shortName": "Mexico",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "Mexico",
+      "countryCodes": [
+        "MX"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/mexican-cinema"
+    },
+    {
+      "slug": "quebec-cinema",
+      "name": "Quebec Cinema",
+      "shortName": "Quebec",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "Canada",
+      "countryCodes": [
+        "CA"
+      ],
+      "languageName": "French",
+      "languages": [
+        "fr"
+      ],
+      "permalink": "/industry/quebec-cinema"
+    },
+    {
+      "slug": "canadian-english-cinema",
+      "name": "Canadian English Cinema",
+      "shortName": "Canada EN",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "Canada",
+      "countryCodes": [
+        "CA"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/canadian-english-cinema"
+    },
+    {
+      "slug": "american-independent-cinema",
+      "name": "American Independent Cinema",
+      "shortName": "US Indie",
+      "regionId": "north-america",
+      "secondaryRegions": [],
+      "countryName": "United States",
+      "countryCodes": [
+        "US"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/american-independent-cinema"
+    },
+    {
+      "slug": "brazilian-cinema",
+      "name": "Brazilian Cinema",
+      "shortName": "Brazil",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Brazil",
+      "countryCodes": [
+        "BR"
+      ],
+      "languageName": "Portuguese",
+      "languages": [
+        "pt"
+      ],
+      "permalink": "/industry/brazilian-cinema"
+    },
+    {
+      "slug": "argentine-cinema",
+      "name": "Argentine Cinema",
+      "shortName": "Argentina",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Argentina",
+      "countryCodes": [
+        "AR"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/argentine-cinema"
+    },
+    {
+      "slug": "colombian-cinema",
+      "name": "Colombian Cinema",
+      "shortName": "Colombia",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Colombia",
+      "countryCodes": [
+        "CO"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/colombian-cinema"
+    },
+    {
+      "slug": "chilean-cinema",
+      "name": "Chilean Cinema",
+      "shortName": "Chile",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Chile",
+      "countryCodes": [
+        "CL"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/chilean-cinema"
+    },
+    {
+      "slug": "peruvian-cinema",
+      "name": "Peruvian Cinema",
+      "shortName": "Peru",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Peru",
+      "countryCodes": [
+        "PE"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/peruvian-cinema"
+    },
+    {
+      "slug": "venezuelan-cinema",
+      "name": "Venezuelan Cinema",
+      "shortName": "Venezuela",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Venezuela",
+      "countryCodes": [
+        "VE"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/venezuelan-cinema"
+    },
+    {
+      "slug": "bolivian-cinema",
+      "name": "Bolivian Cinema",
+      "shortName": "Bolivia",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Bolivia",
+      "countryCodes": [
+        "BO"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/bolivian-cinema"
+    },
+    {
+      "slug": "ecuadorian-cinema",
+      "name": "Ecuadorian Cinema",
+      "shortName": "Ecuador",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Ecuador",
+      "countryCodes": [
+        "EC"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/ecuadorian-cinema"
+    },
+    {
+      "slug": "uruguayan-cinema",
+      "name": "Uruguayan Cinema",
+      "shortName": "Uruguay",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Uruguay",
+      "countryCodes": [
+        "UY"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/uruguayan-cinema"
+    },
+    {
+      "slug": "paraguayan-cinema",
+      "name": "Paraguayan Cinema",
+      "shortName": "Paraguay",
+      "regionId": "south-america",
+      "secondaryRegions": [],
+      "countryName": "Paraguay",
+      "countryCodes": [
+        "PY"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es",
+        "gn"
+      ],
+      "permalink": "/industry/paraguayan-cinema"
+    },
+    {
+      "slug": "british-cinema",
+      "name": "British Cinema",
+      "shortName": "UK",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "United Kingdom",
+      "countryCodes": [
+        "GB"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/british-cinema"
+    },
+    {
+      "slug": "french-cinema",
+      "name": "French Cinema",
+      "shortName": "France",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "France",
+      "countryCodes": [
+        "FR"
+      ],
+      "languageName": "French",
+      "languages": [
+        "fr"
+      ],
+      "permalink": "/industry/french-cinema"
+    },
+    {
+      "slug": "german-cinema",
+      "name": "German Cinema",
+      "shortName": "Germany",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Germany",
+      "countryCodes": [
+        "DE"
+      ],
+      "languageName": "German",
+      "languages": [
+        "de"
+      ],
+      "permalink": "/industry/german-cinema"
+    },
+    {
+      "slug": "italian-cinema",
+      "name": "Italian Cinema",
+      "shortName": "Italy",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Italy",
+      "countryCodes": [
+        "IT"
+      ],
+      "languageName": "Italian",
+      "languages": [
+        "it"
+      ],
+      "permalink": "/industry/italian-cinema"
+    },
+    {
+      "slug": "spanish-cinema",
+      "name": "Spanish Cinema",
+      "shortName": "Spain",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Spain",
+      "countryCodes": [
+        "ES"
+      ],
+      "languageName": "Spanish",
+      "languages": [
+        "es"
+      ],
+      "permalink": "/industry/spanish-cinema"
+    },
+    {
+      "slug": "portuguese-cinema",
+      "name": "Portuguese Cinema",
+      "shortName": "Portugal",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Portugal",
+      "countryCodes": [
+        "PT"
+      ],
+      "languageName": "Portuguese",
+      "languages": [
+        "pt"
+      ],
+      "permalink": "/industry/portuguese-cinema"
+    },
+    {
+      "slug": "russian-cinema",
+      "name": "Russian Cinema",
+      "shortName": "Russia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Russia",
+      "countryCodes": [
+        "RU"
+      ],
+      "languageName": "Russian",
+      "languages": [
+        "ru"
+      ],
+      "permalink": "/industry/russian-cinema"
+    },
+    {
+      "slug": "ukrainian-cinema",
+      "name": "Ukrainian Cinema",
+      "shortName": "Ukraine",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Ukraine",
+      "countryCodes": [
+        "UA"
+      ],
+      "languageName": "Ukrainian",
+      "languages": [
+        "uk"
+      ],
+      "permalink": "/industry/ukrainian-cinema"
+    },
+    {
+      "slug": "polish-cinema",
+      "name": "Polish Cinema",
+      "shortName": "Poland",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Poland",
+      "countryCodes": [
+        "PL"
+      ],
+      "languageName": "Polish",
+      "languages": [
+        "pl"
+      ],
+      "permalink": "/industry/polish-cinema"
+    },
+    {
+      "slug": "dutch-cinema",
+      "name": "Dutch Cinema",
+      "shortName": "Netherlands",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Netherlands",
+      "countryCodes": [
+        "NL"
+      ],
+      "languageName": "Dutch",
+      "languages": [
+        "nl"
+      ],
+      "permalink": "/industry/dutch-cinema"
+    },
+    {
+      "slug": "belgian-cinema",
+      "name": "Belgian Cinema",
+      "shortName": "Belgium",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Belgium",
+      "countryCodes": [
+        "BE"
+      ],
+      "languageName": "French / Dutch",
+      "languages": [
+        "fr",
+        "nl"
+      ],
+      "permalink": "/industry/belgian-cinema"
+    },
+    {
+      "slug": "swedish-cinema",
+      "name": "Swedish Cinema",
+      "shortName": "Sweden",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Sweden",
+      "countryCodes": [
+        "SE"
+      ],
+      "languageName": "Swedish",
+      "languages": [
+        "sv"
+      ],
+      "permalink": "/industry/swedish-cinema"
+    },
+    {
+      "slug": "danish-cinema",
+      "name": "Danish Cinema",
+      "shortName": "Denmark",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Denmark",
+      "countryCodes": [
+        "DK"
+      ],
+      "languageName": "Danish",
+      "languages": [
+        "da"
+      ],
+      "permalink": "/industry/danish-cinema"
+    },
+    {
+      "slug": "norwegian-cinema",
+      "name": "Norwegian Cinema",
+      "shortName": "Norway",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Norway",
+      "countryCodes": [
+        "NO"
+      ],
+      "languageName": "Norwegian",
+      "languages": [
+        "no"
+      ],
+      "permalink": "/industry/norwegian-cinema"
+    },
+    {
+      "slug": "finnish-cinema",
+      "name": "Finnish Cinema",
+      "shortName": "Finland",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Finland",
+      "countryCodes": [
+        "FI"
+      ],
+      "languageName": "Finnish",
+      "languages": [
+        "fi"
+      ],
+      "permalink": "/industry/finnish-cinema"
+    },
+    {
+      "slug": "icelandic-cinema",
+      "name": "Icelandic Cinema",
+      "shortName": "Iceland",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Iceland",
+      "countryCodes": [
+        "IS"
+      ],
+      "languageName": "Icelandic",
+      "languages": [
+        "is"
+      ],
+      "permalink": "/industry/icelandic-cinema"
+    },
+    {
+      "slug": "irish-cinema",
+      "name": "Irish Cinema",
+      "shortName": "Ireland",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Ireland",
+      "countryCodes": [
+        "IE"
+      ],
+      "languageName": "English / Irish",
+      "languages": [
+        "en",
+        "ga"
+      ],
+      "permalink": "/industry/irish-cinema"
+    },
+    {
+      "slug": "greek-cinema",
+      "name": "Greek Cinema",
+      "shortName": "Greece",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Greece",
+      "countryCodes": [
+        "GR"
+      ],
+      "languageName": "Greek",
+      "languages": [
+        "el"
+      ],
+      "permalink": "/industry/greek-cinema"
+    },
+    {
+      "slug": "turkish-cinema",
+      "name": "Turkish Cinema",
+      "shortName": "Turkey",
+      "regionId": "europe",
+      "secondaryRegions": [
+        "middle-east"
+      ],
+      "countryName": "Turkey",
+      "countryCodes": [
+        "TR"
+      ],
+      "languageName": "Turkish",
+      "languages": [
+        "tr"
+      ],
+      "permalink": "/industry/turkish-cinema"
+    },
+    {
+      "slug": "romanian-cinema",
+      "name": "Romanian Cinema",
+      "shortName": "Romania",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Romania",
+      "countryCodes": [
+        "RO"
+      ],
+      "languageName": "Romanian",
+      "languages": [
+        "ro"
+      ],
+      "permalink": "/industry/romanian-cinema"
+    },
+    {
+      "slug": "hungarian-cinema",
+      "name": "Hungarian Cinema",
+      "shortName": "Hungary",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Hungary",
+      "countryCodes": [
+        "HU"
+      ],
+      "languageName": "Hungarian",
+      "languages": [
+        "hu"
+      ],
+      "permalink": "/industry/hungarian-cinema"
+    },
+    {
+      "slug": "czech-cinema",
+      "name": "Czech Cinema",
+      "shortName": "Czechia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Czech Republic",
+      "countryCodes": [
+        "CZ"
+      ],
+      "languageName": "Czech",
+      "languages": [
+        "cs"
+      ],
+      "permalink": "/industry/czech-cinema"
+    },
+    {
+      "slug": "slovak-cinema",
+      "name": "Slovak Cinema",
+      "shortName": "Slovakia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Slovakia",
+      "countryCodes": [
+        "SK"
+      ],
+      "languageName": "Slovak",
+      "languages": [
+        "sk"
+      ],
+      "permalink": "/industry/slovak-cinema"
+    },
+    {
+      "slug": "serbian-cinema",
+      "name": "Serbian Cinema",
+      "shortName": "Serbia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Serbia",
+      "countryCodes": [
+        "RS"
+      ],
+      "languageName": "Serbian",
+      "languages": [
+        "sr"
+      ],
+      "permalink": "/industry/serbian-cinema"
+    },
+    {
+      "slug": "croatian-cinema",
+      "name": "Croatian Cinema",
+      "shortName": "Croatia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Croatia",
+      "countryCodes": [
+        "HR"
+      ],
+      "languageName": "Croatian",
+      "languages": [
+        "hr"
+      ],
+      "permalink": "/industry/croatian-cinema"
+    },
+    {
+      "slug": "bulgarian-cinema",
+      "name": "Bulgarian Cinema",
+      "shortName": "Bulgaria",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Bulgaria",
+      "countryCodes": [
+        "BG"
+      ],
+      "languageName": "Bulgarian",
+      "languages": [
+        "bg"
+      ],
+      "permalink": "/industry/bulgarian-cinema"
+    },
+    {
+      "slug": "austrian-cinema",
+      "name": "Austrian Cinema",
+      "shortName": "Austria",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Austria",
+      "countryCodes": [
+        "AT"
+      ],
+      "languageName": "German",
+      "languages": [
+        "de"
+      ],
+      "permalink": "/industry/austrian-cinema"
+    },
+    {
+      "slug": "swiss-cinema",
+      "name": "Swiss Cinema",
+      "shortName": "Switzerland",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Switzerland",
+      "countryCodes": [
+        "CH"
+      ],
+      "languageName": "German / French / Italian",
+      "languages": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "permalink": "/industry/swiss-cinema"
+    },
+    {
+      "slug": "georgian-cinema",
+      "name": "Georgian Cinema",
+      "shortName": "Georgia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Georgia",
+      "countryCodes": [
+        "GE"
+      ],
+      "languageName": "Georgian",
+      "languages": [
+        "ka"
+      ],
+      "permalink": "/industry/georgian-cinema"
+    },
+    {
+      "slug": "armenian-cinema",
+      "name": "Armenian Cinema",
+      "shortName": "Armenia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Armenia",
+      "countryCodes": [
+        "AM"
+      ],
+      "languageName": "Armenian",
+      "languages": [
+        "hy"
+      ],
+      "permalink": "/industry/armenian-cinema"
+    },
+    {
+      "slug": "albanian-cinema",
+      "name": "Albanian Cinema",
+      "shortName": "Albania",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Albania",
+      "countryCodes": [
+        "AL"
+      ],
+      "languageName": "Albanian",
+      "languages": [
+        "sq"
+      ],
+      "permalink": "/industry/albanian-cinema"
+    },
+    {
+      "slug": "lithuanian-cinema",
+      "name": "Lithuanian Cinema",
+      "shortName": "Lithuania",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Lithuania",
+      "countryCodes": [
+        "LT"
+      ],
+      "languageName": "Lithuanian",
+      "languages": [
+        "lt"
+      ],
+      "permalink": "/industry/lithuanian-cinema"
+    },
+    {
+      "slug": "latvian-cinema",
+      "name": "Latvian Cinema",
+      "shortName": "Latvia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Latvia",
+      "countryCodes": [
+        "LV"
+      ],
+      "languageName": "Latvian",
+      "languages": [
+        "lv"
+      ],
+      "permalink": "/industry/latvian-cinema"
+    },
+    {
+      "slug": "estonian-cinema",
+      "name": "Estonian Cinema",
+      "shortName": "Estonia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Estonia",
+      "countryCodes": [
+        "EE"
+      ],
+      "languageName": "Estonian",
+      "languages": [
+        "et"
+      ],
+      "permalink": "/industry/estonian-cinema"
+    },
+    {
+      "slug": "belarusian-cinema",
+      "name": "Belarusian Cinema",
+      "shortName": "Belarus",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Belarus",
+      "countryCodes": [
+        "BY"
+      ],
+      "languageName": "Belarusian",
+      "languages": [
+        "be",
+        "ru"
+      ],
+      "permalink": "/industry/belarusian-cinema"
+    },
+    {
+      "slug": "slovenian-cinema",
+      "name": "Slovenian Cinema",
+      "shortName": "Slovenia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Slovenia",
+      "countryCodes": [
+        "SI"
+      ],
+      "languageName": "Slovenian",
+      "languages": [
+        "sl"
+      ],
+      "permalink": "/industry/slovenian-cinema"
+    },
+    {
+      "slug": "bosnian-cinema",
+      "name": "Bosnian Cinema",
+      "shortName": "Bosnia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "Bosnia & Herzegovina",
+      "countryCodes": [
+        "BA"
+      ],
+      "languageName": "Bosnian",
+      "languages": [
+        "bs"
+      ],
+      "permalink": "/industry/bosnian-cinema"
+    },
+    {
+      "slug": "macedonian-cinema",
+      "name": "Macedonian Cinema",
+      "shortName": "North Macedonia",
+      "regionId": "europe",
+      "secondaryRegions": [],
+      "countryName": "North Macedonia",
+      "countryCodes": [
+        "MK"
+      ],
+      "languageName": "Macedonian",
+      "languages": [
+        "mk"
+      ],
+      "permalink": "/industry/macedonian-cinema"
+    },
+    {
+      "slug": "chinese-cinema",
+      "name": "Chinese Cinema",
+      "shortName": "China",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "China",
+      "countryCodes": [
+        "CN"
+      ],
+      "languageName": "Mandarin Chinese",
+      "languages": [
+        "zh"
+      ],
+      "permalink": "/industry/chinese-cinema"
+    },
+    {
+      "slug": "hong-kong-cinema",
+      "name": "Hong Kong Cinema",
+      "shortName": "Hong Kong",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "Hong Kong",
+      "countryCodes": [
+        "HK"
+      ],
+      "languageName": "Cantonese",
+      "languages": [
+        "cn",
+        "zh"
+      ],
+      "permalink": "/industry/hong-kong-cinema"
+    },
+    {
+      "slug": "taiwanese-cinema",
+      "name": "Taiwanese Cinema",
+      "shortName": "Taiwan",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "Taiwan",
+      "countryCodes": [
+        "TW"
+      ],
+      "languageName": "Mandarin / Taiwanese",
+      "languages": [
+        "zh"
+      ],
+      "permalink": "/industry/taiwanese-cinema"
+    },
+    {
+      "slug": "japanese-cinema",
+      "name": "Japanese Cinema",
+      "shortName": "Japan",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "Japan",
+      "countryCodes": [
+        "JP"
+      ],
+      "languageName": "Japanese",
+      "languages": [
+        "ja"
+      ],
+      "permalink": "/industry/japanese-cinema"
+    },
+    {
+      "slug": "anime-japan",
+      "name": "Anime",
+      "shortName": "Anime",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "Japan",
+      "countryCodes": [
+        "JP"
+      ],
+      "languageName": "Japanese",
+      "languages": [
+        "ja"
+      ],
+      "permalink": "/industry/anime-japan"
+    },
+    {
+      "slug": "korean-cinema",
+      "name": "Korean Cinema",
+      "shortName": "Korea",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "South Korea",
+      "countryCodes": [
+        "KR"
+      ],
+      "languageName": "Korean",
+      "languages": [
+        "ko"
+      ],
+      "permalink": "/industry/korean-cinema"
+    },
+    {
+      "slug": "k-movies",
+      "name": "K-Movies",
+      "shortName": "K-Movies",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "South Korea",
+      "countryCodes": [
+        "KR"
+      ],
+      "languageName": "Korean",
+      "languages": [
+        "ko"
+      ],
+      "permalink": "/industry/k-movies"
+    },
+    {
+      "slug": "north-korean-cinema",
+      "name": "North Korean Cinema",
+      "shortName": "North Korea",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "North Korea",
+      "countryCodes": [
+        "KP"
+      ],
+      "languageName": "Korean",
+      "languages": [
+        "ko"
+      ],
+      "permalink": "/industry/north-korean-cinema"
+    },
+    {
+      "slug": "mongolian-cinema",
+      "name": "Mongolian Cinema",
+      "shortName": "Mongolia",
+      "regionId": "east-asia",
+      "secondaryRegions": [],
+      "countryName": "Mongolia",
+      "countryCodes": [
+        "MN"
+      ],
+      "languageName": "Mongolian",
+      "languages": [
+        "mn"
+      ],
+      "permalink": "/industry/mongolian-cinema"
+    },
+    {
+      "slug": "indonesian-cinema",
+      "name": "Indonesian Cinema",
+      "shortName": "Indonesia",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Indonesia",
+      "countryCodes": [
+        "ID"
+      ],
+      "languageName": "Indonesian",
+      "languages": [
+        "id"
+      ],
+      "permalink": "/industry/indonesian-cinema"
+    },
+    {
+      "slug": "malaysian-cinema",
+      "name": "Malaysian Cinema",
+      "shortName": "Malaysia",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Malaysia",
+      "countryCodes": [
+        "MY"
+      ],
+      "languageName": "Malay",
+      "languages": [
+        "ms"
+      ],
+      "permalink": "/industry/malaysian-cinema"
+    },
+    {
+      "slug": "filipino-cinema",
+      "name": "Filipino Cinema",
+      "shortName": "Philippines",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Philippines",
+      "countryCodes": [
+        "PH"
+      ],
+      "languageName": "Filipino / Tagalog",
+      "languages": [
+        "tl"
+      ],
+      "permalink": "/industry/filipino-cinema"
+    },
+    {
+      "slug": "thai-cinema",
+      "name": "Thai Cinema",
+      "shortName": "Thailand",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Thailand",
+      "countryCodes": [
+        "TH"
+      ],
+      "languageName": "Thai",
+      "languages": [
+        "th"
+      ],
+      "permalink": "/industry/thai-cinema"
+    },
+    {
+      "slug": "vietnamese-cinema",
+      "name": "Vietnamese Cinema",
+      "shortName": "Vietnam",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Vietnam",
+      "countryCodes": [
+        "VN"
+      ],
+      "languageName": "Vietnamese",
+      "languages": [
+        "vi"
+      ],
+      "permalink": "/industry/vietnamese-cinema"
+    },
+    {
+      "slug": "singapore-cinema",
+      "name": "Singapore Cinema",
+      "shortName": "Singapore",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Singapore",
+      "countryCodes": [
+        "SG"
+      ],
+      "languageName": "English / Chinese / Malay",
+      "languages": [
+        "en",
+        "zh",
+        "ms"
+      ],
+      "permalink": "/industry/singapore-cinema"
+    },
+    {
+      "slug": "cambodian-cinema",
+      "name": "Cambodian Cinema",
+      "shortName": "Cambodia",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Cambodia",
+      "countryCodes": [
+        "KH"
+      ],
+      "languageName": "Khmer",
+      "languages": [
+        "km"
+      ],
+      "permalink": "/industry/cambodian-cinema"
+    },
+    {
+      "slug": "myanmar-cinema",
+      "name": "Myanmar Cinema",
+      "shortName": "Myanmar",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Myanmar",
+      "countryCodes": [
+        "MM"
+      ],
+      "languageName": "Burmese",
+      "languages": [
+        "my"
+      ],
+      "permalink": "/industry/myanmar-cinema"
+    },
+    {
+      "slug": "lao-cinema",
+      "name": "Lao Cinema",
+      "shortName": "Laos",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Laos",
+      "countryCodes": [
+        "LA"
+      ],
+      "languageName": "Lao",
+      "languages": [
+        "lo"
+      ],
+      "permalink": "/industry/lao-cinema"
+    },
+    {
+      "slug": "brunei-cinema",
+      "name": "Brunei Cinema",
+      "shortName": "Brunei",
+      "regionId": "southeast-asia",
+      "secondaryRegions": [],
+      "countryName": "Brunei",
+      "countryCodes": [
+        "BN"
+      ],
+      "languageName": "Malay",
+      "languages": [
+        "ms"
+      ],
+      "permalink": "/industry/brunei-cinema"
+    },
+    {
+      "slug": "lollywood",
+      "name": "Lollywood",
+      "shortName": "Lollywood",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Pakistan",
+      "countryCodes": [
+        "PK"
+      ],
+      "languageName": "Urdu / Punjabi",
+      "languages": [
+        "ur",
+        "pa"
+      ],
+      "permalink": "/industry/lollywood"
+    },
+    {
+      "slug": "pakistani-cinema",
+      "name": "Pakistani Cinema",
+      "shortName": "Pakistan",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Pakistan",
+      "countryCodes": [
+        "PK"
+      ],
+      "languageName": "Urdu",
+      "languages": [
+        "ur"
+      ],
+      "permalink": "/industry/pakistani-cinema"
+    },
+    {
+      "slug": "pashto-cinema",
+      "name": "Pashto Cinema",
+      "shortName": "Pashto",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Pakistan / Afghanistan",
+      "countryCodes": [
+        "PK",
+        "AF"
+      ],
+      "languageName": "Pashto",
+      "languages": [
+        "ps"
+      ],
+      "permalink": "/industry/pashto-cinema"
+    },
+    {
+      "slug": "dhallywood",
+      "name": "Dhallywood",
+      "shortName": "Dhallywood",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Bangladesh",
+      "countryCodes": [
+        "BD"
+      ],
+      "languageName": "Bengali",
+      "languages": [
+        "bn"
+      ],
+      "permalink": "/industry/dhallywood"
+    },
+    {
+      "slug": "bangladeshi-cinema",
+      "name": "Bangladeshi Cinema",
+      "shortName": "Bangladesh",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Bangladesh",
+      "countryCodes": [
+        "BD"
+      ],
+      "languageName": "Bengali",
+      "languages": [
+        "bn"
+      ],
+      "permalink": "/industry/bangladeshi-cinema"
+    },
+    {
+      "slug": "nepali-cinema",
+      "name": "Nepali Cinema",
+      "shortName": "Nepal",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Nepal",
+      "countryCodes": [
+        "NP"
+      ],
+      "languageName": "Nepali",
+      "languages": [
+        "ne"
+      ],
+      "permalink": "/industry/nepali-cinema"
+    },
+    {
+      "slug": "bhutanese-cinema",
+      "name": "Bhutanese Cinema",
+      "shortName": "Bhutan",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Bhutan",
+      "countryCodes": [
+        "BT"
+      ],
+      "languageName": "Dzongkha",
+      "languages": [
+        "dz"
+      ],
+      "permalink": "/industry/bhutanese-cinema"
+    },
+    {
+      "slug": "sri-lankan-cinema",
+      "name": "Sri Lankan Cinema",
+      "shortName": "Sri Lanka",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Sri Lanka",
+      "countryCodes": [
+        "LK"
+      ],
+      "languageName": "Sinhala / Tamil",
+      "languages": [
+        "si",
+        "ta"
+      ],
+      "permalink": "/industry/sri-lankan-cinema"
+    },
+    {
+      "slug": "maldivian-cinema",
+      "name": "Maldivian Cinema",
+      "shortName": "Maldives",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Maldives",
+      "countryCodes": [
+        "MV"
+      ],
+      "languageName": "Dhivehi",
+      "languages": [
+        "dv"
+      ],
+      "permalink": "/industry/maldivian-cinema"
+    },
+    {
+      "slug": "afghan-cinema",
+      "name": "Afghan Cinema",
+      "shortName": "Afghanistan",
+      "regionId": "south-asia",
+      "secondaryRegions": [],
+      "countryName": "Afghanistan",
+      "countryCodes": [
+        "AF"
+      ],
+      "languageName": "Dari / Pashto",
+      "languages": [
+        "fa",
+        "ps"
+      ],
+      "permalink": "/industry/afghan-cinema"
+    },
+    {
+      "slug": "iranian-cinema",
+      "name": "Iranian Cinema",
+      "shortName": "Iran",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Iran",
+      "countryCodes": [
+        "IR"
+      ],
+      "languageName": "Persian",
+      "languages": [
+        "fa"
+      ],
+      "permalink": "/industry/iranian-cinema"
+    },
+    {
+      "slug": "israeli-cinema",
+      "name": "Israeli Cinema",
+      "shortName": "Israel",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Israel",
+      "countryCodes": [
+        "IL"
+      ],
+      "languageName": "Hebrew",
+      "languages": [
+        "he"
+      ],
+      "permalink": "/industry/israeli-cinema"
+    },
+    {
+      "slug": "lebanese-cinema",
+      "name": "Lebanese Cinema",
+      "shortName": "Lebanon",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Lebanon",
+      "countryCodes": [
+        "LB"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/lebanese-cinema"
+    },
+    {
+      "slug": "egyptian-cinema",
+      "name": "Egyptian Cinema",
+      "shortName": "Egypt",
+      "regionId": "middle-east",
+      "secondaryRegions": [
+        "africa"
+      ],
+      "countryName": "Egypt",
+      "countryCodes": [
+        "EG"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/egyptian-cinema"
+    },
+    {
+      "slug": "saudi-cinema",
+      "name": "Saudi Cinema",
+      "shortName": "Saudi Arabia",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Saudi Arabia",
+      "countryCodes": [
+        "SA"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/saudi-cinema"
+    },
+    {
+      "slug": "emirati-cinema",
+      "name": "Emirati Cinema",
+      "shortName": "UAE",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "United Arab Emirates",
+      "countryCodes": [
+        "AE"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/emirati-cinema"
+    },
+    {
+      "slug": "qatari-cinema",
+      "name": "Qatari Cinema",
+      "shortName": "Qatar",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Qatar",
+      "countryCodes": [
+        "QA"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/qatari-cinema"
+    },
+    {
+      "slug": "kuwaiti-cinema",
+      "name": "Kuwaiti Cinema",
+      "shortName": "Kuwait",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Kuwait",
+      "countryCodes": [
+        "KW"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/kuwaiti-cinema"
+    },
+    {
+      "slug": "bahraini-cinema",
+      "name": "Bahraini Cinema",
+      "shortName": "Bahrain",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Bahrain",
+      "countryCodes": [
+        "BH"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/bahraini-cinema"
+    },
+    {
+      "slug": "omani-cinema",
+      "name": "Omani Cinema",
+      "shortName": "Oman",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Oman",
+      "countryCodes": [
+        "OM"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/omani-cinema"
+    },
+    {
+      "slug": "iraqi-cinema",
+      "name": "Iraqi Cinema",
+      "shortName": "Iraq",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Iraq",
+      "countryCodes": [
+        "IQ"
+      ],
+      "languageName": "Arabic / Kurdish",
+      "languages": [
+        "ar",
+        "ku"
+      ],
+      "permalink": "/industry/iraqi-cinema"
+    },
+    {
+      "slug": "jordanian-cinema",
+      "name": "Jordanian Cinema",
+      "shortName": "Jordan",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Jordan",
+      "countryCodes": [
+        "JO"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/jordanian-cinema"
+    },
+    {
+      "slug": "syrian-cinema",
+      "name": "Syrian Cinema",
+      "shortName": "Syria",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Syria",
+      "countryCodes": [
+        "SY"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/syrian-cinema"
+    },
+    {
+      "slug": "palestinian-cinema",
+      "name": "Palestinian Cinema",
+      "shortName": "Palestine",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Palestine",
+      "countryCodes": [
+        "PS"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/palestinian-cinema"
+    },
+    {
+      "slug": "yemeni-cinema",
+      "name": "Yemeni Cinema",
+      "shortName": "Yemen",
+      "regionId": "middle-east",
+      "secondaryRegions": [],
+      "countryName": "Yemen",
+      "countryCodes": [
+        "YE"
+      ],
+      "languageName": "Arabic",
+      "languages": [
+        "ar"
+      ],
+      "permalink": "/industry/yemeni-cinema"
+    },
+    {
+      "slug": "nollywood",
+      "name": "Nollywood",
+      "shortName": "Nollywood",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Nigeria",
+      "countryCodes": [
+        "NG"
+      ],
+      "languageName": "English / Yoruba / Igbo",
+      "languages": [
+        "en",
+        "yo",
+        "ig"
+      ],
+      "permalink": "/industry/nollywood"
+    },
+    {
+      "slug": "kannywood",
+      "name": "Kannywood",
+      "shortName": "Kannywood",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Nigeria",
+      "countryCodes": [
+        "NG"
+      ],
+      "languageName": "Hausa",
+      "languages": [
+        "ha"
+      ],
+      "permalink": "/industry/kannywood"
+    },
+    {
+      "slug": "ghallywood",
+      "name": "Ghallywood",
+      "shortName": "Ghallywood",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Ghana",
+      "countryCodes": [
+        "GH"
+      ],
+      "languageName": "English / Akan",
+      "languages": [
+        "en",
+        "ak"
+      ],
+      "permalink": "/industry/ghallywood"
+    },
+    {
+      "slug": "riverwood",
+      "name": "Riverwood",
+      "shortName": "Riverwood",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Kenya",
+      "countryCodes": [
+        "KE"
+      ],
+      "languageName": "Swahili / English",
+      "languages": [
+        "sw",
+        "en"
+      ],
+      "permalink": "/industry/riverwood"
+    },
+    {
+      "slug": "south-african-cinema",
+      "name": "South African Cinema",
+      "shortName": "South Africa",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "South Africa",
+      "countryCodes": [
+        "ZA"
+      ],
+      "languageName": "English / Zulu / Afrikaans",
+      "languages": [
+        "en",
+        "zu",
+        "af"
+      ],
+      "permalink": "/industry/south-african-cinema"
+    },
+    {
+      "slug": "moroccan-cinema",
+      "name": "Moroccan Cinema",
+      "shortName": "Morocco",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Morocco",
+      "countryCodes": [
+        "MA"
+      ],
+      "languageName": "Arabic / French",
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "permalink": "/industry/moroccan-cinema"
+    },
+    {
+      "slug": "algerian-cinema",
+      "name": "Algerian Cinema",
+      "shortName": "Algeria",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Algeria",
+      "countryCodes": [
+        "DZ"
+      ],
+      "languageName": "Arabic / French",
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "permalink": "/industry/algerian-cinema"
+    },
+    {
+      "slug": "tunisian-cinema",
+      "name": "Tunisian Cinema",
+      "shortName": "Tunisia",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Tunisia",
+      "countryCodes": [
+        "TN"
+      ],
+      "languageName": "Arabic / French",
+      "languages": [
+        "ar",
+        "fr"
+      ],
+      "permalink": "/industry/tunisian-cinema"
+    },
+    {
+      "slug": "ethiopian-cinema",
+      "name": "Ethiopian Cinema",
+      "shortName": "Ethiopia",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Ethiopia",
+      "countryCodes": [
+        "ET"
+      ],
+      "languageName": "Amharic",
+      "languages": [
+        "am"
+      ],
+      "permalink": "/industry/ethiopian-cinema"
+    },
+    {
+      "slug": "kenyan-cinema",
+      "name": "Kenyan Cinema",
+      "shortName": "Kenya",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Kenya",
+      "countryCodes": [
+        "KE"
+      ],
+      "languageName": "Swahili / English",
+      "languages": [
+        "sw",
+        "en"
+      ],
+      "permalink": "/industry/kenyan-cinema"
+    },
+    {
+      "slug": "ugandan-cinema",
+      "name": "Ugandan Cinema",
+      "shortName": "Uganda",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Uganda",
+      "countryCodes": [
+        "UG"
+      ],
+      "languageName": "English / Luganda",
+      "languages": [
+        "en",
+        "lg"
+      ],
+      "permalink": "/industry/ugandan-cinema"
+    },
+    {
+      "slug": "tanzanian-cinema",
+      "name": "Tanzanian Cinema",
+      "shortName": "Tanzania",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Tanzania",
+      "countryCodes": [
+        "TZ"
+      ],
+      "languageName": "Swahili",
+      "languages": [
+        "sw"
+      ],
+      "permalink": "/industry/tanzanian-cinema"
+    },
+    {
+      "slug": "senegalese-cinema",
+      "name": "Senegalese Cinema",
+      "shortName": "Senegal",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Senegal",
+      "countryCodes": [
+        "SN"
+      ],
+      "languageName": "Wolof / French",
+      "languages": [
+        "wo",
+        "fr"
+      ],
+      "permalink": "/industry/senegalese-cinema"
+    },
+    {
+      "slug": "rwandan-cinema",
+      "name": "Rwandan Cinema",
+      "shortName": "Rwanda",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Rwanda",
+      "countryCodes": [
+        "RW"
+      ],
+      "languageName": "Kinyarwanda / English",
+      "languages": [
+        "rw",
+        "en"
+      ],
+      "permalink": "/industry/rwandan-cinema"
+    },
+    {
+      "slug": "cameroonian-cinema",
+      "name": "Cameroonian Cinema",
+      "shortName": "Cameroon",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Cameroon",
+      "countryCodes": [
+        "CM"
+      ],
+      "languageName": "French / English",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "permalink": "/industry/cameroonian-cinema"
+    },
+    {
+      "slug": "ghanaian-cinema",
+      "name": "Ghanaian Cinema",
+      "shortName": "Ghana",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Ghana",
+      "countryCodes": [
+        "GH"
+      ],
+      "languageName": "English / Twi",
+      "languages": [
+        "en",
+        "tw"
+      ],
+      "permalink": "/industry/ghanaian-cinema"
+    },
+    {
+      "slug": "zimbabwean-cinema",
+      "name": "Zimbabwean Cinema",
+      "shortName": "Zimbabwe",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Zimbabwe",
+      "countryCodes": [
+        "ZW"
+      ],
+      "languageName": "Shona / English",
+      "languages": [
+        "sn",
+        "en"
+      ],
+      "permalink": "/industry/zimbabwean-cinema"
+    },
+    {
+      "slug": "namibian-cinema",
+      "name": "Namibian Cinema",
+      "shortName": "Namibia",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Namibia",
+      "countryCodes": [
+        "NA"
+      ],
+      "languageName": "English / Oshiwambo",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/namibian-cinema"
+    },
+    {
+      "slug": "mauritian-cinema",
+      "name": "Mauritian Cinema",
+      "shortName": "Mauritius",
+      "regionId": "africa",
+      "secondaryRegions": [],
+      "countryName": "Mauritius",
+      "countryCodes": [
+        "MU"
+      ],
+      "languageName": "French / Creole / English",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "permalink": "/industry/mauritian-cinema"
+    },
+    {
+      "slug": "australian-cinema",
+      "name": "Australian Cinema",
+      "shortName": "Australia",
+      "regionId": "oceania",
+      "secondaryRegions": [],
+      "countryName": "Australia",
+      "countryCodes": [
+        "AU"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/australian-cinema"
+    },
+    {
+      "slug": "new-zealand-cinema",
+      "name": "New Zealand Cinema",
+      "shortName": "New Zealand",
+      "regionId": "oceania",
+      "secondaryRegions": [],
+      "countryName": "New Zealand",
+      "countryCodes": [
+        "NZ"
+      ],
+      "languageName": "English / Māori",
+      "languages": [
+        "en",
+        "mi"
+      ],
+      "permalink": "/industry/new-zealand-cinema"
+    },
+    {
+      "slug": "wellywood",
+      "name": "Wellywood",
+      "shortName": "Wellywood",
+      "regionId": "oceania",
+      "secondaryRegions": [],
+      "countryName": "New Zealand",
+      "countryCodes": [
+        "NZ"
+      ],
+      "languageName": "English",
+      "languages": [
+        "en"
+      ],
+      "permalink": "/industry/wellywood"
+    },
+    {
+      "slug": "fijian-cinema",
+      "name": "Fijian Cinema",
+      "shortName": "Fiji",
+      "regionId": "oceania",
+      "secondaryRegions": [],
+      "countryName": "Fiji",
+      "countryCodes": [
+        "FJ"
+      ],
+      "languageName": "Fijian / English / Hindi",
+      "languages": [
+        "fj",
+        "en",
+        "hi"
+      ],
+      "permalink": "/industry/fijian-cinema"
+    },
+    {
+      "slug": "pacific-islands-cinema",
+      "name": "Pacific Islands Cinema",
+      "shortName": "Pacific Islands",
+      "regionId": "oceania",
+      "secondaryRegions": [],
+      "countryName": "Pacific Islands",
+      "countryCodes": [
+        "WS",
+        "TO",
+        "PG",
+        "VU",
+        "FJ"
+      ],
+      "languageName": "Multiple",
+      "languages": [
+        "en",
+        "sm",
+        "fj"
+      ],
+      "permalink": "/industry/pacific-islands-cinema"
+    },
+    {
+      "slug": "world-cinema",
+      "name": "World Cinema",
+      "shortName": "World Cinema",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/world-cinema"
+    },
+    {
+      "slug": "international-movies",
+      "name": "International Movies",
+      "shortName": "International",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "International",
+      "countryCodes": [
+        "KR",
+        "JP",
+        "IN",
+        "FR",
+        "DE",
+        "ES",
+        "IT",
+        "BR",
+        "CN",
+        "HK",
+        "TW",
+        "MX",
+        "IR",
+        "TR",
+        "EG",
+        "NG",
+        "ZA"
+      ],
+      "languageName": "Non-English & Global",
+      "languages": [],
+      "permalink": "/industry/international-movies"
+    },
+    {
+      "slug": "independent-movies",
+      "name": "Independent Movies",
+      "shortName": "Indie",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/independent-movies"
+    },
+    {
+      "slug": "art-house-cinema",
+      "name": "Art House Cinema",
+      "shortName": "Art House",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/art-house-cinema"
+    },
+    {
+      "slug": "world-documentary",
+      "name": "World Documentary",
+      "shortName": "Documentary",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/world-documentary"
+    },
+    {
+      "slug": "european-art-cinema",
+      "name": "European Art Cinema",
+      "shortName": "Euro Art",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Europe",
+      "countryCodes": [
+        "FR",
+        "IT",
+        "DE",
+        "ES",
+        "GB",
+        "SE",
+        "DK",
+        "PL",
+        "RO",
+        "GR",
+        "BE",
+        "AT"
+      ],
+      "languageName": "European Languages",
+      "languages": [
+        "fr",
+        "it",
+        "de",
+        "es",
+        "sv",
+        "da",
+        "pl",
+        "ro"
+      ],
+      "permalink": "/industry/european-art-cinema"
+    },
+    {
+      "slug": "classic-world-cinema",
+      "name": "Classic World Cinema",
+      "shortName": "Classics",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/classic-world-cinema"
+    },
+    {
+      "slug": "silent-films",
+      "name": "Silent Films",
+      "shortName": "Silent Era",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "Silent",
+      "languages": [
+        "xx"
+      ],
+      "permalink": "/industry/silent-films"
+    },
+    {
+      "slug": "experimental-cinema",
+      "name": "Experimental Cinema",
+      "shortName": "Experimental",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/experimental-cinema"
+    },
+    {
+      "slug": "short-films",
+      "name": "Short Films",
+      "shortName": "Shorts",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/short-films"
+    },
+    {
+      "slug": "animated-films",
+      "name": "Animated Films",
+      "shortName": "Animated Films",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/animated-films"
+    },
+    {
+      "slug": "international-animation",
+      "name": "International Animation",
+      "shortName": "Intl Animation",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [
+        "JP",
+        "FR",
+        "GB",
+        "KR",
+        "CN",
+        "ES",
+        "IE",
+        "BR"
+      ],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/international-animation"
+    },
+    {
+      "slug": "festival-films",
+      "name": "Festival Films",
+      "shortName": "Festival",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/festival-films"
+    },
+    {
+      "slug": "cult-classics",
+      "name": "Cult Classics",
+      "shortName": "Cult Classics",
+      "regionId": "special",
+      "secondaryRegions": [],
+      "countryName": "Global",
+      "countryCodes": [],
+      "languageName": "All Languages",
+      "languages": [],
+      "permalink": "/industry/cult-classics"
+    }
+  ]
+}

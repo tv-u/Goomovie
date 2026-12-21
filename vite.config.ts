@@ -26,7 +26,15 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['robots.txt', 'sitemap.xml'],
+        includeAssets: [
+          'robots.txt',
+          'sitemap.xml',
+          'sitemap-index.xml',
+          'sitemap-movies.xml',
+          'sitemap-tv.xml',
+          'sitemap-anime.xml',
+          'sitemap-industries.xml',
+        ],
         manifest: {
           id: basePath,
           name: 'GOOGOO MOVIES',
@@ -59,9 +67,10 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff,woff2}'],
           navigateFallback: 'index.html',
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /\.xml$/i, /sitemap/i, /robots\.txt$/i],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

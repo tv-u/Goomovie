@@ -65,6 +65,11 @@ export function Header({
     },
     {label: 'K-Drama', path: '/kdrama', active: route.name === 'kdrama'},
     {label: 'Collections', path: '/collections', active: route.name === 'collections'},
+    {
+      label: 'Industries',
+      path: '/industries',
+      active: route.name === 'industries' || route.name === 'industry',
+    },
     {label: 'Genres', path: '/genres', active: route.name === 'genres' || route.name === 'genre'},
   ];
 

@@ -95,6 +95,7 @@ export function Footer({
                 ['Anime', '/anime'],
                 ['K-Drama', '/kdrama'],
                 ['Collections', '/collections'],
+                ['All World Industries', '/industries'],
                 ['Genres', '/genres'],
               ].map(([label, path]) => (
                 <li key={path}>

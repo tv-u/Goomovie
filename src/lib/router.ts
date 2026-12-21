@@ -49,6 +49,7 @@ export function parseRoute(pathname: string, search: string): RouteState {
   if (clean === '/anime') return {name: 'anime'};
   if (clean === '/kdrama') return {name: 'kdrama'};
   if (clean === '/collections') return {name: 'collections'};
+  if (clean === '/industries') return {name: 'industries'};
   if (clean === '/genres') return {name: 'genres'};
   if (clean === '/reels') return {name: 'reels'};
   if (clean === '/my-list') return {name: 'my-list'};
@@ -102,6 +103,9 @@ export function parseRoute(pathname: string, search: string): RouteState {
   }
   if (parts[0] === 'country' && parts[1]) {
     return {name: 'country', param: decodeURIComponent(parts[1]).toUpperCase()};
+  }
+  if (parts[0] === 'industry' && parts[1]) {
+    return {name: 'industry', param: decodeURIComponent(parts[1]).toLowerCase()};
   }
 
   return {name: 'not-found'};

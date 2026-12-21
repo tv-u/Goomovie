@@ -12,6 +12,7 @@ const staticRoutes = [
   {loc: '/anime', priority: '0.9', changefreq: 'daily'},
   {loc: '/kdrama', priority: '0.8', changefreq: 'daily'},
   {loc: '/collections', priority: '0.8', changefreq: 'weekly'},
+  {loc: '/industries', priority: '0.9', changefreq: 'weekly'},
   {loc: '/genres', priority: '0.8', changefreq: 'weekly'},
   {loc: '/reels', priority: '0.7', changefreq: 'weekly'},
   {loc: '/genre/action', priority: '0.7', changefreq: 'weekly'},
@@ -52,13 +53,30 @@ function slugify(value) {
     .slice(0, 72);
 }
 
+function normalizeNumericId(row) {
+  const raw = String(row.tmdb_id || row.id || '').replace(/^(movie|tv|anime)-/i, '').trim();
+  return /^\d+$/.test(raw) ? raw : '';
+}
+
 function toPermalink(row) {
+  const numId = normalizeNumericId(row);
+  if (!numId) return '';
   const category =
-    row.category === 'anime' ? 'anime' : row.category === 'tv' || row.mediaType === 'tv' ? 'tv' : 'movie';
-  const clean = slugify(row.slug || row.title) || 'title';
+    row.category === 'anime'
+      ? 'anime'
+      : row.category === 'tv' || row.mediaType === 'tv' || row.media_type === 'tv'
+        ? 'tv'
+        : 'movie';
+  let clean = slugify(row.slug || row.title) || 'title';
   const year = Number(row.year) || 0;
+  // Strip duplicated trailing tmdb id or year from pre-built slugs
+  clean = clean.replace(new RegExp(`-${numId}$`), '');
+  if (year > 0) {
+    clean = clean.replace(new RegExp(`-${year}$`), '');
+  }
+  clean = clean.replace(/^-+|-+$/g, '') || 'title';
   const yearSuffix = year > 0 ? `-${year}` : '';
-  return `/${category}/${row.id}-${clean}${yearSuffix}`;
+  return `/${category}/${numId}-${clean}${yearSuffix}`;
 }
 
 function escapeXml(str) {
@@ -71,6 +89,8 @@ function escapeXml(str) {
 }
 
 function mapMediaRow(row) {
+  const loc = toPermalink(row);
+  if (!loc) return null;
   const image =
     typeof row.poster === 'string' && /^https?:\/\//.test(row.poster)
       ? row.poster
@@ -78,19 +98,19 @@ function mapMediaRow(row) {
         ? row.backdrop
         : '';
   return {
-    loc: toPermalink(row),
+    loc,
     lastmod: row.updatedAt || TODAY,
     changefreq: 'weekly',
     priority: '0.8',
     image,
-    imageTitle: row.year > 0 ? `${row.title} (${row.year})` : row.title,
+    imageTitle: Number(row.year) > 0 ? `${row.title} (${row.year})` : row.title,
   };
 }
 
 function writeUrlSet(filename, entries) {
   const seen = new Set();
   const deduped = entries.filter((e) => {
-    if (!e.loc || seen.has(e.loc)) return false;
+    if (!e || !e.loc || seen.has(e.loc)) return false;
     seen.add(e.loc);
     return true;
   });
@@ -113,20 +133,66 @@ function writeUrlSet(filename, entries) {
   return deduped.length;
 }
 
-const movieRows = readJsonSafe('movies.json').map(mapMediaRow);
-const tvRows = readJsonSafe('tv.json').map(mapMediaRow);
-const animeRows = readJsonSafe('anime.json').map(mapMediaRow);
+const movieRows = readJsonSafe('movies.json').map(mapMediaRow).filter(Boolean);
+const tvRows = readJsonSafe('tv.json').map(mapMediaRow).filter(Boolean);
+const animeRows = readJsonSafe('anime.json').map(mapMediaRow).filter(Boolean);
 
-const mainCount = writeUrlSet('sitemap.xml', [...staticRoutes, ...movieRows, ...tvRows, ...animeRows]);
-writeUrlSet('sitemap-movies.xml', movieRows);
-writeUrlSet('sitemap-tv.xml', tvRows);
-writeUrlSet('sitemap-anime.xml', animeRows);
+// Also support optional expanded catalog from tmdb-catalog.json if present (zero duplicates)
+const extraCatalogPayload = readJsonSafe('tmdb-catalog.json');
+const extraMovieRows = [];
+const extraTvRows = [];
+const extraAnimeRows = [];
+if (extraCatalogPayload && Array.isArray(extraCatalogPayload.items)) {
+  for (const row of extraCatalogPayload.items) {
+    if (!row || !row.title) continue;
+    const mapped = mapMediaRow(row);
+    if (!mapped) continue;
+    if (row.category === 'anime') extraAnimeRows.push(mapped);
+    else if (row.category === 'tv' || row.mediaType === 'tv' || row.media_type === 'tv')
+      extraTvRows.push(mapped);
+    else extraMovieRows.push(mapped);
+  }
+}
+
+const allMovieRows = [...movieRows, ...extraMovieRows];
+const allTvRows = [...tvRows, ...extraTvRows];
+const allAnimeRows = [...animeRows, ...extraAnimeRows];
+
+const industriesPayload = readJsonSafe('industries.json');
+const industryEntries =
+  industriesPayload && Array.isArray(industriesPayload.industries)
+    ? industriesPayload.industries
+        .filter((entry) => entry && entry.slug)
+        .map((entry) => ({
+          loc: entry.permalink || `/industry/${slugify(entry.slug)}`,
+          lastmod: TODAY,
+          changefreq: 'weekly',
+          priority: '0.7',
+        }))
+    : [];
+const industryRows = [
+  {loc: '/industries', lastmod: TODAY, changefreq: 'weekly', priority: '0.9'},
+  ...industryEntries,
+];
+
+const mainCount = writeUrlSet('sitemap.xml', [
+  ...staticRoutes,
+  ...industryRows,
+  ...allMovieRows,
+  ...allTvRows,
+  ...allAnimeRows,
+]);
+const moviesCount = writeUrlSet('sitemap-movies.xml', allMovieRows);
+const tvCount = writeUrlSet('sitemap-tv.xml', allTvRows);
+const animeCount = writeUrlSet('sitemap-anime.xml', allAnimeRows);
+const industriesCount = writeUrlSet('sitemap-industries.xml', industryRows);
 
 const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
   'sitemap.xml',
   'sitemap-movies.xml',
   'sitemap-tv.xml',
   'sitemap-anime.xml',
+  'sitemap-industries.xml',
 ]
   .map(
     (name) =>
@@ -135,7 +201,7 @@ const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="h
   .join('\n')}\n</sitemapindex>\n`;
 
 fs.writeFileSync(path.resolve('public/sitemap-index.xml'), indexXml);
-const imgCount = [...movieRows, ...tvRows, ...animeRows].filter((r) => r.image).length;
+const imgCount = [...allMovieRows, ...allTvRows, ...allAnimeRows].filter((r) => r.image).length;
 console.log(
-  `Generated Google-friendly sitemaps with ${mainCount} unique canonical URLs (${imgCount} with image:image poster tags).`,
+  `Generated Google-friendly sitemaps: ${mainCount} total unique URLs (movies=${moviesCount}, tv=${tvCount}, anime=${animeCount}, industries=${industriesCount}, withImages=${imgCount}).`,
 );

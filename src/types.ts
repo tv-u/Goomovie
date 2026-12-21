@@ -173,6 +173,8 @@ export interface RouteState {
     | 'anime'
     | 'kdrama'
     | 'collections'
+    | 'industries'
+    | 'industry'
     | 'genres'
     | 'reels'
     | 'details'

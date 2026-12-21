@@ -360,6 +360,16 @@ async function startServer() {
       params[mediaType === 'movie' ? 'primary_release_year' : 'first_air_date_year'] =
         req.query.year;
     }
+    if (typeof req.query.maxYear === 'string' && /^\d{4}$/.test(req.query.maxYear)) {
+      params[mediaType === 'movie' ? 'primary_release_date.lte' : 'first_air_date.lte'] =
+        `${req.query.maxYear}-12-31`;
+    }
+    if (typeof req.query.country === 'string' && /^[A-Z]{2}$/i.test(req.query.country)) {
+      params.with_origin_country = req.query.country.toUpperCase();
+    }
+    if (typeof req.query.genre === 'string' && /^\d{1,5}$/.test(req.query.genre)) {
+      params.with_genres = req.query.genre;
+    }
     if (rawType === 'anime') {
       params.with_genres = '16';
       params.with_original_language = 'ja';
