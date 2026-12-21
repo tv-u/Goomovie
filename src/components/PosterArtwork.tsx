@@ -9,6 +9,13 @@ interface PosterArtworkProps {
   useBackdrop?: boolean;
 }
 
+
+const TMDB_IMG = (v?: string | null) => {
+  if (!v) return '';
+  if (/^https?:\/\//i.test(v)) return v;
+  if (v.startsWith('/')) return `https://image.tmdb.org/t/p/w500${v}`;
+  return v;
+};
 export function PosterArtwork({
   item,
   className = '',
