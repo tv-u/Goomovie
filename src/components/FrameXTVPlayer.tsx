@@ -3,11 +3,13 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Flag,
   Maximize,
   Pause,
   Play,
   Plus,
+  RefreshCw,
   RotateCcw,
   RotateCw,
   Server,
@@ -26,10 +28,13 @@ import {
   DEFAULT_QUALITY_OPTIONS,
   STARTUP_TIMEOUT_MS,
   buildAvailableSources,
+  hasSeenSessionAd,
   isValidAuthorizedHttpsUrl,
   loadCustomHlsSources,
   loadLastQuality,
   loadLastWorkingSource,
+  markSessionAdSeen,
+  pickNextMonetagDirectLink,
   removeCustomHlsSource,
   saveCustomHlsSource,
   saveLastQuality,
@@ -47,6 +52,8 @@ import type {
   StreamSource,
   UserPreferences,
 } from '../types';
+
+const TIMEOUT_SECONDS = Math.round(STARTUP_TIMEOUT_MS / 1000);
 
 interface FrameXTVPlayerProps {
   mediaType: MediaType;
@@ -98,6 +105,9 @@ export function FrameXTVPlayer({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timeoutRef = useRef<number | null>(null);
   const failedIdsRef = useRef<Set<string>>(new Set());
+  const sourceStatesRef = useRef<Record<string, ServerState>>({});
+  const isPlayingRef = useRef<boolean>(false);
+  const pendingAdReturnRef = useRef<boolean>(false);
 
   const [customHls, setCustomHls] = useState<AuthorizedHlsSource[]>(() =>
     loadCustomHlsSources(tmdbId),
@@ -116,12 +126,20 @@ export function FrameXTVPlayer({
     const remembered = loadLastWorkingSource(mediaKey);
     if (remembered && allSources.some((s) => s.id === remembered)) return remembered;
     const prefMatch = allSources.find((s) => s.provider === prefs.defaultProvider);
-    return prefMatch?.id || allSources[0]?.id || 'fx-auto';
+    return prefMatch?.id || allSources[0]?.id || 'fx-vega';
   }, [mediaKey, allSources, prefs.defaultProvider]);
 
   const [activeSourceId, setActiveSourceId] = useState<string>(initialSourceId);
   const [sourceStates, setSourceStates] = useState<Record<string, ServerState>>({});
   const [elapsedWaitSec, setElapsedWaitSec] = useState<number>(0);
+  const [allFailed, setAllFailed] = useState<boolean>(false);
+
+  // Once-per-session sponsored play gate on the active streaming server window
+  const [adGateCleared, setAdGateCleared] = useState<boolean>(() =>
+    hasSeenSessionAd(mediaKey),
+  );
+  const [forceAutoplay, setForceAutoplay] = useState<boolean>(false);
+  const [monetagLink] = useState<string>(() => pickNextMonetagDirectLink());
 
   const [subtitle, setSubtitle] = useState<string>(prefs.defaultSub);
   const [speed, setSpeed] = useState<number>(1);
@@ -155,6 +173,15 @@ export function FrameXTVPlayer({
 
   const activeState: ServerState = sourceStates[activeSource?.id || ''] || 'ready';
 
+  // Keep refs synchronized for safe timeout callbacks
+  useEffect(() => {
+    sourceStatesRef.current = sourceStates;
+  }, [sourceStates]);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
   const visibleSources = useMemo(() => {
     if (audioFilter === 'All') return allSources;
     return allSources.filter((s) => s.audioTags.includes(audioFilter));
@@ -163,6 +190,106 @@ export function FrameXTVPlayer({
   const showNotice = useCallback((msg: string) => {
     setStatusMessage(msg);
   }, []);
+
+  const clearStartupTimer = useCallback(() => {
+    if (timeoutRef.current) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  }, []);
+
+  const markSourceState = useCallback((id: string, state: ServerState) => {
+    sourceStatesRef.current = {...sourceStatesRef.current, [id]: state};
+    setSourceStates((prev) => (prev[id] === state ? prev : {...prev, [id]: state}));
+  }, []);
+
+  const markWorkingSource = useCallback(
+    (id: string) => {
+      failedIdsRef.current.delete(id);
+      setAllFailed(false);
+      markSourceState(id, 'connected');
+      setLastWorkingId(id);
+      saveLastWorkingSource(mediaKey, id);
+      clearStartupTimer();
+    },
+    [markSourceState, mediaKey, clearStartupTimer],
+  );
+
+  const triggerFailover = useCallback(
+    (failedId: string, reason: string) => {
+      // Never interrupt an active playing stream
+      if (isPlayingRef.current || sourceStatesRef.current[failedId] === 'connected') {
+        return;
+      }
+
+      clearStartupTimer();
+      failedIdsRef.current.add(failedId);
+      markSourceState(failedId, 'error');
+      setIsLoaded(true);
+
+      if (!prefs.autoFailover) {
+        setAllFailed(true);
+        showNotice(`${reason} Auto failover is off — choose another server manually.`);
+        return;
+      }
+
+      const candidate = allSources.find(
+        (s) => s.id !== failedId && !failedIdsRef.current.has(s.id),
+      );
+      if (candidate) {
+        setAllFailed(false);
+        showNotice(`${reason} Switching to ${candidate.label}…`);
+        setActiveSourceId(candidate.id);
+      } else {
+        setAllFailed(true);
+        showNotice(`${reason} All available servers failed. Retry or select a server manually.`);
+      }
+    },
+    [allSources, clearStartupTimer, markSourceState, prefs.autoFailover, showNotice],
+  );
+
+  const unlockPlaybackAfterGate = useCallback(() => {
+    markSessionAdSeen(mediaKey);
+    setAdGateCleared(true);
+    setForceAutoplay(true);
+    setAllFailed(false);
+    showNotice(`Starting ${activeSource?.label || 'active server'}…`);
+  }, [activeSource?.label, mediaKey, showNotice]);
+
+  // Listen for return from sponsored partner tab (mobile back / tab switch) and start playback
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible' && pendingAdReturnRef.current) {
+        pendingAdReturnRef.current = false;
+        unlockPlaybackAfterGate();
+        // Gently nudge active HLS or frameXTV player once visible
+        if (activeSource?.kind === 'hls' && videoRef.current) {
+          void videoRef.current.play().catch(() => {});
+        } else {
+          sendPlayerCommand(iframeRef.current, {command: 'play'});
+        }
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [activeSource?.kind, unlockPlaybackAfterGate]);
+
+  // Sync custom HLS list, ad gate state, and last working source when media changes
+  useEffect(() => {
+    clearStartupTimer();
+    failedIdsRef.current.clear();
+    setAllFailed(false);
+    setAdGateCleared(hasSeenSessionAd(mediaKey));
+    setForceAutoplay(false);
+    pendingAdReturnRef.current = false;
+    setCustomHls(loadCustomHlsSources(tmdbId));
+    const remembered = loadLastWorkingSource(mediaKey);
+    setLastWorkingId(remembered);
+    if (remembered && allSources.some((s) => s.id === remembered)) {
+      setActiveSourceId(remembered);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mediaKey, tmdbId]);
 
   const qualityOptions = useMemo<QualityOption[]>(() => {
     if (activeSource?.kind === 'hls' && hlsLevels.length > 0) {
@@ -208,60 +335,6 @@ export function FrameXTVPlayer({
     [onUpdatePrefs, showNotice],
   );
 
-  const markSourceState = useCallback((id: string, state: ServerState) => {
-    setSourceStates((prev) => (prev[id] === state ? prev : {...prev, [id]: state}));
-  }, []);
-
-  const markWorkingSource = useCallback(
-    (id: string) => {
-      failedIdsRef.current.delete(id);
-      markSourceState(id, 'connected');
-      setLastWorkingId(id);
-      saveLastWorkingSource(mediaKey, id);
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
-    },
-    [markSourceState, mediaKey],
-  );
-
-  const triggerFailover = useCallback(
-    (failedId: string, reason: string) => {
-      failedIdsRef.current.add(failedId);
-      markSourceState(failedId, 'error');
-      setIsLoaded(true);
-
-      if (!prefs.autoFailover) {
-        showNotice(`${reason} Auto failover is off — select another source manually.`);
-        return;
-      }
-
-      const candidate = allSources.find(
-        (s) => s.id !== failedId && !failedIdsRef.current.has(s.id),
-      );
-      if (candidate) {
-        showNotice(`${reason} Switching to ${candidate.label}…`);
-        setActiveSourceId(candidate.id);
-      } else {
-        showNotice(`${reason} All available sources were attempted. Reload or add an authorized HLS stream.`);
-      }
-    },
-    [allSources, markSourceState, prefs.autoFailover, showNotice],
-  );
-
-  // Sync custom HLS list and last working source when media changes
-  useEffect(() => {
-    failedIdsRef.current.clear();
-    setCustomHls(loadCustomHlsSources(tmdbId));
-    const remembered = loadLastWorkingSource(mediaKey);
-    setLastWorkingId(remembered);
-    if (remembered && allSources.some((s) => s.id === remembered)) {
-      setActiveSourceId(remembered);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mediaKey, tmdbId]);
-
   const embedUrl = useMemo(() => {
     if (activeSource?.kind !== 'framextv') return null;
     return buildFrameXTVEmbedUrl({
@@ -269,7 +342,7 @@ export function FrameXTVPlayer({
       tmdbId,
       season: mediaType === 'tv' ? season : undefined,
       episode: mediaType === 'tv' ? episode : undefined,
-      autoplay: prefs.autoplay,
+      autoplay: forceAutoplay || prefs.autoplay,
       muted,
       controls: true,
       progress: true,
@@ -278,8 +351,8 @@ export function FrameXTVPlayer({
       episodeSelector: mediaType === 'tv',
       nextEpisode: mediaType === 'tv',
       defaultSub: subtitle,
-      provider: activeSource.provider || 'auto',
-      color: 'e50914',
+      provider: activeSource.provider || 'vega',
+      color: '00a8ff',
       t: startTime > 5 ? startTime : undefined,
       speed: speed !== 1 ? speed : undefined,
       title: item?.title,
@@ -291,6 +364,7 @@ export function FrameXTVPlayer({
     tmdbId,
     season,
     episode,
+    forceAutoplay,
     prefs.autoplay,
     prefs.autoSkipIntro,
     muted,
@@ -300,47 +374,44 @@ export function FrameXTVPlayer({
     item,
   ]);
 
-  // 8-second startup timeout monitor
+  // Strict 5-second startup failover monitor (runs only after ad gate clears and when not exhausted)
   useEffect(() => {
-    if (!activeSource) return;
+    if (!activeSource || !adGateCleared || allFailed) return;
+
+    const currentId = activeSource.id;
     setIsLoaded(false);
     setElapsedWaitSec(0);
-    markSourceState(activeSource.id, 'buffering');
+    markSourceState(currentId, 'buffering');
 
     const startMs = Date.now();
     const tick = window.setInterval(() => {
-      const sec = Math.min(8, Math.floor((Date.now() - startMs) / 1000));
+      const sec = Math.min(TIMEOUT_SECONDS, Math.floor((Date.now() - startMs) / 1000));
       setElapsedWaitSec(sec);
     }, 500);
 
-    if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+    clearStartupTimer();
     timeoutRef.current = window.setTimeout(() => {
-      // Only timeout if source has not yet moved to 'connected' or 'ready'
-      setSourceStates((prev) => {
-        const cur = prev[activeSource.id];
-        if (cur === 'connected' || cur === 'ready') return prev;
-        triggerFailover(activeSource.id, `${activeSource.label} timed out after 8 seconds.`);
-        return prev;
-      });
+      const currentStatus = sourceStatesRef.current[currentId];
+      if (currentStatus === 'connected' || currentStatus === 'ready' || isPlayingRef.current) {
+        return;
+      }
+      triggerFailover(currentId, `${activeSource.label} timed out after ${TIMEOUT_SECONDS}s.`);
     }, STARTUP_TIMEOUT_MS);
 
     return () => {
       window.clearInterval(tick);
-      if (timeoutRef.current) {
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = null;
-      }
+      clearStartupTimer();
     };
-  }, [activeSource, reloadNonce, markSourceState, triggerFailover]);
+  }, [activeSource, adGateCleared, allFailed, reloadNonce, markSourceState, triggerFailover, clearStartupTimer]);
 
-  // Real HLS.js attachment when an Authorized HLS source is selected
+  // Real HLS.js attachment when an Authorized HLS source is selected and gate is cleared
   useEffect(() => {
     if (hlsRef.current) {
       hlsRef.current.destroy();
       hlsRef.current = null;
     }
 
-    if (activeSource?.kind !== 'hls' || !activeSource.hlsUrl) return;
+    if (!adGateCleared || allFailed || activeSource?.kind !== 'hls' || !activeSource.hlsUrl) return;
     const video = videoRef.current;
     if (!video) return;
 
@@ -356,7 +427,7 @@ export function FrameXTVPlayer({
       if (startTime > 5 && video.duration > startTime) {
         video.currentTime = startTime;
       }
-      if (prefs.autoplay) {
+      if (forceAutoplay || prefs.autoplay) {
         void video.play().catch(() => {
           setIsPlaying(false);
         });
@@ -438,7 +509,22 @@ export function FrameXTVPlayer({
         hlsRef.current = null;
       }
     };
-  }, [activeSource, reloadNonce, startTime, prefs.autoplay, mediaType, season, episode, markWorkingSource, markSourceState, triggerFailover, onProgress]);
+  }, [
+    adGateCleared,
+    allFailed,
+    activeSource,
+    reloadNonce,
+    startTime,
+    forceAutoplay,
+    prefs.autoplay,
+    mediaType,
+    season,
+    episode,
+    markWorkingSource,
+    markSourceState,
+    triggerFailover,
+    onProgress,
+  ]);
 
   // Secure origin- and source-validated frameXTV PostMessage listener
   useEffect(() => {
@@ -495,8 +581,25 @@ export function FrameXTVPlayer({
     );
   }, [activeSource, mediaType, season, episode, duration, currentTime, markWorkingSource, onProgress, onEpisodeChange, showNotice]);
 
+  const handleRetryAllServers = useCallback(() => {
+    failedIdsRef.current.clear();
+    setAllFailed(false);
+    setSourceStates({});
+    sourceStatesRef.current = {};
+    const first = allSources[0];
+    if (first) {
+      setActiveSourceId(first.id);
+    }
+    setReloadNonce((n) => n + 1);
+    showNotice(`Retrying ${first?.label || 'primary server'}…`);
+  }, [allSources, showNotice]);
+
   const issueCommand = useCallback(
     (label: string, cmd: Parameters<typeof sendPlayerCommand>[1]) => {
+      if (!adGateCleared) {
+        unlockPlaybackAfterGate();
+        return;
+      }
       if (activeSource?.kind === 'hls' && videoRef.current) {
         const v = videoRef.current;
         if (cmd.command === 'play') void v.play();
@@ -510,7 +613,7 @@ export function FrameXTVPlayer({
       const ok = sendPlayerCommand(iframeRef.current, cmd);
       showNotice(ok ? `Sent ${label} command to frameXTV player.` : 'Player frame is not ready yet.');
     },
-    [activeSource, showNotice],
+    [adGateCleared, activeSource, showNotice, unlockPlaybackAfterGate],
   );
 
   const handleFullscreen = useCallback(() => {
@@ -540,6 +643,7 @@ export function FrameXTVPlayer({
     };
     const next = saveCustomHlsSource(tmdbId, entry);
     setCustomHls(next);
+    setAllFailed(false);
     setActiveSourceId(entry.id);
     setHlsLabelInput('');
     setHlsUrlInput('');
@@ -551,7 +655,7 @@ export function FrameXTVPlayer({
     const next = removeCustomHlsSource(tmdbId, id);
     setCustomHls(next);
     if (activeSourceId === id) {
-      setActiveSourceId('fx-auto');
+      setActiveSourceId(allSources.find((s) => s.id !== id)?.id || 'fx-vega');
     }
   };
 
@@ -606,95 +710,198 @@ export function FrameXTVPlayer({
   };
 
   const stateColor = (st: ServerState) => {
-    if (st === 'connected') return 'text-emerald-600 dark:text-emerald-400';
-    if (st === 'ready') return 'text-sky-600 dark:text-sky-400';
-    if (st === 'buffering') return 'text-amber-600 dark:text-amber-400';
-    if (st === 'error') return 'text-red-600 dark:text-red-400';
-    return 'text-zinc-500';
+    if (st === 'connected') return 'text-[#20D99A]';
+    if (st === 'ready') return 'text-[#00E5FF]';
+    if (st === 'buffering') return 'text-amber-300';
+    if (st === 'error') return 'text-[#F044A4]';
+    return 'text-[#AAB6C8]';
   };
 
   if (activeSource?.kind === 'framextv' && !embedUrl) {
     return (
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#121216] p-8 text-center">
-        <AlertTriangle className="mx-auto h-8 w-8 text-[#E50914]" aria-hidden="true" />
-        <h2 className="mt-3 text-lg font-semibold text-zinc-900 dark:text-white">
+      <div className="rounded-2xl border border-[#F044A4]/35 bg-[#0D1422] p-8 text-center">
+        <AlertTriangle className="mx-auto h-8 w-8 text-[#F044A4]" aria-hidden="true" />
+        <h2 className="mt-3 text-lg font-semibold text-white">
           Invalid TMDB Identifier
         </h2>
       </div>
     );
   }
 
+  const posterBackdrop = item?.backdrop || item?.poster || '';
+
   return (
     <div className="space-y-4">
-      {/* Player Stage */}
+      {/* Ultra-Premium Cinematic Player Container */}
       <div
         ref={containerRef}
-        className="relative aspect-video w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-black"
+        className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[#00A8FF]/30 bg-[#04070D] shadow-[0_24px_80px_-24px_rgba(0,168,255,0.4)]"
       >
-        {!isLoaded && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#08080a] px-6 text-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-2 border-zinc-700 border-t-[#E50914]" />
-            <p className="mt-4 text-sm font-medium text-zinc-200">
-              {activeSource?.label} · {stateLabel(activeState)}
-            </p>
-            <p className="mt-1 font-mono text-xs text-zinc-500 tabular-nums">
-              {t.player.startupTimeout}: {elapsedWaitSec}s / 8s
-            </p>
-          </div>
-        )}
+        {/* Subtle outer top gradient hairline */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[2px] bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF]" />
 
-        {activeSource?.kind === 'hls' ? (
-          <video
-            key={`${activeSource.hlsUrl}:${reloadNonce}`}
-            ref={videoRef}
-            controls
-            playsInline
-            muted={muted}
-            className="h-full w-full bg-black"
-          />
+        {/* Once-per-session Sponsored Play Gate on the active streaming server window */}
+        {!adGateCleared ? (
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#070B14]">
+            {posterBackdrop && /^https:\/\//.test(posterBackdrop) && (
+              <img
+                src={posterBackdrop}
+                alt={item?.title || 'Player backdrop'}
+                className="absolute inset-0 h-full w-full object-cover opacity-35 scale-105 blur-[2px]"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/65 to-[#0D1422]/60" />
+
+            <div className="relative z-10 mx-4 flex max-w-md flex-col items-center rounded-2xl border border-[#00A8FF]/35 bg-[#0D1422]/85 px-6 py-7 text-center backdrop-blur-xl shadow-2xl">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-lg border border-[#00E5FF]/30 bg-[#00A8FF]/15 px-3 py-1 text-[11px] font-semibold text-[#00E5FF]">
+                <Server className="h-3.5 w-3.5" aria-hidden="true" />
+                Active Server: {activeSource?.label || 'Vega'}
+              </div>
+
+              <h2 className="font-display text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                {item?.title || `TMDB ${tmdbId}`}
+              </h2>
+              <p className="mt-1.5 text-xs text-[#AAB6C8]">
+                Click Play to open a one-time partner tab for this session, then return right back for instant playback on {activeSource?.label || 'your active server'}.
+              </p>
+
+              <div className="mt-5 flex flex-col items-center gap-2.5 w-full sm:w-auto">
+                <a
+                  href={monetagLink}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  onClick={() => {
+                    pendingAdReturnRef.current = true;
+                    markSessionAdSeen(mediaKey);
+                    // Also unlock right away after a short beat so popup-blocked browsers never get stuck
+                    window.setTimeout(() => {
+                      unlockPlaybackAfterGate();
+                    }, 300);
+                  }}
+                  className="btn-primary h-12 w-full px-8 text-sm sm:w-auto"
+                >
+                  <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                  Play Now
+                  <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                </a>
+
+                <div className="flex items-center gap-3 text-[11px] text-[#AAB6C8]">
+                  <span>Sponsored · Once per session</span>
+                  <span aria-hidden="true">•</span>
+                  <button
+                    type="button"
+                    onClick={unlockPlaybackAfterGate}
+                    className="font-semibold text-[#00E5FF] hover:underline cursor-pointer"
+                  >
+                    Skip & Play
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : allFailed ? (
+          /* Exhausted / Error Panel */
+          <div className="flex h-full w-full flex-col items-center justify-center bg-[#070B14] px-6 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F044A4]/40 bg-[#F044A4]/15 text-[#F044A4]">
+              <AlertTriangle className="h-7 w-7" aria-hidden="true" />
+            </div>
+            <h3 className="mt-4 font-display text-lg font-bold text-white">
+              Unable to connect to servers
+            </h3>
+            <p className="mt-1.5 max-w-md text-xs text-[#AAB6C8]">
+              {statusMessage || `All checked servers timed out after ${TIMEOUT_SECONDS} seconds. You can retry all servers or pick one manually.`}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={handleRetryAllServers}
+                className="btn-primary h-10 px-5 text-xs"
+              >
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Retry All Servers
+              </button>
+              <button
+                type="button"
+                onClick={() => setServersOpen(true)}
+                className="btn-secondary h-10 px-5 text-xs"
+              >
+                <Server className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+                Choose Server Manually
+              </button>
+            </div>
+          </div>
         ) : (
-          <iframe
-            key={`${embedUrl}:${reloadNonce}`}
-            ref={iframeRef}
-            id="framextv-player"
-            src={embedUrl || ''}
-            title={`${item?.title ?? `TMDB ${tmdbId}`} embedded player`}
-            className="h-full w-full border-0"
-            allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-            allowFullScreen
-            referrerPolicy="origin"
-            onLoad={() => {
-              setIsLoaded(true);
-              if (activeSource) {
-                setSourceStates((prev) =>
-                  prev[activeSource.id] === 'connected'
-                    ? prev
-                    : {...prev, [activeSource.id]: 'ready'},
-                );
-                setLastWorkingId(activeSource.id);
-                saveLastWorkingSource(mediaKey, activeSource.id);
-                if (timeoutRef.current) {
-                  window.clearTimeout(timeoutRef.current);
-                  timeoutRef.current = null;
-                }
-              }
-            }}
-            onError={() => {
-              if (activeSource) {
-                triggerFailover(activeSource.id, `${activeSource.label} failed to load.`);
-              }
-            }}
-          />
+          <>
+            {!isLoaded && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#070B14]/95 px-6 text-center backdrop-blur-sm">
+                <div className="relative h-12 w-12">
+                  <div className="absolute inset-0 rounded-full border-2 border-[#141F32]" />
+                  <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#00E5FF] border-r-[#8758FF]" />
+                </div>
+                <p className="mt-4 text-sm font-bold text-white">
+                  Connecting to {activeSource?.label} · {stateLabel(activeState)}
+                </p>
+                <p className="mt-1 font-mono text-xs text-[#00E5FF] tabular-nums">
+                  {t.player.startupTimeout}: {elapsedWaitSec}s / {TIMEOUT_SECONDS}s
+                </p>
+                <div className="mt-3 h-1 w-44 overflow-hidden rounded-full bg-[#141F32]">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF] transition-all duration-300"
+                    style={{width: `${Math.min(100, (elapsedWaitSec / TIMEOUT_SECONDS) * 100)}%`}}
+                  />
+                </div>
+              </div>
+            )}
+
+            {activeSource?.kind === 'hls' ? (
+              <video
+                key={`${activeSource.hlsUrl}:${reloadNonce}`}
+                ref={videoRef}
+                controls
+                playsInline
+                muted={muted}
+                className="h-full w-full bg-black"
+              />
+            ) : (
+              <iframe
+                key={`${embedUrl}:${reloadNonce}`}
+                ref={iframeRef}
+                id="framextv-player"
+                src={embedUrl || ''}
+                title={`${item?.title ?? `TMDB ${tmdbId}`} embedded player`}
+                className="h-full w-full border-0"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="origin"
+                onLoad={() => {
+                  setIsLoaded(true);
+                  if (activeSource) {
+                    if (sourceStatesRef.current[activeSource.id] !== 'connected') {
+                      markSourceState(activeSource.id, 'ready');
+                    }
+                    setLastWorkingId(activeSource.id);
+                    saveLastWorkingSource(mediaKey, activeSource.id);
+                    clearStartupTimer();
+                  }
+                }}
+                onError={() => {
+                  if (activeSource) {
+                    triggerFailover(activeSource.id, `${activeSource.label} failed to load.`);
+                  }
+                }}
+              />
+            )}
+          </>
         )}
       </div>
 
-      {/* Transport & SDK Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-4 py-3">
-        <div className="flex flex-wrap items-center gap-1.5">
+      {/* Ultra-Premium Transport & Server Control Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#0D1422] px-4 py-3 shadow-lg">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => issueCommand('play', {command: 'play'})}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E50914] px-3 text-xs font-medium text-white hover:bg-[#c90812] cursor-pointer"
+            className="btn-primary h-9 px-3.5 text-xs"
           >
             <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             Play
@@ -702,7 +909,7 @@ export function FrameXTVPlayer({
           <button
             type="button"
             onClick={() => issueCommand('pause', {command: 'pause'})}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200 cursor-pointer"
+            className="btn-secondary h-9 px-3 text-xs"
           >
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
             Pause
@@ -711,7 +918,7 @@ export function FrameXTVPlayer({
             type="button"
             onClick={() => issueCommand('-15s', {command: 'seekBy', value: -15})}
             aria-label="Seek back 15 seconds"
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            className="btn-secondary h-9 px-2.5 text-xs"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             15s
@@ -720,7 +927,7 @@ export function FrameXTVPlayer({
             type="button"
             onClick={() => issueCommand('+15s', {command: 'seekBy', value: 15})}
             aria-label="Seek forward 15 seconds"
-            className="inline-flex h-9 items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            className="btn-secondary h-9 px-2.5 text-xs"
           >
             <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
             15s
@@ -737,18 +944,21 @@ export function FrameXTVPlayer({
               });
             }}
             aria-label={muted ? 'Unmute player' : 'Mute player'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            className="btn-icon h-9 w-9"
           >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {muted ? <VolumeX className="h-4 w-4 text-[#F044A4]" /> : <Volume2 className="h-4 w-4 text-[#00E5FF]" />}
           </button>
           <button
             type="button"
             onClick={() => {
+              if (activeSource) failedIdsRef.current.delete(activeSource.id);
+              setAllFailed(false);
               setReloadNonce((n) => n + 1);
               showNotice(`Reloading ${activeSource?.label}.`);
             }}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            className="btn-secondary h-9 px-3 text-xs"
           >
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             {t.player.reload}
           </button>
         </div>
@@ -760,7 +970,7 @@ export function FrameXTVPlayer({
                 type="button"
                 onClick={goPrevEpisode}
                 disabled={season === 1 && episode === 1}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                className="btn-secondary h-9 px-2.5 text-xs disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 Prev
@@ -768,7 +978,7 @@ export function FrameXTVPlayer({
               <button
                 type="button"
                 onClick={goNextEpisode}
-                className="inline-flex h-9 items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-[#E50914] cursor-pointer"
+                className="btn-secondary h-9 px-2.5 text-xs"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -777,7 +987,7 @@ export function FrameXTVPlayer({
                 type="button"
                 onClick={() => issueCommand('next episode', {command: 'nextEpisode'})}
                 aria-label="Skip to next episode"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                className="btn-icon h-9 w-9"
               >
                 <SkipForward className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -786,65 +996,66 @@ export function FrameXTVPlayer({
           <button
             type="button"
             onClick={() => setServersOpen(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-3 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:border-[#E50914] cursor-pointer whitespace-nowrap"
+            className="btn-secondary h-9 border-[#00A8FF]/45 bg-[#00A8FF]/10 px-3.5 text-xs font-bold text-white whitespace-nowrap"
           >
-            <Server className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+            <Server className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
             {activeSource?.label || 'Servers'}
           </button>
           <button
             type="button"
             onClick={() => setQualityOpen(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:border-[#E50914] cursor-pointer whitespace-nowrap"
+            className="btn-secondary h-9 border-[#8758FF]/40 bg-[#8758FF]/10 px-3 text-xs text-white whitespace-nowrap"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#c4b0ff]" aria-hidden="true" />
             {qualityOptions.find((q) => q.id === selectedQualityId)?.label || 'Auto'}
           </button>
           <button
             type="button"
             onClick={handleFullscreen}
             aria-label="Toggle fullscreen"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 cursor-pointer"
+            className="btn-icon h-9 w-9"
           >
             <Maximize className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => setShowReport((v) => !v)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] cursor-pointer"
+            className="btn-secondary h-9 px-3 text-xs"
           >
-            <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+            <Flag className="h-3.5 w-3.5 text-[#F044A4]" aria-hidden="true" />
             {t.player.reportIssue}
           </button>
         </div>
       </div>
 
-      {/* Connected / Ready / Standby Source Switcher */}
-      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4 space-y-4">
+      {/* Connected / Ready / Standby Server Selection Panel */}
+      <div className="rounded-2xl border border-white/10 bg-[#0D1422] p-5 space-y-4 shadow-lg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">
+            <h2 className="font-display text-base font-bold text-white flex items-center gap-2">
+              <Server className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
               {t.player.servers}
             </h2>
-            <p className="text-[11px] text-zinc-500">
-              Documented frameXTV providers and authorized HTTPS HLS streams only — no fabricated mirrors.
+            <p className="text-xs text-[#AAB6C8]">
+              Documented frameXTV providers and authorized HTTPS HLS streams — honest states with {TIMEOUT_SECONDS}s auto failover.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer">
+            <label className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#141F32] px-3 py-1.5 text-xs font-medium text-white cursor-pointer">
               <input
                 type="checkbox"
                 checked={prefs.autoFailover}
                 onChange={(e) => onUpdatePrefs({autoFailover: e.target.checked})}
-                className="rounded border-zinc-400 accent-[#E50914]"
+                className="rounded accent-[#00E5FF]"
               />
               {t.player.autoFailover}
             </label>
             <button
               type="button"
               onClick={() => setShowAddHls((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:border-[#E50914] cursor-pointer"
+              className="btn-secondary h-8 px-3 text-xs"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
               {t.player.addHls}
             </button>
           </div>
@@ -852,16 +1063,16 @@ export function FrameXTVPlayer({
 
         {/* Audio Language Filter */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="mr-1 text-zinc-500">{t.player.audioFilter}</span>
+          <span className="mr-1 font-medium text-[#AAB6C8]">{t.player.audioFilter}</span>
           {AUDIO_FILTER_TAGS.map((tag) => (
             <button
               key={tag}
               type="button"
               onClick={() => setAudioFilter(tag)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                 audioFilter === tag
-                  ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900'
-                  : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  ? 'bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] text-[#04101f] shadow-[0_6px_18px_-8px_rgba(0,229,255,0.75)]'
+                  : 'border border-white/10 bg-[#141F32] text-[#AAB6C8] hover:border-[#00A8FF]/45 hover:text-white'
               }`}
             >
               {tag === 'All' ? t.player.allAudio : tag}
@@ -869,7 +1080,7 @@ export function FrameXTVPlayer({
           ))}
         </div>
 
-        {/* Source List Grid */}
+        {/* Server Cards Grid */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {visibleSources.map((src) => {
             const isSelected = src.id === activeSource?.id;
@@ -877,22 +1088,27 @@ export function FrameXTVPlayer({
               ? activeState
               : sourceStates[src.id] === 'error'
                 ? 'error'
-                : 'standby';
+                : ['fx-vega', 'fx-nebula', 'fx-sirius', 'fx-solis'].includes(src.id) || src.kind === 'hls'
+                  ? 'ready'
+                  : 'standby';
             const isRemembered = lastWorkingId === src.id;
 
             return (
               <div
                 key={src.id}
-                className={`flex items-start justify-between gap-2 rounded-lg border p-3 transition-colors ${
+                className={`flex items-start justify-between gap-2 rounded-xl border p-3.5 transition-all ${
                   isSelected
-                    ? 'border-[#E50914] bg-[#E50914]/5'
-                    : 'border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600'
+                    ? st === 'connected'
+                      ? 'server-card-connected'
+                      : 'server-card-active'
+                    : 'border-white/10 bg-[#141F32]/75 hover:border-[#00A8FF]/50 hover:bg-[#141F32]'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => {
                     failedIdsRef.current.delete(src.id);
+                    setAllFailed(false);
                     setActiveSourceId(src.id);
                     if (src.provider) {
                       onUpdatePrefs({defaultProvider: src.provider});
@@ -901,25 +1117,25 @@ export function FrameXTVPlayer({
                   }}
                   className="min-w-0 flex-1 text-left cursor-pointer"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-xs font-semibold text-zinc-900 dark:text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-sm font-bold text-white">
                       {src.label}
                     </span>
-                    {isRemembered && (
-                      <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 shrink-0">
-                        · {t.player.lastWorking}
-                      </span>
-                    )}
+                    <span className={`shrink-0 text-[11px] font-bold ${stateColor(st)}`}>
+                      {stateLabel(st)}
+                    </span>
                   </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-500">
-                    <span className={`font-medium ${stateColor(st)}`}>{stateLabel(st)}</span>
-                    <span aria-hidden="true">·</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#AAB6C8]">
                     <span>{src.audioTags.join(' / ')}</span>
                     {src.quality && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono">{src.quality}</span>
-                      </>
+                      <span className="rounded bg-[#070B14]/70 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#00E5FF]">
+                        {src.quality}
+                      </span>
+                    )}
+                    {isRemembered && (
+                      <span className="font-mono text-[10px] font-semibold text-[#20D99A]">
+                        · {t.player.lastWorking}
+                      </span>
                     )}
                   </div>
                 </button>
@@ -928,7 +1144,7 @@ export function FrameXTVPlayer({
                     type="button"
                     onClick={() => handleRemoveCustomHls(src.id)}
                     aria-label={`Remove ${src.label}`}
-                    className="p-1 text-zinc-400 hover:text-[#E50914] cursor-pointer"
+                    className="rounded-lg p-1 text-[#AAB6C8] hover:bg-[#F044A4]/15 hover:text-[#F044A4] cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -942,7 +1158,7 @@ export function FrameXTVPlayer({
         {showAddHls && (
           <form
             onSubmit={handleAddCustomHls}
-            className="grid grid-cols-1 gap-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 p-4 sm:grid-cols-12"
+            className="grid grid-cols-1 gap-3 rounded-xl border border-[#00A8FF]/30 bg-[#070B14]/80 p-4 sm:grid-cols-12"
           >
             <div className="sm:col-span-3">
               <input
@@ -951,7 +1167,7 @@ export function FrameXTVPlayer({
                 onChange={(e) => setHlsLabelInput(e.target.value)}
                 placeholder="Label (e.g. Authorized Mirror Hindi)"
                 maxLength={60}
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121216] px-3 py-2 text-xs text-zinc-900 dark:text-white"
+                className="w-full rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 text-xs text-white placeholder:text-[#AAB6C8]/60"
               />
             </div>
             <div className="sm:col-span-5">
@@ -961,7 +1177,7 @@ export function FrameXTVPlayer({
                 value={hlsUrlInput}
                 onChange={(e) => setHlsUrlInput(e.target.value)}
                 placeholder="https://example.com/stream/playlist.m3u8"
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121216] px-3 py-2 text-xs font-mono text-zinc-900 dark:text-white"
+                className="w-full rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 font-mono text-xs text-white placeholder:text-[#AAB6C8]/60"
               />
             </div>
             <div className="sm:col-span-2">
@@ -969,7 +1185,7 @@ export function FrameXTVPlayer({
                 value={hlsAudioInput}
                 onChange={(e) => setHlsAudioInput(e.target.value as AudioLanguageTag)}
                 aria-label="Stream audio language"
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121216] px-3 py-2 text-xs text-zinc-900 dark:text-white"
+                className="w-full rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 text-xs text-white"
               >
                 <option value="Hindi">Hindi</option>
                 <option value="English">English</option>
@@ -981,23 +1197,23 @@ export function FrameXTVPlayer({
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#E50914] px-3 py-2 text-xs font-semibold text-white hover:bg-[#c90812] cursor-pointer"
+                className="btn-success h-9 w-full px-3 text-xs"
               >
                 Add & Play
               </button>
             </div>
             {hlsError && (
-              <p className="sm:col-span-12 text-xs text-red-500">{hlsError}</p>
+              <p className="sm:col-span-12 text-xs font-medium text-[#F044A4]">{hlsError}</p>
             )}
           </form>
         )}
 
-        {/* Subtitle, Speed, Intro Skip & Telemetry Row */}
-        <div className="grid grid-cols-1 gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-4 sm:grid-cols-12 items-end">
+        {/* Subtitle, Speed, Intro Skip & Status Row */}
+        <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-4 sm:grid-cols-12 items-end">
           <div className="sm:col-span-3 space-y-1">
             <label
               htmlFor="player-subtitle-select"
-              className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+              className="block text-xs font-semibold text-[#AAB6C8]"
             >
               {t.player.subtitle}
             </label>
@@ -1013,7 +1229,7 @@ export function FrameXTVPlayer({
                   value: code,
                 });
               }}
-              className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 text-xs text-white"
             >
               {SUBTITLE_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -1026,7 +1242,7 @@ export function FrameXTVPlayer({
           <div className="sm:col-span-2 space-y-1">
             <label
               htmlFor="player-speed-select"
-              className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
+              className="block text-xs font-semibold text-[#AAB6C8]"
             >
               {t.player.speed}
             </label>
@@ -1038,7 +1254,7 @@ export function FrameXTVPlayer({
                 setSpeed(nextSpeed);
                 issueCommand(`speed ${nextSpeed}x`, {command: 'setSpeed', value: nextSpeed});
               }}
-              className="w-full rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs font-mono text-zinc-900 dark:text-zinc-100 tabular-nums"
+              className="w-full rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 font-mono text-xs text-white tabular-nums"
             >
               {SPEED_OPTIONS.map((s) => (
                 <option key={s} value={s}>
@@ -1048,8 +1264,8 @@ export function FrameXTVPlayer({
             </select>
           </div>
 
-          <div className="sm:col-span-4 flex items-center gap-2 font-mono text-xs text-zinc-500 tabular-nums pb-2">
-            <span className={stateColor(activeState)}>{stateLabel(activeState)}</span>
+          <div className="sm:col-span-4 flex items-center gap-2 font-mono text-xs text-[#AAB6C8] tabular-nums pb-2">
+            <span className={`font-bold ${stateColor(activeState)}`}>{stateLabel(activeState)}</span>
             <span aria-hidden="true">·</span>
             <span>{isPlaying ? 'Playing' : 'Idle'}</span>
             <span aria-hidden="true">·</span>
@@ -1060,12 +1276,12 @@ export function FrameXTVPlayer({
           </div>
 
           <div className="sm:col-span-3 flex sm:justify-end pb-2">
-            <label className="inline-flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-300 cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-xs text-[#AAB6C8] cursor-pointer">
               <input
                 type="checkbox"
                 checked={prefs.autoSkipIntro}
                 onChange={(e) => onUpdatePrefs({autoSkipIntro: e.target.checked})}
-                className="rounded border-zinc-400 accent-[#E50914]"
+                className="rounded accent-[#00E5FF]"
               />
               {t.player.skipIntro}
             </label>
@@ -1074,7 +1290,7 @@ export function FrameXTVPlayer({
       </div>
 
       {statusMessage && (
-        <p role="status" className="text-xs text-zinc-600 dark:text-zinc-300 px-1">
+        <p role="status" className="px-1 text-xs font-medium text-[#00E5FF]">
           {statusMessage}
         </p>
       )}
@@ -1082,20 +1298,20 @@ export function FrameXTVPlayer({
       {showReport && (
         <form
           onSubmit={handleSubmitReport}
-          className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4 space-y-3"
+          className="rounded-2xl border border-[#F044A4]/30 bg-[#0D1422] p-5 space-y-3"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
+            <h3 className="text-sm font-bold text-white">
               {t.player.reportIssue}
             </h3>
-            <span className="text-xs text-zinc-500 font-mono">
+            <span className="font-mono text-xs text-[#AAB6C8]">
               {mediaType.toUpperCase()} {tmdbId}
               {mediaType === 'tv' ? ` · S${season} E${episode}` : ''}
             </span>
           </div>
           {reportSaved ? (
-            <p className="text-sm text-emerald-600 dark:text-emerald-400">
-              Issue saved locally. Try switching source or adding an authorized HLS stream.
+            <p className="text-sm font-medium text-[#20D99A]">
+              Issue saved locally. Try switching servers or adding an authorized HLS stream.
             </p>
           ) : (
             <>
@@ -1103,10 +1319,10 @@ export function FrameXTVPlayer({
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100"
+                  className="rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 text-xs text-white"
                 >
                   <option>Stream did not load</option>
-                  <option>Startup timeout (8s)</option>
+                  <option>Startup timeout ({TIMEOUT_SECONDS}s)</option>
                   <option>Provider unavailable</option>
                   <option>Audio or subtitle mismatch</option>
                   <option>Excessive buffering</option>
@@ -1117,20 +1333,20 @@ export function FrameXTVPlayer({
                   onChange={(e) => setReportNotes(e.target.value)}
                   placeholder="Optional details (browser, source)"
                   maxLength={200}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-xs text-zinc-900 dark:text-zinc-100"
+                  className="rounded-lg border border-white/15 bg-[#141F32] px-3 py-2 text-xs text-white placeholder:text-[#AAB6C8]/60"
                 />
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#E50914] px-4 py-2 text-xs font-medium text-white hover:bg-[#c90812] cursor-pointer"
+                  className="btn-danger h-9 px-4 text-xs"
                 >
                   Submit Report
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowReport(false)}
-                  className="rounded-lg border border-zinc-200 dark:border-zinc-700 px-4 py-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer"
+                  className="btn-secondary h-9 px-4 text-xs"
                 >
                   Cancel
                 </button>
@@ -1148,6 +1364,7 @@ export function FrameXTVPlayer({
         lastWorkingId={lastWorkingId}
         onSelect={(src) => {
           failedIdsRef.current.delete(src.id);
+          setAllFailed(false);
           setActiveSourceId(src.id);
           if (src.provider) {
             onUpdatePrefs({defaultProvider: src.provider});

@@ -88,15 +88,16 @@ export function LazyRail({
         <div className="flex items-baseline gap-3 min-w-0">
           <h2
             id={`rail-heading-${id}`}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-white truncate"
+            className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate flex items-center gap-2.5"
           >
-            {title}
+            <span className="inline-block h-5 w-1 rounded-full bg-gradient-to-b from-[#00A8FF] via-[#00E5FF] to-[#8758FF]" aria-hidden="true" />
+            <span className="truncate">{title}</span>
           </h2>
           {onViewAll && (
             <button
               type="button"
               onClick={onViewAll}
-              className="inline-flex items-center gap-0.5 text-xs font-medium text-[#00A8E1] hover:text-[#B8F35A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-0.5 text-xs font-bold text-[#00A8FF] hover:text-[#00E5FF] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {viewAllLabel}
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,7 +111,7 @@ export function LazyRail({
             onClick={() => scrollByStep(-1)}
             disabled={!canPrev || !visible}
             aria-label={`Scroll ${title} left`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101720] text-zinc-700 dark:text-[#A7B0BD] hover:border-[#00A8E1] hover:text-[#00A8E1] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn-icon h-8 w-8 rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -119,7 +120,7 @@ export function LazyRail({
             onClick={() => scrollByStep(1)}
             disabled={!canNext || !visible}
             aria-label={`Scroll ${title} right`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101720] text-zinc-700 dark:text-[#A7B0BD] hover:border-[#00A8E1] hover:text-[#00A8E1] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn-icon h-8 w-8 rounded-full disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -133,8 +134,8 @@ export function LazyRail({
               key={idx}
               className={
                 skeletonType === 'landscape'
-                  ? 'w-[75%] sm:w-[44%] lg:w-[24%] shrink-0 aspect-video rounded-xl bg-zinc-200 dark:bg-[#101720] animate-pulse'
-                  : 'w-[44%] min-w-[144px] sm:w-[29%] md:w-[22%] lg:w-[15%] shrink-0 aspect-[2/3] rounded-xl bg-zinc-200 dark:bg-[#101720] animate-pulse'
+                  ? 'w-[75%] sm:w-[44%] lg:w-[24%] shrink-0 aspect-video rounded-2xl bg-slate-200 dark:skeleton-shimmer'
+                  : 'w-[44%] min-w-[144px] sm:w-[29%] md:w-[22%] lg:w-[15%] shrink-0 aspect-[2/3] rounded-2xl bg-slate-200 dark:skeleton-shimmer'
               }
             />
           ))}

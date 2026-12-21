@@ -1,6 +1,11 @@
 /**
- * Client-side 15-minute configurable API cache + concurrency-limited request queue (max 4).
- * Prevents hammering TMDB proxy endpoints and provides graceful retry/fallback on transient errors.
+ * Client-side 15-minute configurable API cache with:
+ * - In-memory fast cache
+ * - sessionStorage fast persistence across soft navigations
+ * - localStorage 15-minute fallback persistence
+ * - In-flight request deduplication (prevents duplicate concurrent fetches)
+ * - Concurrency-limited request queue (max 4 simultaneous requests)
+ * - Optional AbortSignal pass-through
  */
 
 export const DEFAULT_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -13,6 +18,7 @@ interface CacheEnvelope<T> {
 }
 
 const memoryCache = new Map<string, CacheEnvelope<unknown>>();
+const inFlight = new Map<string, Promise<unknown>>();
 let activeCount = 0;
 const queue: Array<() => void> = [];
 
@@ -43,14 +49,14 @@ function enqueue<T>(fn: () => Promise<T>): Promise<T> {
   });
 }
 
-function readFromStorage<T>(key: string): CacheEnvelope<T> | null {
+function readFromStore<T>(store: Storage, key: string): CacheEnvelope<T> | null {
   try {
-    const raw = window.localStorage.getItem(`${STORAGE_PREFIX}${key}`);
+    const raw = store.getItem(`${STORAGE_PREFIX}${key}`);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CacheEnvelope<T>;
     if (!parsed || typeof parsed.expiresAt !== 'number') return null;
     if (Date.now() > parsed.expiresAt) {
-      window.localStorage.removeItem(`${STORAGE_PREFIX}${key}`);
+      store.removeItem(`${STORAGE_PREFIX}${key}`);
       return null;
     }
     return parsed;
@@ -59,11 +65,11 @@ function readFromStorage<T>(key: string): CacheEnvelope<T> | null {
   }
 }
 
-function writeToStorage<T>(key: string, envelope: CacheEnvelope<T>): void {
+function writeToStore<T>(store: Storage, key: string, envelope: CacheEnvelope<T>): void {
   try {
-    window.localStorage.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(envelope));
+    store.setItem(`${STORAGE_PREFIX}${key}`, JSON.stringify(envelope));
   } catch {
-    // Ignore storage quota or private-mode failures
+    // Ignore quota or private-mode failures
   }
 }
 
@@ -72,10 +78,24 @@ export function getCachedValue<T>(key: string): T | null {
   if (mem && Date.now() <= mem.expiresAt) {
     return mem.value;
   }
-  const stored = readFromStorage<T>(key);
-  if (stored) {
-    memoryCache.set(key, stored);
-    return stored.value;
+  try {
+    const sess = readFromStore<T>(window.sessionStorage, key);
+    if (sess) {
+      memoryCache.set(key, sess);
+      return sess.value;
+    }
+  } catch {
+    // Ignore
+  }
+  try {
+    const local = readFromStore<T>(window.localStorage, key);
+    if (local) {
+      memoryCache.set(key, local);
+      writeToStore(window.sessionStorage, key, local);
+      return local.value;
+    }
+  } catch {
+    // Ignore
   }
   return null;
 }
@@ -90,28 +110,41 @@ export function setCachedValue<T>(
     expiresAt: Date.now() + Math.max(1000, ttlMs),
   };
   memoryCache.set(key, envelope);
-  writeToStorage(key, envelope);
-}
-
-export function clearApiCache(): void {
-  memoryCache.clear();
   try {
-    const keysToRemove: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i += 1) {
-      const k = window.localStorage.key(i);
-      if (k && k.startsWith(STORAGE_PREFIX)) keysToRemove.push(k);
-    }
-    for (const k of keysToRemove) {
-      window.localStorage.removeItem(k);
-    }
+    writeToStore(window.sessionStorage, key, envelope);
+  } catch {
+    // Ignore
+  }
+  try {
+    writeToStore(window.localStorage, key, envelope);
   } catch {
     // Ignore
   }
 }
 
+export function clearApiCache(): void {
+  memoryCache.clear();
+  inFlight.clear();
+  for (const getStore of [() => window.sessionStorage, () => window.localStorage]) {
+    try {
+      const store = getStore();
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < store.length; i += 1) {
+        const k = store.key(i);
+        if (k && k.startsWith(STORAGE_PREFIX)) keysToRemove.push(k);
+      }
+      for (const k of keysToRemove) {
+        store.removeItem(k);
+      }
+    } catch {
+      // Ignore
+    }
+  }
+}
+
 export async function cachedFetchJson<T>(
   url: string,
-  options: {ttlMs?: number; retries?: number; cacheKey?: string} = {},
+  options: {ttlMs?: number; retries?: number; cacheKey?: string; signal?: AbortSignal} = {},
 ): Promise<T | null> {
   const ttlMs = options.ttlMs ?? DEFAULT_CACHE_TTL_MS;
   const retries = options.retries ?? 1;
@@ -120,11 +153,20 @@ export async function cachedFetchJson<T>(
   const hit = getCachedValue<T>(key);
   if (hit !== null) return hit;
 
-  return enqueue(async () => {
+  if (!options.signal) {
+    const existing = inFlight.get(key) as Promise<T | null> | undefined;
+    if (existing) return existing;
+  }
+
+  const task = enqueue(async () => {
     let attempt = 0;
     while (attempt <= retries) {
+      if (options.signal?.aborted) return null;
       try {
-        const res = await fetch(url, {headers: {Accept: 'application/json'}});
+        const res = await fetch(url, {
+          headers: {Accept: 'application/json'},
+          signal: options.signal,
+        });
         if (!res.ok) {
           if (res.status >= 400 && res.status < 500) return null;
           throw new Error(`HTTP_${res.status}`);
@@ -132,12 +174,23 @@ export async function cachedFetchJson<T>(
         const data = (await res.json()) as T;
         setCachedValue(key, data, ttlMs);
         return data;
-      } catch {
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') return null;
+        if (options.signal?.aborted) return null;
         attempt += 1;
         if (attempt > retries) return null;
-        await new Promise((r) => window.setTimeout(r, 350 * attempt));
+        await new Promise((r) => window.setTimeout(r, 320 * attempt));
       }
     }
     return null;
   });
+
+  if (!options.signal) {
+    inFlight.set(key, task);
+    task.finally(() => {
+      if (inFlight.get(key) === task) inFlight.delete(key);
+    });
+  }
+
+  return task;
 }

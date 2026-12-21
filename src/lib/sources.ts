@@ -4,8 +4,51 @@ import {FRAMEXTV_PROVIDERS} from './framextv';
 const LAST_SOURCE_KEY = 'googoo_last_working_source_v1';
 const CUSTOM_HLS_KEY = 'googoo_custom_hls_sources_v1';
 const LAST_QUALITY_KEY = 'googoo_last_quality_v1';
+const SESSION_AD_KEY = 'googoo_ad_seen_v1';
+const SESSION_AD_INDEX_KEY = 'googoo_ad_rot_v1';
 
-export const STARTUP_TIMEOUT_MS = 8000;
+/** Strictly 5-second server startup failover timeout */
+export const STARTUP_TIMEOUT_MS = 5000;
+
+/** User-configured sponsored direct links shown once per active playback session */
+export const MONETAG_DIRECT_LINKS = [
+  'https://uplcm.com/4/12282219',
+  'https://uplcm.com/4/10649566',
+] as const;
+
+export function pickNextMonetagDirectLink(): string {
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_AD_INDEX_KEY);
+    const idx = raw ? Number.parseInt(raw, 10) : 0;
+    const safeIdx = Number.isFinite(idx) && idx >= 0 ? idx % MONETAG_DIRECT_LINKS.length : 0;
+    window.sessionStorage.setItem(SESSION_AD_INDEX_KEY, String((safeIdx + 1) % MONETAG_DIRECT_LINKS.length));
+    return MONETAG_DIRECT_LINKS[safeIdx];
+  } catch {
+    return MONETAG_DIRECT_LINKS[0];
+  }
+}
+
+export function hasSeenSessionAd(sessionKey: string): boolean {
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_AD_KEY);
+    if (!raw) return false;
+    const seen = JSON.parse(raw) as Record<string, number>;
+    return Boolean(seen[sessionKey]);
+  } catch {
+    return false;
+  }
+}
+
+export function markSessionAdSeen(sessionKey: string): void {
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_AD_KEY);
+    const seen = raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    seen[sessionKey] = Date.now();
+    window.sessionStorage.setItem(SESSION_AD_KEY, JSON.stringify(seen));
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+}
 
 export interface ExtendedServerDef {
   id: string;

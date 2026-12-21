@@ -99,21 +99,21 @@ export function WatchPage({
             onClick={() =>
               item ? onNavigate(buildMediaPermalink(item)) : onNavigate('/')
             }
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-[#E50914] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-[#AAB6C8] hover:text-[#00E5FF] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             {item ? `Back to ${item.title}` : 'Back to Home'}
           </button>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-3xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             {item?.title ?? `TMDB ${tmdbId}`}
             {mediaType === 'tv' && (
-              <span className="ml-2 font-mono text-base font-medium text-zinc-500 dark:text-zinc-400">
+              <span className="ml-2 font-mono text-base font-semibold text-[#00E5FF]">
                 S{season} E{episode}
               </span>
             )}
           </h1>
           {priorEntry && priorEntry.currentTime > 5 && (
-            <p className="text-xs text-zinc-500 font-mono tabular-nums">
+            <p className="text-xs text-[#20D99A] font-mono tabular-nums">
               Resuming from saved position {formatTime(priorEntry.currentTime)}
             </p>
           )}
@@ -123,11 +123,11 @@ export function WatchPage({
           <button
             type="button"
             onClick={() => onToggleSave(item)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121216] px-4 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:border-[#E50914] transition-colors cursor-pointer"
+            className="btn-secondary h-10 px-4 text-xs"
           >
             {isSaved ? (
               <>
-                <BookmarkCheck className="h-4 w-4 text-[#E50914]" aria-hidden="true" />
+                <BookmarkCheck className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
                 Saved in My List
               </>
             ) : (
@@ -159,9 +159,9 @@ export function WatchPage({
         </div>
 
         {mediaType === 'tv' && (
-          <aside className="xl:col-span-3 space-y-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4">
+          <aside className="xl:col-span-3 space-y-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-4 shadow-lg">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">
+              <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                 Season {season} Episodes
               </h2>
               {item?.seasons && (
@@ -171,7 +171,7 @@ export function WatchPage({
                   onChange={(e) =>
                     onNavigate(`/watch/tv/${tmdbId}/${Number(e.target.value)}/1`)
                   }
-                  className="rounded-md border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-2 py-1 text-xs font-mono text-zinc-900 dark:text-zinc-100"
+                  className="rounded-lg border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-2 py-1 text-xs font-mono text-slate-900 dark:text-white"
                 >
                   {item.seasons.map((s) => (
                     <option key={s.seasonNumber} value={s.seasonNumber}>
@@ -189,10 +189,10 @@ export function WatchPage({
                     key={ep}
                     type="button"
                     onClick={() => onNavigate(`/watch/tv/${tmdbId}/${season}/${ep}`)}
-                    className={`rounded-lg px-3 py-2 text-left text-xs font-mono tabular-nums transition-colors cursor-pointer ${
+                    className={`rounded-xl px-3 py-2 text-left text-xs font-mono tabular-nums transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#E50914] text-white font-semibold'
-                        : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800'
+                        ? 'bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] text-[#04101f] font-bold shadow-[0_6px_16px_-6px_rgba(0,229,255,0.75)]'
+                        : 'bg-slate-100 dark:bg-[#141F32] text-slate-700 dark:text-[#AAB6C8] border border-transparent hover:border-[#00A8FF]/50 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     Ep {ep}
@@ -205,20 +205,20 @@ export function WatchPage({
       </div>
 
       {item?.overview && (
-        <div className="max-w-3xl space-y-2 border-t border-zinc-200 dark:border-zinc-800 pt-6">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-white">Synopsis</h2>
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <div className="max-w-3xl space-y-2 border-t border-slate-200 dark:border-white/10 pt-6">
+          <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">Synopsis</h2>
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-[#AAB6C8]">
             {item.overview}
           </p>
           {item.animeNote && (
-            <p className="pt-1 text-xs text-amber-700 dark:text-amber-400">{item.animeNote}</p>
+            <p className="pt-1 text-xs text-amber-700 dark:text-amber-300">{item.animeNote}</p>
           )}
         </div>
       )}
 
       {similar.length > 0 && (
-        <section className="space-y-4 border-t border-zinc-200 dark:border-zinc-800 pt-8">
-          <h2 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+        <section className="space-y-4 border-t border-slate-200 dark:border-white/10 pt-8">
+          <h2 className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
             More Like This
           </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">

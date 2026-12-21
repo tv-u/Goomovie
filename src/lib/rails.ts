@@ -167,7 +167,7 @@ export function buildThirtyRails(params: {
         language: 'EN',
         poster: h.poster,
         backdrop: h.poster,
-        palette: ['#171F2A', '#080B10'],
+        palette: ['#141F32', '#070B14'],
         source: 'curated',
       });
     }

@@ -65,17 +65,17 @@ function BackupControls({
         type="button"
         onClick={handleExport}
         disabled={myList.length === 0 && history.length === 0}
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] hover:text-zinc-900 dark:hover:text-white disabled:opacity-40 cursor-pointer whitespace-nowrap"
+        className="btn-secondary h-9 px-3 text-xs disabled:opacity-40 whitespace-nowrap"
       >
-        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+        <Download className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
         Export JSON
       </button>
       <button
         type="button"
         onClick={() => fileRef.current?.click()}
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] hover:text-zinc-900 dark:hover:text-white cursor-pointer whitespace-nowrap"
+        className="btn-secondary h-9 px-3 text-xs whitespace-nowrap"
       >
-        <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+        <Upload className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
         Import JSON
       </button>
       <input
@@ -122,15 +122,15 @@ export function MyListPage({
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-12 text-center space-y-4">
-          <Bookmark className="mx-auto h-8 w-8 text-zinc-400" aria-hidden="true" />
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-12 text-center space-y-4">
+          <Bookmark className="mx-auto h-8 w-8 text-[#00E5FF]" aria-hidden="true" />
+          <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
             Your watchlist is empty. Save titles while browsing to return to them quickly.
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/movies')}
-            className="rounded-lg bg-[#E50914] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#c90812] cursor-pointer"
+            className="btn-primary h-10 px-5 text-xs"
           >
             Browse Movies
           </button>
@@ -185,7 +185,7 @@ export function HistoryPage({
             <button
               type="button"
               onClick={onClearAll}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 px-3.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] hover:text-[#E50914] cursor-pointer"
+              className="btn-danger h-9 px-3.5 text-xs"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               Clear History
@@ -195,21 +195,21 @@ export function HistoryPage({
       </div>
 
       {history.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-12 text-center space-y-4">
-          <Clock className="mx-auto h-8 w-8 text-zinc-400" aria-hidden="true" />
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-12 text-center space-y-4">
+          <Clock className="mx-auto h-8 w-8 text-[#00E5FF]" aria-hidden="true" />
+          <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
             No watch history recorded yet. Start watching any movie or episode to track progress.
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="rounded-lg bg-[#E50914] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#c90812] cursor-pointer"
+            className="btn-primary h-10 px-5 text-xs"
           >
             Explore Home
           </button>
         </div>
       ) : (
-        <div className="divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216]">
+        <div className="divide-y divide-slate-200 dark:divide-white/10 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] overflow-hidden">
           {history.map((entry) => {
             const pct =
               entry.duration > 0
@@ -223,17 +223,17 @@ export function HistoryPage({
             return (
               <div
                 key={`${entry.mediaType}:${entry.id}:${entry.season ?? 0}:${entry.episode ?? 0}`}
-                className="flex flex-wrap items-center justify-between gap-4 p-4"
+                className="flex flex-wrap items-center justify-between gap-4 p-4 hover:bg-slate-50 dark:hover:bg-[#141F32]/70 transition-colors"
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <button
                     type="button"
                     onClick={() => onNavigate(watchPath)}
-                    className="text-left text-sm font-semibold text-zinc-900 dark:text-white hover:text-[#E50914] cursor-pointer"
+                    className="text-left text-sm font-bold text-slate-900 dark:text-white hover:text-[#00E5FF] cursor-pointer"
                   >
                     {entry.title}
                   </button>
-                  <p className="text-xs text-zinc-500 font-mono tabular-nums">
+                  <p className="text-xs text-slate-500 dark:text-[#AAB6C8] font-mono tabular-nums">
                     {entry.mediaType === 'tv'
                       ? `TV · S${entry.season ?? 1} E${entry.episode ?? 1}`
                       : 'Movie'}
@@ -249,7 +249,7 @@ export function HistoryPage({
                   <button
                     type="button"
                     onClick={() => onNavigate(watchPath)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E50914] px-3.5 text-xs font-medium text-white hover:bg-[#c90812] cursor-pointer"
+                    className="btn-primary h-9 px-3.5 text-xs"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                     Resume
@@ -258,7 +258,7 @@ export function HistoryPage({
                     type="button"
                     onClick={() => onRemove(entry)}
                     aria-label={`Remove ${entry.title} from history`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-[#E50914] cursor-pointer"
+                    className="btn-icon h-9 w-9 hover:text-[#F044A4]"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>

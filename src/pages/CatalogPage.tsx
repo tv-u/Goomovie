@@ -91,9 +91,9 @@ export function CatalogPage({
           type="button"
           onClick={handleSurpriseMe}
           disabled={items.length === 0}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-4 text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:border-[#E50914] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+          className="btn-secondary h-10 px-4 text-xs disabled:opacity-40 whitespace-nowrap"
         >
-          <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+          <Shuffle className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
           Surprise Me
         </button>
       </div>
@@ -104,7 +104,7 @@ export function CatalogPage({
           aria-label="Filter by industry"
           value={industry}
           onChange={(e) => setIndustry(e.target.value)}
-          className="h-10 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+          className="h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1422] px-3 text-xs font-medium text-slate-800 dark:text-white"
         >
           {WORLD_INDUSTRIES.map((ind) => (
             <option key={ind.id} value={ind.id}>
@@ -117,7 +117,7 @@ export function CatalogPage({
           aria-label="Filter by genre"
           value={genre}
           onChange={(e) => setGenre(e.target.value)}
-          className="h-10 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+          className="h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1422] px-3 text-xs font-medium text-slate-800 dark:text-white"
         >
           <option value="all">All Genres</option>
           {ALL_GENRES.map((g) => (
@@ -131,7 +131,7 @@ export function CatalogPage({
           aria-label="Filter by year"
           value={year}
           onChange={(e) => setYear(e.target.value)}
-          className="h-10 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200 font-mono"
+          className="h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1422] px-3 text-xs font-medium text-slate-800 dark:text-white font-mono"
         >
           <option value="all">All Years</option>
           {ALL_YEARS.map((y) => (
@@ -145,7 +145,7 @@ export function CatalogPage({
           aria-label="Filter by country"
           value={country}
           onChange={(e) => setCountry(e.target.value)}
-          className="h-10 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+          className="h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1422] px-3 text-xs font-medium text-slate-800 dark:text-white"
         >
           <option value="all">All Countries</option>
           {ALL_COUNTRIES.map((code) => (
@@ -159,7 +159,7 @@ export function CatalogPage({
           aria-label="Sort catalog"
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'rating' | 'newest' | 'title')}
-          className="h-10 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+          className="h-10 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0D1422] px-3 text-xs font-medium text-slate-800 dark:text-white"
         >
           <option value="rating">Highest Rated</option>
           <option value="newest">Newest First</option>
@@ -175,20 +175,20 @@ export function CatalogPage({
               setCountry('all');
               setIndustry('all');
             }}
-            className="h-10 rounded-lg px-3 text-xs font-medium text-[#E50914] hover:underline cursor-pointer"
+            className="h-10 rounded-xl px-3 text-xs font-semibold text-[#00E5FF] hover:underline cursor-pointer"
           >
             Reset filters
           </button>
         )}
 
-        <span className="ml-auto text-xs text-zinc-500 tabular-nums">
+        <span className="ml-auto text-xs text-slate-500 dark:text-[#AAB6C8] tabular-nums">
           {filtered.length} {filtered.length === 1 ? 'title' : 'titles'}
         </span>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-12 text-center">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-12 text-center">
+          <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
             No titles match the current filter combination.
           </p>
         </div>

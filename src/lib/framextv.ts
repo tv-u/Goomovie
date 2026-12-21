@@ -37,9 +37,9 @@ function isPositiveIntegerString(value: string): boolean {
 }
 
 function sanitizeHexColor(hex?: string): string {
-  if (!hex) return 'e50914';
+  if (!hex) return '00a8ff';
   const cleaned = hex.replace(/^#/, '').trim();
-  return /^[0-9a-fA-F]{6}$/.test(cleaned) ? cleaned.toLowerCase() : 'e50914';
+  return /^[0-9a-fA-F]{6}$/.test(cleaned) ? cleaned.toLowerCase() : '00a8ff';
 }
 
 /**

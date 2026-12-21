@@ -38,12 +38,12 @@ export function MediaCard({
   if (variant === 'landscape') {
     return (
       <article className={`group flex flex-col ${className}`}>
-        <div className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-[#171F2A] transition-all duration-200 group-hover:border-[#00A8E1]/60">
+        <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#141F32] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[#00E5FF]/65 group-hover:shadow-[0_14px_34px_-16px_rgba(0,168,255,0.65)]">
           <button
             type="button"
             onClick={() => onNavigate(watchPath)}
             aria-label={`Play ${item.title}`}
-            className="block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E1]"
+            className="block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
           >
             <PosterArtwork
               item={item}
@@ -53,27 +53,27 @@ export function MediaCard({
             />
           </button>
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B10]/90 via-[#080B10]/20 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/25 to-transparent" />
 
           <button
             type="button"
             onClick={() => onNavigate(watchPath)}
             aria-label={`Resume ${item.title}`}
-            className="absolute inset-0 m-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/60 bg-[#080B10]/60 text-white backdrop-blur-md opacity-90 group-hover:bg-[#00A8E1] group-hover:border-[#00A8E1] group-hover:scale-105 transition-all cursor-pointer"
+            className="absolute inset-0 m-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-[#070B14]/65 text-white backdrop-blur-md opacity-90 group-hover:bg-gradient-to-br group-hover:from-[#00A8FF] group-hover:to-[#00E5FF] group-hover:text-[#04101f] group-hover:border-transparent group-hover:scale-110 transition-all cursor-pointer shadow-lg"
           >
             <Play className="h-4 w-4 fill-current ml-0.5" aria-hidden="true" />
           </button>
 
           <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-white">{item.title}</p>
-              <p className="truncate text-[11px] text-[#A7B0BD] tabular-nums">
+              <p className="truncate text-sm font-bold text-white">{item.title}</p>
+              <p className="truncate text-[11px] text-[#AAB6C8] tabular-nums">
                 {subtitle || `${item.year > 0 ? item.year : typeBadge} · ${typeBadge}`}
               </p>
             </div>
             {item.rating !== null && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-[#B8F35A] tabular-nums">
-                <Star className="h-3 w-3 fill-[#B8F35A] text-[#B8F35A]" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-[#20D99A] tabular-nums">
+                <Star className="h-3 w-3 fill-[#20D99A] text-[#20D99A]" aria-hidden="true" />
                 {item.rating.toFixed(1)}
               </span>
             )}
@@ -82,7 +82,7 @@ export function MediaCard({
           {typeof progressPercent === 'number' && progressPercent > 0 && (
             <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
               <div
-                className="h-full bg-[#00A8E1]"
+                className="h-full bg-gradient-to-r from-[#00A8FF] to-[#00E5FF]"
                 style={{width: `${Math.min(100, Math.max(3, progressPercent))}%`}}
               />
             </div>
@@ -92,7 +92,7 @@ export function MediaCard({
     );
   }
 
-  // Type B: Top 10 Ranked Card (Netflix-style big numeral + 2:3 poster)
+  // Type B: Top 10 Ranked Card
   if (variant === 'top10' && typeof rank === 'number') {
     return (
       <article className={`group relative flex items-end ${className}`}>
@@ -104,21 +104,21 @@ export function MediaCard({
         </span>
 
         <div className="relative z-10 flex flex-1 min-w-0 flex-col">
-          <div className="relative overflow-hidden rounded-xl border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-[#171F2A] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[#00A8E1]/60">
+          <div className="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#141F32] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[#00E5FF]/70 group-hover:shadow-[0_16px_38px_-16px_rgba(0,168,255,0.6)]">
             <button
               type="button"
               onClick={() => onNavigate(detailsPath)}
-              className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E1]"
+              className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
               aria-label={`Rank ${rank}: ${item.title}`}
             >
               <PosterArtwork item={item} priority={priority} className="aspect-[2/3] w-full" />
             </button>
 
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1.5 bg-gradient-to-t from-[#080B10]/95 via-[#080B10]/60 to-transparent p-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1.5 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/65 to-transparent p-2.5 pt-8 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
               <button
                 type="button"
                 onClick={() => onNavigate(watchPath)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#00A8E1] px-2.5 py-1.5 text-[11px] font-semibold text-[#080B10] hover:bg-[#0092c4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="btn-primary h-7 px-2.5 text-[11px] whitespace-nowrap shrink-0"
               >
                 <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                 Watch
@@ -127,10 +127,10 @@ export function MediaCard({
                 type="button"
                 onClick={() => onToggleSave(item)}
                 aria-label={isSaved ? `Remove ${item.title} from Watchlist` : `Add ${item.title} to Watchlist`}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#101720]/90 text-white hover:bg-[#171F2A] transition-colors cursor-pointer"
+                className="btn-icon h-7 w-7"
               >
                 {isSaved ? (
-                  <BookmarkCheck className="h-3.5 w-3.5 text-[#B8F35A]" aria-hidden="true" />
+                  <BookmarkCheck className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
                 ) : (
                   <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
@@ -142,13 +142,13 @@ export function MediaCard({
             <button
               type="button"
               onClick={() => onNavigate(detailsPath)}
-              className="block max-w-full truncate text-left text-sm font-semibold text-zinc-900 dark:text-white hover:text-[#00A8E1] transition-colors cursor-pointer"
+              className="block max-w-full truncate text-left text-sm font-bold text-slate-900 dark:text-white hover:text-[#00E5FF] transition-colors cursor-pointer"
             >
               {item.title}
             </button>
-            <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-[#A7B0BD] tabular-nums truncate">
+            <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-[#AAB6C8] tabular-nums truncate">
               {item.rating !== null && (
-                <span className="inline-flex items-center gap-0.5 font-medium text-zinc-700 dark:text-[#B8F35A]">
+                <span className="inline-flex items-center gap-0.5 font-semibold text-emerald-600 dark:text-[#20D99A]">
                   <Star className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
                   {item.rating.toFixed(1)}
                 </span>
@@ -162,25 +162,24 @@ export function MediaCard({
     );
   }
 
-  // Type A: Standard 2:3 Poster Card (default & shelf)
+  // Type A: Standard 2:3 Poster Card
   return (
     <article className={`group flex flex-col ${className}`}>
-      <div className="relative overflow-hidden rounded-xl border border-zinc-200/80 dark:border-white/10 bg-zinc-100 dark:bg-[#171F2A] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[#00A8E1]/60">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-100 dark:bg-[#141F32] transition-all duration-200 group-hover:-translate-y-1 group-hover:border-[#00E5FF]/65 group-hover:shadow-[0_16px_38px_-18px_rgba(0,168,255,0.65)]">
         <button
           type="button"
           onClick={() => onNavigate(detailsPath)}
-          className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E1]"
+          className="block w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]"
           aria-label={`Open details for ${item.title}`}
         >
           <PosterArtwork item={item} priority={priority} className="aspect-[2/3] w-full" />
         </button>
 
-        {/* Bottom quick actions visible on hover/focus */}
-        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1.5 bg-gradient-to-t from-[#080B10]/95 via-[#080B10]/65 to-transparent p-2.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1.5 bg-gradient-to-t from-[#070B14]/95 via-[#070B14]/65 to-transparent p-2.5 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
           <button
             type="button"
             onClick={() => onNavigate(watchPath)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#00A8E1] px-2.5 py-1.5 text-[11px] font-semibold text-[#080B10] hover:bg-[#0092c4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-primary h-7 px-2.5 text-[11px] whitespace-nowrap shrink-0"
           >
             <Play className="h-3 w-3 fill-current" aria-hidden="true" />
             Watch
@@ -190,7 +189,7 @@ export function MediaCard({
               type="button"
               onClick={() => onNavigate(detailsPath)}
               aria-label={`More info for ${item.title}`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#101720]/90 text-white hover:bg-[#171F2A] transition-colors cursor-pointer"
+              className="btn-icon h-7 w-7"
             >
               <Info className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -198,10 +197,10 @@ export function MediaCard({
               type="button"
               onClick={() => onToggleSave(item)}
               aria-label={isSaved ? `Remove ${item.title} from Watchlist` : `Add ${item.title} to Watchlist`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#101720]/90 text-white hover:bg-[#171F2A] transition-colors cursor-pointer"
+              className="btn-icon h-7 w-7"
             >
               {isSaved ? (
-                <BookmarkCheck className="h-3.5 w-3.5 text-[#B8F35A]" aria-hidden="true" />
+                <BookmarkCheck className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
               ) : (
                 <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
               )}
@@ -212,7 +211,7 @@ export function MediaCard({
         {typeof progressPercent === 'number' && progressPercent > 0 && (
           <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
             <div
-              className="h-full bg-[#00A8E1]"
+              className="h-full bg-gradient-to-r from-[#00A8FF] to-[#00E5FF]"
               style={{width: `${Math.min(100, Math.max(3, progressPercent))}%`}}
             />
           </div>
@@ -220,9 +219,9 @@ export function MediaCard({
       </div>
 
       <div className="mt-2.5 space-y-0.5 min-w-0">
-        <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 dark:text-[#A7B0BD] tabular-nums truncate">
+        <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-[#AAB6C8] tabular-nums truncate">
           {item.rating !== null && (
-            <span className="inline-flex items-center gap-0.5 text-zinc-700 dark:text-[#B8F35A] font-medium">
+            <span className="inline-flex items-center gap-0.5 text-emerald-600 dark:text-[#20D99A] font-semibold">
               <Star className="h-3 w-3 fill-current shrink-0" aria-hidden="true" />
               {item.rating.toFixed(1)}
             </span>
@@ -235,7 +234,7 @@ export function MediaCard({
         <button
           type="button"
           onClick={() => onNavigate(detailsPath)}
-          className="block max-w-full truncate text-left text-sm font-medium text-zinc-900 dark:text-white hover:text-[#00A8E1] dark:hover:text-[#00A8E1] transition-colors cursor-pointer"
+          className="block max-w-full truncate text-left text-sm font-semibold text-slate-900 dark:text-white hover:text-[#00E5FF] transition-colors cursor-pointer"
         >
           {item.title}
         </button>

@@ -13,9 +13,9 @@ export function PWAInstallButton({className = ''}: {className?: string}) {
       <button
         type="button"
         onClick={() => void install()}
-        className={`inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:border-[#E50914] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+        className={`btn-secondary h-9 px-3.5 text-xs whitespace-nowrap shrink-0 ${className}`}
       >
-        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+        <Download className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
         Install App
       </button>
     );
@@ -27,24 +27,24 @@ export function PWAInstallButton({className = ''}: {className?: string}) {
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className={`inline-flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-xs font-medium text-zinc-900 dark:text-zinc-100 hover:border-[#E50914] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+          className={`btn-secondary h-9 px-3.5 text-xs whitespace-nowrap shrink-0 ${className}`}
         >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+          <Download className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
           Install on iOS
         </button>
 
         {showIOSGuide && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
           >
-            <div className="w-full max-w-sm rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-6">
+            <div className="w-full max-w-sm rounded-2xl border border-[#00A8FF]/30 bg-white dark:bg-[#0D1422] p-6 shadow-2xl">
               <div className="flex items-start justify-between gap-4">
                 <h3
                   id="ios-install-title"
-                  className="text-lg font-semibold text-zinc-900 dark:text-white"
+                  className="text-lg font-bold text-slate-900 dark:text-white"
                 >
                   Install on iPhone / iPad
                 </h3>
@@ -52,12 +52,12 @@ export function PWAInstallButton({className = ''}: {className?: string}) {
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close install instructions"
-                  className="p-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
+                  className="btn-icon h-8 w-8"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
-              <ol className="mt-4 space-y-2 text-sm text-zinc-600 dark:text-zinc-300 list-decimal list-inside">
+              <ol className="mt-4 space-y-2 text-sm text-slate-600 dark:text-[#AAB6C8] list-decimal list-inside">
                 <li>Tap the Share button in Safari’s toolbar.</li>
                 <li>Scroll down and select Add to Home Screen.</li>
                 <li>Tap Add to launch GOOGOO MOVIES full-screen.</li>
@@ -65,7 +65,7 @@ export function PWAInstallButton({className = ''}: {className?: string}) {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-6 w-full rounded-lg bg-[#E50914] py-2.5 text-sm font-medium text-white hover:bg-[#c90812] transition-colors cursor-pointer"
+                className="btn-primary mt-6 h-10 w-full text-sm"
               >
                 Done
               </button>

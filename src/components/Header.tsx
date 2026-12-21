@@ -79,8 +79,8 @@ export function Header({
       <header
         className={`sticky top-0 z-40 transition-all duration-200 ${
           scrolled
-            ? 'border-b border-zinc-200/80 dark:border-white/10 bg-white/85 dark:bg-[#080B10]/85 backdrop-blur-xl shadow-sm dark:shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
-            : 'border-b border-zinc-200/50 dark:border-white/5 bg-white/75 dark:bg-[#080B10]/70 backdrop-blur-md'
+            ? 'border-b border-slate-200/80 dark:border-[#00A8FF]/20 bg-white/90 dark:bg-[#070B14]/90 backdrop-blur-xl shadow-sm dark:shadow-[0_12px_40px_-14px_rgba(0,168,255,0.35)]'
+            : 'border-b border-slate-200/50 dark:border-white/5 bg-white/80 dark:bg-[#070B14]/75 backdrop-blur-md'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -88,13 +88,16 @@ export function Header({
           <button
             type="button"
             onClick={() => handleGo('/')}
-            className="font-display text-base sm:text-lg font-black tracking-tight text-zinc-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5"
+            className="font-display text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 group"
           >
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#00A8E1] text-[11px] font-black text-[#080B10]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00A8FF] via-[#00E5FF] to-[#8758FF] text-xs font-black text-[#04101f] shadow-[0_6px_20px_-6px_rgba(0,229,255,0.75)] transition-transform group-hover:scale-105">
               G
             </span>
             <span>
-              GOOGOO <span className="text-[#00A8E1]">MOVIES</span>
+              GOOGOO{' '}
+              <span className="bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF] bg-clip-text text-transparent">
+                MOVIES
+              </span>
             </span>
           </button>
 
@@ -110,27 +113,27 @@ export function Header({
                 onClick={() => handleGo(link.path)}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   link.active
-                    ? 'text-zinc-900 dark:text-white font-semibold'
-                    : 'text-zinc-600 dark:text-[#A7B0BD] hover:text-zinc-900 dark:hover:text-white'
+                    ? 'text-slate-900 dark:text-white font-bold'
+                    : 'text-slate-600 dark:text-[#AAB6C8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {link.label}
                 {link.active && (
-                  <span className="absolute inset-x-0 -bottom-[21px] h-0.5 rounded-full bg-[#00A8E1]" />
+                  <span className="absolute inset-x-0 -bottom-[21px] h-[3px] rounded-full bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF]" />
                 )}
               </button>
             ))}
           </nav>
 
-          {/* Right: Smart Search + Watchlist + Settings (Desktop) / Compact Actions (Mobile) */}
+          {/* Right: Smart Search + Watchlist + Settings */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleGo('/search')}
               aria-label="Open Smart Search"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-[#101720]/80 px-2.5 sm:px-3.5 text-xs font-medium text-zinc-700 dark:text-[#A7B0BD] hover:border-[#00A8E1] hover:text-zinc-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-secondary h-9 px-2.5 sm:px-3.5 text-xs whitespace-nowrap shrink-0"
             >
-              <Search className="h-3.5 w-3.5 text-[#00A8E1]" aria-hidden="true" />
+              <Search className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
               <span className="hidden sm:inline">Smart Search</span>
             </button>
 
@@ -138,11 +141,11 @@ export function Header({
               type="button"
               onClick={() => handleGo('/my-list')}
               aria-label={`Watchlist (${myListCount})`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-[#101720]/80 text-zinc-700 dark:text-white hover:border-[#00A8E1] transition-colors shrink-0 cursor-pointer"
+              className="btn-icon relative h-9 w-9 shrink-0"
             >
               <Bookmark className="h-4 w-4" aria-hidden="true" />
               {myListCount > 0 && (
-                <span className="absolute -top-1 -right-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#B8F35A] px-1 text-[10px] font-bold text-[#080B10] tabular-nums">
+                <span className="absolute -top-1 -right-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-gradient-to-r from-[#20D99A] to-[#00E5FF] px-1 text-[10px] font-extrabold text-[#04101f] tabular-nums shadow-sm">
                   {myListCount > 99 ? '99+' : myListCount}
                 </span>
               )}
@@ -153,19 +156,19 @@ export function Header({
                 type="button"
                 onClick={() => setSettingsOpen((prev) => !prev)}
                 aria-label="Profile and settings"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-[#101720]/80 text-zinc-700 dark:text-white hover:border-[#00A8E1] transition-colors shrink-0 cursor-pointer"
+                className="btn-icon h-9 w-9 shrink-0"
               >
                 <Settings className="h-4 w-4" aria-hidden="true" />
               </button>
 
               {settingsOpen && (
-                <div className="absolute right-0 mt-2 w-60 rounded-xl border border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101720] p-3 shadow-xl space-y-2 z-50">
+                <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-slate-200 dark:border-[#00A8FF]/25 bg-white dark:bg-[#0D1422] p-3 shadow-2xl space-y-2 z-50 backdrop-blur-xl">
                   <button
                     type="button"
                     onClick={() => handleGo('/history')}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-zinc-800 dark:text-white hover:bg-zinc-100 dark:hover:bg-[#171F2A] cursor-pointer"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-[#141F32] cursor-pointer"
                   >
-                    <History className="h-4 w-4 text-[#00A8E1]" aria-hidden="true" />
+                    <History className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
                     Watch History
                   </button>
                   <button
@@ -174,22 +177,22 @@ export function Header({
                       onToggleTheme();
                       setSettingsOpen(false);
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-zinc-800 dark:text-white hover:bg-zinc-100 dark:hover:bg-[#171F2A] cursor-pointer"
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-[#141F32] cursor-pointer"
                   >
                     {theme === 'dark' ? (
                       <>
-                        <Sun className="h-4 w-4 text-[#B8F35A]" aria-hidden="true" />
+                        <Sun className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
                         Switch to Light Mode
                       </>
                     ) : (
                       <>
-                        <Moon className="h-4 w-4 text-[#00A8E1]" aria-hidden="true" />
+                        <Moon className="h-4 w-4 text-[#00A8FF]" aria-hidden="true" />
                         Switch to Dark Mode
                       </>
                     )}
                   </button>
-                  <div className="border-t border-zinc-200 dark:border-white/10 pt-2">
-                    <label className="block px-3 pb-1 text-[11px] font-medium text-zinc-500 dark:text-[#A7B0BD]">
+                  <div className="border-t border-slate-200 dark:border-white/10 pt-2">
+                    <label className="block px-3 pb-1 text-[11px] font-medium text-slate-500 dark:text-[#AAB6C8]">
                       Interface Language
                     </label>
                     <select
@@ -198,7 +201,7 @@ export function Header({
                         onChangeLang(e.target.value as SiteLanguage);
                         setSettingsOpen(false);
                       }}
-                      className="w-full rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#171F2A] px-2.5 py-1.5 text-xs text-zinc-900 dark:text-white focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:outline-none"
                     >
                       {(Object.keys(LANGUAGE_LABELS) as SiteLanguage[]).map((code) => (
                         <option key={code} value={code}>
@@ -215,7 +218,7 @@ export function Header({
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Open menu"
-              className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-[#101720]/80 text-zinc-700 dark:text-white cursor-pointer"
+              className="btn-icon lg:hidden h-9 w-9"
             >
               {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -224,17 +227,17 @@ export function Header({
 
         {/* Mobile / Tablet Slide-Down Drawer */}
         {menuOpen && (
-          <div className="lg:hidden border-t border-zinc-200 dark:border-white/10 bg-white dark:bg-[#101720] px-4 py-4 space-y-3">
+          <div className="lg:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] px-4 py-4 space-y-3">
             <div className="grid grid-cols-2 gap-2">
               {navLinks.map((link) => (
                 <button
                   key={link.path}
                   type="button"
                   onClick={() => handleGo(link.path)}
-                  className={`rounded-lg px-3 py-2 text-left text-xs font-medium cursor-pointer ${
+                  className={`rounded-xl px-3 py-2.5 text-left text-xs font-semibold cursor-pointer transition-all ${
                     link.active
-                      ? 'bg-[#00A8E1] text-[#080B10] font-semibold'
-                      : 'bg-zinc-100 dark:bg-[#171F2A] text-zinc-800 dark:text-white'
+                      ? 'bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] text-[#04101f]'
+                      : 'bg-slate-100 dark:bg-[#141F32] text-slate-800 dark:text-white'
                   }`}
                 >
                   {link.label}
@@ -243,25 +246,25 @@ export function Header({
               <button
                 type="button"
                 onClick={() => handleGo('/history')}
-                className="rounded-lg bg-zinc-100 dark:bg-[#171F2A] px-3 py-2 text-left text-xs font-medium text-zinc-800 dark:text-white cursor-pointer"
+                className="rounded-xl bg-slate-100 dark:bg-[#141F32] px-3 py-2.5 text-left text-xs font-medium text-slate-800 dark:text-white cursor-pointer"
               >
                 Watch History
               </button>
             </div>
-            <div className="flex items-center justify-between gap-3 border-t border-zinc-200 dark:border-white/10 pt-3">
+            <div className="flex items-center justify-between gap-3 border-t border-slate-200 dark:border-white/10 pt-3">
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-white/10 px-3 py-2 text-xs font-medium text-zinc-800 dark:text-white cursor-pointer"
+                className="btn-secondary h-9 px-3 text-xs"
               >
                 {theme === 'dark' ? (
                   <>
-                    <Sun className="h-3.5 w-3.5 text-[#B8F35A]" />
+                    <Sun className="h-3.5 w-3.5 text-[#20D99A]" />
                     Light Mode
                   </>
                 ) : (
                   <>
-                    <Moon className="h-3.5 w-3.5 text-[#00A8E1]" />
+                    <Moon className="h-3.5 w-3.5 text-[#00A8FF]" />
                     Dark Mode
                   </>
                 )}
@@ -270,7 +273,7 @@ export function Header({
                 value={uiLang}
                 aria-label="Language"
                 onChange={(e) => onChangeLang(e.target.value as SiteLanguage)}
-                className="rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-50 dark:bg-[#171F2A] px-3 py-2 text-xs text-zinc-900 dark:text-white"
+                className="rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-3 py-2 text-xs text-slate-900 dark:text-white"
               >
                 {(Object.keys(LANGUAGE_LABELS) as SiteLanguage[]).map((code) => (
                   <option key={code} value={code}>
@@ -283,10 +286,10 @@ export function Header({
         )}
       </header>
 
-      {/* Fixed Mobile Bottom Navigation: Home, Movies, TV, Search, My List */}
+      {/* Fixed Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-[#080B10]/95 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 dark:border-[#00A8FF]/20 bg-white/95 dark:bg-[#070B14]/95 backdrop-blur-xl md:hidden"
         style={{paddingBottom: 'env(safe-area-inset-bottom)'}}
       >
         {[
@@ -302,10 +305,13 @@ export function Header({
               key={item.path}
               type="button"
               onClick={() => handleGo(item.path)}
-              className={`flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
-                item.active ? 'text-[#00A8E1]' : 'text-zinc-500 dark:text-[#A7B0BD]'
+              className={`relative flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold cursor-pointer ${
+                item.active ? 'text-[#00E5FF]' : 'text-slate-500 dark:text-[#AAB6C8]'
               }`}
             >
+              {item.active && (
+                <span className="absolute top-0 h-[2px] w-8 rounded-full bg-gradient-to-r from-[#00A8FF] to-[#8758FF]" />
+              )}
               <Icon className="h-4 w-4" aria-hidden="true" />
               <span className="truncate max-w-full px-1">{item.label}</span>
             </button>

@@ -64,7 +64,7 @@ export function HorizontalCarousel({
             <button
               type="button"
               onClick={onAction}
-              className="text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-[#E50914] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="text-xs font-bold text-[#00A8FF] hover:text-[#00E5FF] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {actionLabel}
             </button>
@@ -77,7 +77,7 @@ export function HorizontalCarousel({
             onClick={() => scrollByStep(-1)}
             disabled={!canPrev}
             aria-label={`Scroll ${title} left`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn-icon h-8 w-8 rounded-full disabled:opacity-35 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -86,7 +86,7 @@ export function HorizontalCarousel({
             onClick={() => scrollByStep(1)}
             disabled={!canNext}
             aria-label={`Scroll ${title} right`}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="btn-icon h-8 w-8 rounded-full disabled:opacity-35 disabled:cursor-not-allowed"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>

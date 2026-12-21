@@ -44,12 +44,12 @@ function PromoBannerCard({
   mediaItem?: MediaItem;
   onNavigate: (path: string) => void;
 }) {
-  const isLime = banner.accent === 'lime';
+  const isSuccess = banner.accent === 'lime';
   const bgImage = mediaItem?.backdrop || mediaItem?.poster || HERO_BACKDROP;
 
   return (
     <section
-      className="relative overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-white/10 bg-[#101720]"
+      className="relative overflow-hidden rounded-2xl border border-[#00A8FF]/25 bg-[#0D1422] shadow-[0_20px_60px_-28px_rgba(0,168,255,0.5)]"
       aria-label={banner.title}
     >
       <img
@@ -60,31 +60,33 @@ function PromoBannerCard({
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#080B10] via-[#080B10]/85 to-[#080B10]/30" />
+      <div
+        className={`absolute inset-0 ${
+          isSuccess
+            ? 'bg-gradient-to-r from-[#070B14] via-[#070B14]/85 to-[#20D99A]/15'
+            : 'bg-gradient-to-r from-[#070B14] via-[#070B14]/85 to-[#8758FF]/25'
+        }`}
+      />
 
       <div className="relative flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8 lg:px-10">
         <div className="max-w-2xl space-y-2">
           <p
-            className={`text-xs font-semibold uppercase tracking-wider ${
-              isLime ? 'text-[#B8F35A]' : 'text-[#00A8E1]'
+            className={`text-xs font-bold uppercase tracking-wider ${
+              isSuccess ? 'text-[#20D99A]' : 'text-[#00E5FF]'
             }`}
           >
             {banner.eyebrow}
           </p>
-          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             {banner.title}
           </h3>
-          <p className="text-sm leading-relaxed text-[#A7B0BD]">{banner.description}</p>
+          <p className="text-sm leading-relaxed text-[#AAB6C8]">{banner.description}</p>
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate(banner.ctaPath)}
-          className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-            isLime
-              ? 'bg-[#B8F35A] text-[#080B10] hover:bg-[#a6e048]'
-              : 'bg-[#00A8E1] text-[#080B10] hover:bg-[#0092c4]'
-          }`}
+          className={`${isSuccess ? 'btn-success' : 'btn-primary'} h-11 shrink-0 px-5 text-sm whitespace-nowrap`}
         >
           {banner.ctaLabel}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -182,7 +184,7 @@ export function HomePage({
       {/* Cinematic Full-Bleed Hero Banner (5–8 Rotating Slides) */}
       {activeSlide && (
         <section
-          className="relative overflow-hidden border-b border-zinc-200/80 dark:border-white/10 bg-[#080B10]"
+          className="relative overflow-hidden border-b border-white/10 bg-[#070B14]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           aria-label="Featured spotlight"
@@ -194,14 +196,15 @@ export function HomePage({
             referrerPolicy="no-referrer"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-75 transition-opacity duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080B10] via-[#080B10]/45 to-[#080B10]/30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080B10]/95 via-[#080B10]/65 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/45 to-[#070B14]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#070B14]/95 via-[#070B14]/65 to-[#8758FF]/15" />
+          <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#00A8FF]/15 blur-3xl" />
 
           <div className="relative mx-auto flex min-h-[430px] sm:min-h-[500px] lg:min-h-[560px] max-w-[1440px] flex-col justify-end px-4 pb-12 pt-20 sm:px-6 lg:px-8 lg:pb-16">
             <div className="max-w-2xl space-y-4">
               {/* Metadata Row */}
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium text-[#A7B0BD] tabular-nums">
-                <span className="rounded bg-[#00A8E1] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#080B10]">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#AAB6C8] tabular-nums">
+                <span className="rounded-md bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#04101f]">
                   {activeSlide.category === 'anime'
                     ? 'Anime'
                     : activeSlide.mediaType === 'tv'
@@ -210,8 +213,8 @@ export function HomePage({
                 </span>
                 {activeSlide.year > 0 && <span className="text-white">{activeSlide.year}</span>}
                 {activeSlide.rating !== null && (
-                  <span className="inline-flex items-center gap-1 text-[#B8F35A] font-semibold">
-                    <Star className="h-3.5 w-3.5 fill-[#B8F35A]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1 text-[#20D99A] font-bold">
+                    <Star className="h-3.5 w-3.5 fill-[#20D99A]" aria-hidden="true" />
                     {activeSlide.rating.toFixed(1)} TMDB
                   </span>
                 )}
@@ -227,15 +230,15 @@ export function HomePage({
                   </span>
                 )}
                 {activeSlide.genres.length > 0 && (
-                  <span>{activeSlide.genres.slice(0, 3).join(' · ')}</span>
+                  <span className="text-[#c4b0ff]">{activeSlide.genres.slice(0, 3).join(' · ')}</span>
                 )}
               </div>
 
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
                 {activeSlide.title}
               </h1>
 
-              <p className="max-w-xl text-sm sm:text-base leading-relaxed text-zinc-200 line-clamp-3">
+              <p className="max-w-xl text-sm sm:text-base leading-relaxed text-slate-200 line-clamp-3">
                 {activeSlide.overview}
               </p>
 
@@ -250,7 +253,7 @@ export function HomePage({
                         : `/watch/movie/${activeSlide.id}`,
                     )
                   }
-                  className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#00A8E1] px-6 text-sm font-bold text-[#080B10] hover:bg-[#0092c4] transition-colors whitespace-nowrap cursor-pointer"
+                  className="btn-primary h-11 px-6 text-sm whitespace-nowrap"
                 >
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                   Watch Now
@@ -258,19 +261,19 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate(buildMediaPermalink(activeSlide))}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/25 bg-[#101720]/70 px-5 text-sm font-semibold text-white backdrop-blur-md hover:border-white/60 transition-colors whitespace-nowrap cursor-pointer"
+                  className="btn-secondary h-11 px-5 text-sm whitespace-nowrap"
                 >
-                  <Info className="h-4 w-4" aria-hidden="true" />
+                  <Info className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
                   More Info
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleSave(activeSlide)}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-[#101720]/50 px-4 text-sm font-medium text-white backdrop-blur-md hover:border-[#B8F35A] transition-colors whitespace-nowrap cursor-pointer"
+                  className="btn-secondary h-11 px-4 text-sm whitespace-nowrap"
                 >
                   {heroSaved ? (
                     <>
-                      <BookmarkCheck className="h-4 w-4 text-[#B8F35A]" aria-hidden="true" />
+                      <BookmarkCheck className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
                       In Watchlist
                     </>
                   ) : (
@@ -298,8 +301,8 @@ export function HomePage({
                       onClick={() => setSlideIndex(idx)}
                       className={`h-1.5 rounded-full transition-all cursor-pointer ${
                         isActive
-                          ? 'w-8 bg-[#00A8E1]'
-                          : 'w-2.5 bg-white/35 hover:bg-white/65'
+                          ? 'w-9 bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF]'
+                          : 'w-2.5 bg-white/30 hover:bg-white/60'
                       }`}
                     />
                   );
@@ -313,7 +316,7 @@ export function HomePage({
                     setSlideIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
                   }
                   aria-label="Previous hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#080B10]/55 text-white backdrop-blur-md hover:border-[#00A8E1] cursor-pointer"
+                  className="btn-icon h-9 w-9 rounded-full"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -321,7 +324,7 @@ export function HomePage({
                   type="button"
                   onClick={() => setSlideIndex((prev) => (prev + 1) % heroSlides.length)}
                   aria-label="Next hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#080B10]/55 text-white backdrop-blur-md hover:border-[#00A8E1] cursor-pointer"
+                  className="btn-icon h-9 w-9 rounded-full"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>

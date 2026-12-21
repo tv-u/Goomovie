@@ -17,7 +17,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   autoFailover: true,
   autoplay: true,
   muted: false,
-  accentColor: 'e50914',
+  accentColor: '00a8ff',
 };
 
 function safeRead<T>(key: string, fallback: T): T {
@@ -104,7 +104,7 @@ export function loadPreferences(): UserPreferences {
     autoFailover: raw.autoFailover !== false,
     autoplay: raw.autoplay !== false,
     muted: Boolean(raw.muted),
-    accentColor: 'e50914',
+    accentColor: '00a8ff',
   };
 }
 

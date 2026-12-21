@@ -83,7 +83,7 @@ export default function App() {
     const toMediaItem = (raw: Omit<MediaItem, 'palette' | 'language'>): MediaItem => ({
       ...raw,
       language: raw.country || 'EN',
-      palette: ['#171F2A', '#080B10'],
+      palette: ['#141F32', '#070B14'],
     });
 
     (async () => {
@@ -566,7 +566,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-900 dark:bg-[#080B10] dark:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-white">
       <Header
         route={route}
         uiLang={prefs.uiLang}

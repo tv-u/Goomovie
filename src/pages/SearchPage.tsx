@@ -213,7 +213,7 @@ export function SearchPage({
               }}
               placeholder={aiAvailable ? t.search.aiPlaceholder : t.search.placeholder}
               aria-label={t.search.placeholder}
-              className="h-12 w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121216] pl-11 pr-10 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500"
+              className="h-12 w-full rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-[#0D1422] pl-11 pr-10 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-[#AAB6C8]/70 focus:border-[#00E5FF]"
             />
             {query && (
               <button
@@ -223,7 +223,7 @@ export function SearchPage({
                   setAiResult(null);
                 }}
                 aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -234,7 +234,7 @@ export function SearchPage({
             type="button"
             disabled={!query.trim() || aiLoading || !aiAvailable}
             onClick={() => void handleRunAiSearch()}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#E50914] px-5 text-sm font-semibold text-white hover:bg-[#c90812] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-primary h-12 px-5 text-sm whitespace-nowrap shrink-0"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             {aiLoading ? t.search.aiRunning : t.search.aiRun}
@@ -242,13 +242,13 @@ export function SearchPage({
         </form>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-zinc-500">{t.search.suggestions}</span>
+          <span className="text-slate-500 dark:text-[#AAB6C8]">{t.search.suggestions}</span>
           {suggestions.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setQuery(s)}
-              className="rounded-md border border-zinc-200 dark:border-zinc-800 px-2.5 py-1 text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] cursor-pointer"
+              className="btn-secondary h-7 px-2.5 text-xs"
             >
               {s}
             </button>
@@ -257,27 +257,30 @@ export function SearchPage({
 
         {/* Structured AI Search Insight Card */}
         {aiResult && (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4 space-y-3">
+          <div className="rounded-2xl border border-[#8758FF]/35 bg-white dark:bg-[#0D1422] p-5 space-y-3 shadow-[0_12px_36px_-18px_rgba(135,88,255,0.45)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-[#E50914]">{t.search.aiIntent}</p>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs font-bold text-[#00E5FF] flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#8758FF]" aria-hidden="true" />
+                {t.search.aiIntent}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-[#AAB6C8]">
                 {aiResult.genres.join(' · ')}
                 {aiResult.audioPreference && aiResult.audioPreference !== 'Any'
                   ? ` · Audio: ${aiResult.audioPreference}`
                   : ''}
               </p>
             </div>
-            <p className="text-sm text-zinc-800 dark:text-zinc-200">{aiResult.intentSummary}</p>
+            <p className="text-sm text-slate-800 dark:text-white">{aiResult.intentSummary}</p>
             {aiResult.longTailKeywords.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-[11px] font-medium text-zinc-500">{t.search.longTail}</p>
+                <p className="text-[11px] font-medium text-slate-500 dark:text-[#AAB6C8]">{t.search.longTail}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {aiResult.longTailKeywords.map((kw) => (
                     <button
                       key={kw}
                       type="button"
                       onClick={() => setQuery(kw)}
-                      className="rounded-md border border-zinc-200 dark:border-zinc-700 px-2.5 py-1 text-[11px] text-zinc-600 dark:text-zinc-300 hover:border-[#E50914] cursor-pointer"
+                      className="btn-secondary h-7 px-2.5 text-[11px]"
                     >
                       {kw}
                     </button>
@@ -288,10 +291,10 @@ export function SearchPage({
           </div>
         )}
 
-        {aiError && <p className="text-xs text-red-500">{aiError}</p>}
+        {aiError && <p className="text-xs font-medium text-[#F044A4]">{aiError}</p>}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <div className="flex items-center gap-1 rounded-lg bg-zinc-100 dark:bg-[#121216] p-1">
+          <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0D1422] p-1">
             {(
               [
                 ['all', t.search.all],
@@ -304,29 +307,29 @@ export function SearchPage({
                 key={val}
                 type="button"
                 onClick={() => setCategoryFilter(val)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                   categoryFilter === val
-                    ? 'bg-[#E50914] text-white'
-                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                    ? 'bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] text-[#04101f]'
+                    : 'text-slate-600 dark:text-[#AAB6C8] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <span className="text-xs text-zinc-500 tabular-nums">
+          <span className="text-xs text-slate-500 dark:text-[#AAB6C8] tabular-nums">
             {loading ? t.search.aiRunning : `${results.length} ${t.search.resultsSuffix}`}
           </span>
         </div>
 
         {remoteError && (
-          <p className="text-xs text-amber-600 dark:text-amber-400">{remoteError}</p>
+          <p className="text-xs text-amber-600 dark:text-amber-300">{remoteError}</p>
         )}
       </div>
 
       {results.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-12 text-center">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-12 text-center">
+          <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
             No matching titles found for “{query}”.
           </p>
         </div>

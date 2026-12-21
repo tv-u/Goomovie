@@ -1,4 +1,4 @@
-import {Check, ChevronLeft, Trash2, Wifi, X} from 'lucide-react';
+import {Check, ChevronLeft, Server, Sparkles, Trash2, Wifi, X} from 'lucide-react';
 import {useEffect} from 'react';
 import type {QualityOption} from '../lib/sources';
 import type {ServerState, StreamSource} from '../types';
@@ -6,14 +6,13 @@ import type {ServerState, StreamSource} from '../types';
 function QualityTag({quality}: {quality?: string}) {
   if (!quality) return null;
   const upper = quality.toUpperCase();
-  const styles =
-    upper.includes('4K')
-      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-      : upper.includes('FHD') || upper.includes('1080')
-        ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30'
-        : 'bg-zinc-700/50 text-zinc-300 border border-zinc-600/50';
+  const styles = upper.includes('4K')
+    ? 'bg-[#8758FF]/20 text-[#c4b0ff] border border-[#8758FF]/45'
+    : upper.includes('FHD') || upper.includes('1080')
+      ? 'bg-[#00A8FF]/20 text-[#66d9ff] border border-[#00A8FF]/45'
+      : 'bg-[#141F32] text-[#AAB6C8] border border-white/15';
   return (
-    <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${styles}`}>
+    <span className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wide ${styles}`}>
       {quality}
     </span>
   );
@@ -55,47 +54,60 @@ export function ServersSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04070d]/80 backdrop-blur-md sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Servers"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-zinc-800 bg-[#0d0d11] text-white shadow-2xl"
+        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#00A8FF]/25 bg-[#0D1422] text-white shadow-[0_24px_80px_-20px_rgba(0,168,255,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top grab indicator */}
-        <div className="flex justify-center pt-2.5">
-          <div className="h-1 w-10 rounded-full bg-zinc-700" />
+        {/* Top gradient bar */}
+        <div className="h-1 w-full bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF]" />
+
+        {/* Grab indicator */}
+        <div className="flex justify-center pt-2.5 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
         </div>
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800/80 px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
           <div className="flex items-center gap-3">
-            <h2 className="font-display text-sm font-bold tracking-wider uppercase text-zinc-200">
-              Servers
-            </h2>
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00A8FF]/15 text-[#00E5FF] border border-[#00A8FF]/30">
+              <Server className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="font-display text-sm font-bold tracking-wider uppercase text-white">
+                Servers
+              </h2>
+              <p className="text-[11px] text-[#AAB6C8]">
+                {sources.length} configured · 5s auto failover
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onOpenQuality}
-              className="rounded-md border border-zinc-700/80 bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:border-zinc-500 hover:text-white cursor-pointer"
+              className="btn-secondary h-8 px-3 text-[11px]"
             >
               Quality / Audio
             </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close servers panel"
+              className="btn-icon h-8 w-8"
+            >
+              <X className="h-4 w-4" />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close servers panel"
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
-        {/* Scrollable Server Rows matching screenshot */}
-        <div className="cinema-scroll flex-1 space-y-1 overflow-y-auto px-3 py-3">
+        {/* Scrollable Server Rows */}
+        <div className="cinema-scroll flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
           {sources.map((src) => {
             const isActive = src.id === activeSourceId;
             const rawState = sourceStates[src.id];
@@ -106,7 +118,9 @@ export function ServersSheet({
                   ? 'buffering'
                   : rawState === 'error'
                     ? 'error'
-                    : rawState === 'ready' || src.kind === 'hls' || ['fx-vega', 'fx-nebula', 'fx-sirius', 'fx-solis'].includes(src.id)
+                    : rawState === 'ready' ||
+                        src.kind === 'hls' ||
+                        ['fx-vega', 'fx-nebula', 'fx-sirius', 'fx-solis'].includes(src.id)
                       ? 'ready'
                       : 'standby';
 
@@ -116,10 +130,12 @@ export function ServersSheet({
             return (
               <div
                 key={src.id}
-                className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors ${
+                className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 transition-all ${
                   isActive
-                    ? 'border border-zinc-700 bg-zinc-900/90'
-                    : 'border border-transparent hover:bg-zinc-900/50'
+                    ? state === 'connected'
+                      ? 'server-card-connected'
+                      : 'server-card-active'
+                    : 'border-white/5 bg-[#141F32]/55 hover:border-[#00A8FF]/35 hover:bg-[#141F32]'
                 }`}
               >
                 <button
@@ -128,45 +144,47 @@ export function ServersSheet({
                   className="flex min-w-0 flex-1 items-center justify-between gap-3 text-left cursor-pointer"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="truncate text-sm font-semibold text-zinc-100">
+                    <span className="truncate text-sm font-semibold text-white">
                       {src.label}
                     </span>
                     <QualityTag quality={src.quality} />
                     {isMulti && (
-                      <span className="truncate text-xs text-zinc-400">Multi-Audio</span>
+                      <span className="truncate text-[11px] font-medium text-[#c4b0ff]">
+                        Multi-Audio
+                      </span>
                     )}
                     {isRemembered && !isActive && (
-                      <span className="hidden sm:inline text-[10px] font-mono text-zinc-500">
+                      <span className="hidden sm:inline font-mono text-[10px] text-[#20D99A]">
                         Last
                       </span>
                     )}
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5 text-xs font-medium">
+                  <div className="flex shrink-0 items-center gap-1.5 text-xs font-semibold">
                     {state === 'connected' ? (
                       <>
-                        <span className="text-emerald-400">Connected</span>
-                        <Wifi className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                        <span className="text-[#20D99A]">Connected</span>
+                        <Wifi className="h-3.5 w-3.5 text-[#20D99A]" aria-hidden="true" />
                       </>
                     ) : state === 'ready' ? (
                       <>
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                        <span className="text-emerald-400">Ready</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF]" aria-hidden="true" />
+                        <span className="text-[#00E5FF]">Ready</span>
                       </>
                     ) : state === 'buffering' ? (
                       <>
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-                        <span className="text-amber-400">Loading</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" aria-hidden="true" />
+                        <span className="text-amber-300">Loading</span>
                       </>
                     ) : state === 'error' ? (
                       <>
-                        <span className="h-1.5 w-1.5 rounded-full bg-red-400" aria-hidden="true" />
-                        <span className="text-red-400">Timeout</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F044A4]" aria-hidden="true" />
+                        <span className="text-[#F044A4]">Timeout</span>
                       </>
                     ) : (
                       <>
-                        <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
-                        <span className="text-zinc-500">Standby</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#AAB6C8]/50" aria-hidden="true" />
+                        <span className="text-[#AAB6C8]">Standby</span>
                       </>
                     )}
                   </div>
@@ -177,7 +195,7 @@ export function ServersSheet({
                     type="button"
                     onClick={() => onRemoveCustom(src.id)}
                     aria-label={`Remove ${src.label}`}
-                    className="p-1 text-zinc-500 hover:text-red-400 cursor-pointer"
+                    className="rounded-lg p-1.5 text-[#AAB6C8] hover:bg-[#F044A4]/15 hover:text-[#F044A4] cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -187,8 +205,8 @@ export function ServersSheet({
           })}
         </div>
 
-        <div className="border-t border-zinc-800/80 px-5 py-2.5 text-[11px] text-zinc-500">
-          Vega, Nebula, Sirius & Solis are documented frameXTV providers. Extended aliases stay Standby unless confirmed by the player.
+        <div className="border-t border-white/10 bg-[#070B14]/70 px-5 py-2.5 text-[11px] text-[#AAB6C8]">
+          Vega, Nebula, Sirius & Solis are documented frameXTV providers. Extended aliases remain Standby until confirmed by the player.
         </div>
       </div>
     </div>
@@ -225,40 +243,42 @@ export function QualitySheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#04070d]/80 backdrop-blur-md sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Quality and Audio"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-zinc-800 bg-[#0d0d11] text-white shadow-2xl"
+        className="flex max-h-[86vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#8758FF]/30 bg-[#0D1422] text-white shadow-[0_24px_80px_-20px_rgba(135,88,255,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-center pt-2.5">
-          <div className="h-1 w-10 rounded-full bg-zinc-700" />
+        <div className="h-1 w-full bg-gradient-to-r from-[#8758FF] via-[#00A8FF] to-[#00E5FF]" />
+
+        <div className="flex justify-center pt-2.5 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
         </div>
 
-        <div className="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3.5">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-100 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-bold text-white hover:bg-white/10 cursor-pointer"
           >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            Quality
+            <ChevronLeft className="h-5 w-5 text-[#00E5FF]" aria-hidden="true" />
+            Quality & Audio
           </button>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quality panel"
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white cursor-pointer"
+            className="btn-icon h-8 w-8"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="cinema-scroll flex-1 space-y-1 overflow-y-auto px-3 py-3">
+        <div className="cinema-scroll flex-1 space-y-1.5 overflow-y-auto px-3 py-3">
           {options.map((opt) => {
             const active = opt.id === selectedId;
             return (
@@ -266,20 +286,23 @@ export function QualitySheet({
                 key={opt.id}
                 type="button"
                 onClick={() => onSelect(opt)}
-                className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm transition-colors cursor-pointer ${
+                className={`flex w-full items-center justify-between rounded-xl border px-4 py-3.5 text-left text-sm transition-all cursor-pointer ${
                   active
-                    ? 'bg-white font-semibold text-zinc-950'
-                    : 'font-normal text-zinc-200 hover:bg-zinc-900'
+                    ? 'border-[#00E5FF]/80 bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] font-bold text-[#04101f] shadow-[0_8px_24px_-10px_rgba(0,229,255,0.75)]'
+                    : 'border-white/5 bg-[#141F32]/55 font-medium text-white hover:border-[#00A8FF]/40 hover:bg-[#141F32]'
                 }`}
               >
-                <span className="truncate">{opt.label}</span>
-                {active && <Check className="h-4 w-4 shrink-0 text-zinc-950" aria-hidden="true" />}
+                <span className="inline-flex items-center gap-2 truncate">
+                  {active && <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+                  <span className="truncate">{opt.label}</span>
+                </span>
+                {active && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
               </button>
             );
           })}
         </div>
 
-        <div className="border-t border-zinc-800/80 px-5 py-2.5 text-[11px] text-zinc-500">
+        <div className="border-t border-white/10 bg-[#070B14]/70 px-5 py-2.5 text-[11px] text-[#AAB6C8]">
           Mirror track availability is resolved dynamically by the active stream provider or HLS manifest.
         </div>
       </div>

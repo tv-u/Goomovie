@@ -57,7 +57,7 @@ export function DetailsPage({
     skipIntro: true,
     episodeSelector: item.mediaType === 'tv',
     nextEpisode: item.mediaType === 'tv',
-    color: 'e50914',
+    color: '00a8ff',
   });
 
   return (
@@ -84,7 +84,7 @@ export function DetailsPage({
       {/* Main Details Split */}
       <div className="grid grid-cols-1 gap-8 md:grid-cols-12 items-start">
         <div className="md:col-span-4 lg:col-span-3">
-          <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[#121216]">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-[#141F32] shadow-2xl">
             <PosterArtwork item={item} priority className="aspect-[3/4] w-full" />
           </div>
         </div>
@@ -135,7 +135,7 @@ export function DetailsPage({
                 key={g}
                 type="button"
                 onClick={() => onNavigate(`/genre/${getGenreSlug(g)}`)}
-                className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] transition-colors cursor-pointer"
+                className="btn-secondary h-8 px-3 text-xs"
               >
                 {g}
               </button>
@@ -144,7 +144,7 @@ export function DetailsPage({
               <button
                 type="button"
                 onClick={() => onNavigate(`/year/${item.year}`)}
-                className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] px-3 py-1.5 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:border-[#E50914] transition-colors cursor-pointer"
+                className="btn-secondary h-8 px-3 font-mono text-xs"
               >
                 {item.year}
               </button>
@@ -155,7 +155,7 @@ export function DetailsPage({
             <button
               type="button"
               onClick={() => onNavigate(watchUrl)}
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#00A8E1] px-6 text-sm font-bold text-[#080B10] hover:bg-[#0092c4] transition-colors cursor-pointer"
+              className="btn-primary h-11 px-6 text-sm"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
               {item.mediaType === 'tv' ? `Watch S${selectedSeason} E1` : 'Watch Now'}
@@ -163,11 +163,11 @@ export function DetailsPage({
             <button
               type="button"
               onClick={() => onToggleSave(item)}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-zinc-300 dark:border-white/15 bg-white dark:bg-[#101720] px-5 text-sm font-medium text-zinc-900 dark:text-white hover:border-[#00A8E1] transition-colors cursor-pointer"
+              className="btn-secondary h-11 px-5 text-sm"
             >
               {isSaved ? (
                 <>
-                  <BookmarkCheck className="h-4 w-4 text-[#B8F35A]" aria-hidden="true" />
+                  <BookmarkCheck className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
                   In Watchlist
                 </>
               ) : (
@@ -180,21 +180,21 @@ export function DetailsPage({
           </div>
 
           {item.animeNote && (
-            <p className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#121216] p-3.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0D1422] p-3.5 text-xs leading-relaxed text-slate-600 dark:text-[#AAB6C8]">
               {item.animeNote}
             </p>
           )}
 
           {/* Transparent Embed Endpoint Reference */}
           {documentedEmbed && (
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-4 space-y-1.5">
-              <p className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            <div className="rounded-2xl border border-slate-200 dark:border-[#00A8FF]/20 bg-white dark:bg-[#0D1422] p-4 space-y-1.5">
+              <p className="text-xs font-bold text-slate-700 dark:text-white">
                 frameXTV Embed Format
               </p>
-              <p className="break-all font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <p className="break-all font-mono text-[11px] text-[#00E5FF]">
                 {documentedEmbed}
               </p>
-              <p className="text-[11px] text-zinc-500">
+              <p className="text-[11px] text-slate-500 dark:text-[#AAB6C8]">
                 Presence in TMDB metadata does not guarantee stream availability on frameXTV.
               </p>
             </div>
@@ -204,9 +204,9 @@ export function DetailsPage({
 
       {/* Season & Episode Selector for TV / Anime */}
       {item.mediaType === 'tv' && item.seasons && item.seasons.length > 0 && (
-        <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10">
+        <section className="space-y-5 border-t border-slate-200 dark:border-white/10 pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            <h2 className="font-display text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Seasons & Episodes
             </h2>
             <div className="flex flex-wrap gap-1.5">
@@ -215,10 +215,10 @@ export function DetailsPage({
                   key={season.seasonNumber}
                   type="button"
                   onClick={() => setSelectedSeason(season.seasonNumber)}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                     selectedSeason === season.seasonNumber
-                      ? 'bg-[#E50914] text-white'
-                      : 'bg-zinc-100 dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400'
+                      ? 'bg-gradient-to-r from-[#00A8FF] to-[#00E5FF] text-[#04101f]'
+                      : 'bg-slate-100 dark:bg-[#141F32] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#AAB6C8] hover:border-[#00A8FF]/50'
                   }`}
                 >
                   S{season.seasonNumber}
@@ -233,12 +233,12 @@ export function DetailsPage({
                 key={ep}
                 type="button"
                 onClick={() => onNavigate(`/watch/tv/${item.id}/${selectedSeason}/${ep}`)}
-                className="flex flex-col items-start rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-3 text-left hover:border-[#E50914] transition-colors cursor-pointer"
+                className="flex flex-col items-start rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-3 text-left hover:border-[#00E5FF]/70 hover:bg-[#141F32] transition-all cursor-pointer"
               >
-                <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white tabular-nums">
+                <span className="font-mono text-xs font-bold text-slate-900 dark:text-white tabular-nums">
                   Episode {ep}
                 </span>
-                <span className="mt-1 text-[11px] text-zinc-500">
+                <span className="mt-1 text-[11px] text-slate-500 dark:text-[#AAB6C8]">
                   S{selectedSeason} · E{ep}
                 </span>
               </button>
@@ -249,8 +249,8 @@ export function DetailsPage({
 
       {/* Similar Titles */}
       {similar.length > 0 && (
-        <section className="space-y-5 border-t border-zinc-200 dark:border-zinc-800 pt-10">
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white">
+        <section className="space-y-5 border-t border-slate-200 dark:border-white/10 pt-10">
+          <h2 className="font-display text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Similar Titles
           </h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">

@@ -11,13 +11,13 @@ function LegalShell({
 }) {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="space-y-2 border-b border-zinc-200 dark:border-zinc-800 pb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
+      <div className="space-y-2 border-b border-slate-200 dark:border-white/10 pb-6">
+        <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {title}
         </h1>
-        {updated && <p className="text-xs text-zinc-500">Last updated: {updated}</p>}
+        {updated && <p className="text-xs text-slate-500 dark:text-[#AAB6C8]">Last updated: {updated}</p>}
       </div>
-      <div className="space-y-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+      <div className="space-y-5 text-sm leading-relaxed text-slate-700 dark:text-[#AAB6C8]">
         {children}
       </div>
     </article>
@@ -88,11 +88,11 @@ export function ContactPage() {
       </p>
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="space-y-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121216] p-6"
+        className="space-y-4 rounded-2xl border border-slate-200 dark:border-[#00A8FF]/25 bg-white dark:bg-[#0D1422] p-6 shadow-xl"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-[#AAB6C8]">
               Name
             </label>
             <input
@@ -100,11 +100,11 @@ export function ContactPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-sm text-zinc-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-3 py-2 text-sm text-slate-900 dark:text-white"
             />
           </div>
           <div className="space-y-1.5">
-            <label htmlFor="contact-email" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+            <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-[#AAB6C8]">
               Email
             </label>
             <input
@@ -113,19 +113,19 @@ export function ContactPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-sm text-zinc-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-3 py-2 text-sm text-slate-900 dark:text-white"
             />
           </div>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="contact-topic" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="contact-topic" className="block text-xs font-semibold text-slate-700 dark:text-[#AAB6C8]">
             Topic
           </label>
           <select
             id="contact-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-sm text-zinc-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-3 py-2 text-sm text-slate-900 dark:text-white"
           >
             <option>General Inquiry</option>
             <option>Catalog / Metadata Correction</option>
@@ -134,7 +134,7 @@ export function ContactPage() {
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-700 dark:text-zinc-300">
+          <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-[#AAB6C8]">
             Message
           </label>
           <textarea
@@ -145,23 +145,23 @@ export function ContactPage() {
             rows={4}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 text-sm text-zinc-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#141F32] px-3 py-2 text-sm text-slate-900 dark:text-white"
           />
         </div>
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="rounded-lg bg-[#E50914] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#c90812] disabled:opacity-60 cursor-pointer"
+          className="btn-primary h-11 px-6 text-sm"
         >
           {status === 'submitting' ? 'Sending…' : 'Send Message'}
         </button>
         {feedback && (
           <p
             role="status"
-            className={`text-xs ${
+            className={`text-xs font-medium ${
               status === 'error'
-                ? 'text-red-500'
-                : 'text-emerald-600 dark:text-emerald-400'
+                ? 'text-[#F044A4]'
+                : 'text-emerald-600 dark:text-[#20D99A]'
             }`}
           >
             {feedback}
@@ -215,7 +215,7 @@ export function DmcaPage({onNavigate}: {onNavigate: (path: string) => void}) {
         <button
           type="button"
           onClick={() => onNavigate('/contact')}
-          className="text-[#E50914] underline cursor-pointer"
+          className="font-semibold text-[#00E5FF] underline cursor-pointer"
         >
           Contact form
         </button>{' '}
@@ -228,15 +228,15 @@ export function DmcaPage({onNavigate}: {onNavigate: (path: string) => void}) {
 export function NotFoundPage({onNavigate}: {onNavigate: (path: string) => void}) {
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center space-y-4">
-      <p className="font-mono text-xs text-[#E50914]">404</p>
-      <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">Page Not Found</h1>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className="font-mono text-sm font-bold text-[#00E5FF]">404</p>
+      <h1 className="font-display text-3xl font-extrabold text-slate-900 dark:text-white">Page Not Found</h1>
+      <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
         The route you requested does not exist in the GOOGOO MOVIES catalog.
       </p>
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="mt-2 rounded-lg bg-[#E50914] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#c90812] cursor-pointer"
+        className="btn-primary mt-2 h-11 px-6 text-sm"
       >
         Return Home
       </button>

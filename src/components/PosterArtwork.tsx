@@ -23,11 +23,11 @@ export function PosterArtwork({
   }, [src]);
 
   const showImage = Boolean(src) && !failed;
-  const [colorA, colorB] = item.palette || ['#171F2A', '#080B10'];
+  const [colorA, colorB] = item.palette || ['#141F32', '#070B14'];
 
   if (showImage) {
     return (
-      <div className={`relative overflow-hidden bg-[#101720] ${className}`}>
+      <div className={`relative overflow-hidden bg-[#0D1422] ${className}`}>
         <img
           src={src}
           alt={`${item.title} artwork`}
@@ -48,22 +48,22 @@ export function PosterArtwork({
         background: `radial-gradient(circle at 20% 18%, ${colorA} 0%, ${colorB} 90%)`,
       }}
     >
-      <div className="flex items-center justify-between text-[10px] font-mono tabular-nums text-[#A7B0BD]">
+      <div className="flex items-center justify-between text-[10px] font-mono tabular-nums text-[#AAB6C8]">
         <span>{item.year > 0 ? item.year : 'TMDB'}</span>
         <span>{item.category === 'anime' ? 'ANIME' : item.mediaType === 'tv' ? 'TV' : 'MOVIE'}</span>
       </div>
 
       <div className="space-y-1.5">
-        <Film className="h-4 w-4 text-[#00A8E1]/90" aria-hidden="true" />
+        <Film className="h-4 w-4 text-[#00E5FF]/90" aria-hidden="true" />
         <p className="font-display text-sm sm:text-base font-bold leading-snug text-white line-clamp-3">
           {item.title}
         </p>
-        <p className="text-[11px] text-[#A7B0BD] truncate">
+        <p className="text-[11px] text-[#AAB6C8] truncate">
           {item.genres.slice(0, 2).join(' · ') || item.country}
         </p>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#00A8E1]/70 via-[#B8F35A]/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#00A8FF]/70 via-[#8758FF]/50 to-transparent" />
     </div>
   );
 }
