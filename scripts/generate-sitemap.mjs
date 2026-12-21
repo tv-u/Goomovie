@@ -9,11 +9,26 @@ const staticRoutes = [
   {loc: '/', priority: '1.0', changefreq: 'daily'},
   {loc: '/movies', priority: '0.9', changefreq: 'daily'},
   {loc: '/tv', priority: '0.9', changefreq: 'daily'},
-  {loc: '/anime', priority: '0.8', changefreq: 'daily'},
+  {loc: '/anime', priority: '0.9', changefreq: 'daily'},
   {loc: '/kdrama', priority: '0.8', changefreq: 'daily'},
   {loc: '/collections', priority: '0.8', changefreq: 'weekly'},
   {loc: '/genres', priority: '0.8', changefreq: 'weekly'},
   {loc: '/reels', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/action', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/comedy', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/drama', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/sci-fi', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/horror', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/thriller', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/fantasy', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/romance', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/crime', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/animation', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/genre/documentary', priority: '0.6', changefreq: 'weekly'},
+  {loc: '/country/US', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/country/IN', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/country/KR', priority: '0.7', changefreq: 'weekly'},
+  {loc: '/country/JP', priority: '0.7', changefreq: 'weekly'},
   {loc: '/about', priority: '0.4', changefreq: 'yearly'},
   {loc: '/contact', priority: '0.4', changefreq: 'yearly'},
   {loc: '/privacy', priority: '0.3', changefreq: 'yearly'},
@@ -29,14 +44,21 @@ function readJsonSafe(file) {
   }
 }
 
-function toPermalink(row) {
-  if (row.permalink) return row.permalink;
-  const clean = String(row.slug || row.title || 'title')
+function slugify(value) {
+  return String(value || '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  const yearSuffix = row.year > 0 ? `-${row.year}` : '';
-  return `/${row.category}/${row.id}-${clean}${yearSuffix}`;
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72);
+}
+
+function toPermalink(row) {
+  const category =
+    row.category === 'anime' ? 'anime' : row.category === 'tv' || row.mediaType === 'tv' ? 'tv' : 'movie';
+  const clean = slugify(row.slug || row.title) || 'title';
+  const year = Number(row.year) || 0;
+  const yearSuffix = year > 0 ? `-${year}` : '';
+  return `/${category}/${row.id}-${clean}${yearSuffix}`;
 }
 
 function escapeXml(str) {
@@ -48,44 +70,52 @@ function escapeXml(str) {
     .replace(/'/g, '&apos;');
 }
 
+function mapMediaRow(row) {
+  const image =
+    typeof row.poster === 'string' && /^https?:\/\//.test(row.poster)
+      ? row.poster
+      : typeof row.backdrop === 'string' && /^https?:\/\//.test(row.backdrop)
+        ? row.backdrop
+        : '';
+  return {
+    loc: toPermalink(row),
+    lastmod: row.updatedAt || TODAY,
+    changefreq: 'weekly',
+    priority: '0.8',
+    image,
+    imageTitle: row.year > 0 ? `${row.title} (${row.year})` : row.title,
+  };
+}
+
 function writeUrlSet(filename, entries) {
   const seen = new Set();
   const deduped = entries.filter((e) => {
-    if (seen.has(e.loc)) return false;
+    if (!e.loc || seen.has(e.loc)) return false;
     seen.add(e.loc);
     return true;
   });
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${deduped
-    .map(
-      (u) =>
-        `  <url><loc>${escapeXml(`${SITE_URL}${u.loc}`)}</loc><lastmod>${u.lastmod || TODAY}</lastmod><changefreq>${u.changefreq || 'weekly'}</changefreq><priority>${u.priority || '0.8'}</priority></url>`,
-    )
+  const hasImages = deduped.some((u) => Boolean(u.image));
+  const rootAttrs = hasImages
+    ? 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
+    : 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset ${rootAttrs}>\n${deduped
+    .map((u) => {
+      const fullLoc = `${SITE_URL}${u.loc === '/' ? '/' : u.loc}`;
+      const imageTag = u.image
+        ? `\n    <image:image><image:loc>${escapeXml(u.image)}</image:loc><image:title>${escapeXml(u.imageTitle || '')}</image:title></image:image>`
+        : '';
+      return `  <url>\n    <loc>${escapeXml(fullLoc)}</loc>\n    <lastmod>${u.lastmod || TODAY}</lastmod>\n    <changefreq>${u.changefreq || 'weekly'}</changefreq>\n    <priority>${u.priority || '0.8'}</priority>${imageTag}\n  </url>`;
+    })
     .join('\n')}\n</urlset>\n`;
   fs.writeFileSync(path.resolve('public', filename), xml);
   return deduped.length;
 }
 
-const movieRows = readJsonSafe('movies.json').map((row) => ({
-  loc: toPermalink(row),
-  lastmod: row.updatedAt || TODAY,
-  changefreq: 'weekly',
-  priority: '0.8',
-}));
-
-const tvRows = readJsonSafe('tv.json').map((row) => ({
-  loc: toPermalink(row),
-  lastmod: row.updatedAt || TODAY,
-  changefreq: 'weekly',
-  priority: '0.8',
-}));
-
-const animeRows = readJsonSafe('anime.json').map((row) => ({
-  loc: toPermalink(row),
-  lastmod: row.updatedAt || TODAY,
-  changefreq: 'weekly',
-  priority: '0.8',
-}));
+const movieRows = readJsonSafe('movies.json').map(mapMediaRow);
+const tvRows = readJsonSafe('tv.json').map(mapMediaRow);
+const animeRows = readJsonSafe('anime.json').map(mapMediaRow);
 
 const mainCount = writeUrlSet('sitemap.xml', [...staticRoutes, ...movieRows, ...tvRows, ...animeRows]);
 writeUrlSet('sitemap-movies.xml', movieRows);
@@ -105,4 +135,7 @@ const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="h
   .join('\n')}\n</sitemapindex>\n`;
 
 fs.writeFileSync(path.resolve('public/sitemap-index.xml'), indexXml);
-console.log(`Generated sitemap-index.xml and sitemap.xml with ${mainCount} unique canonical URLs.`);
+const imgCount = [...movieRows, ...tvRows, ...animeRows].filter((r) => r.image).length;
+console.log(
+  `Generated Google-friendly sitemaps with ${mainCount} unique canonical URLs (${imgCount} with image:image poster tags).`,
+);

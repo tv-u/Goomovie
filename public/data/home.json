@@ -1,443 +1,18 @@
 {
-  "generatedAt": "2026-12-20T21:56:50.588Z",
+  "generatedAt": "2026-12-21T20:01:25.463Z",
   "trending": [
     {
-      "id": "1396",
-      "slug": "breaking-bad",
-      "title": "Breaking Bad",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine in New Mexico to secure his family’s future.",
-      "year": 2008,
-      "releaseDate": "2008-01-20",
-      "rating": 8.9,
-      "genres": [
-        "Drama",
-        "Crime",
-        "Thriller"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English",
-        "Hindi",
-        "Multi-Audio"
-      ],
-      "poster": "/src/assets/images/poster_desert_crime_1797799387097.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241b12",
-        "#0d0d10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 16
-        }
-      ],
-      "directorOrCreator": "Vince Gilligan",
-      "source": "curated"
-    },
-    {
-      "id": "85937",
-      "slug": "demon-slayer",
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After a demon attack claims his family, a kindhearted boy sets out as a demon slayer to restore his sister’s humanity.",
-      "year": 2019,
-      "releaseDate": "2019-04-06",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "/src/assets/images/poster_anime_action_1797799384751.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2b1212",
-        "#0c0b10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Unwavering Resolve Arc",
-          "episodeCount": 26
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Mugen Train & Entertainment District",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Swordsmith Village Arc",
-          "episodeCount": 11
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Hashira Training Arc",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Haruo Sotozaki",
-      "animeNote": "Anime playback uses the standard TV embed format (/embed/{tmdbId}/{season}/{episode}) because frameXTV does not document a separate anime endpoint. Stream compatibility varies by title.",
-      "source": "curated"
-    },
-    {
-      "id": "94605",
-      "slug": "arcane",
-      "title": "Arcane",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
-      "year": 2021,
-      "releaseDate": "2021-11-06",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Sci-Fi & Fantasy",
-        "Action & Adventure"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English",
-        "Hindi",
-        "Multi-Audio"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182032",
-        "#120d1e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Christian Linke & Alex Yee",
-      "source": "curated"
-    },
-    {
-      "id": "238",
-      "slug": "the-godfather",
-      "title": "The Godfather",
+      "id": "693134",
+      "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
+      "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.",
-      "year": 1972,
-      "releaseDate": "1972-03-14",
-      "rating": 8.7,
-      "runtimeMinutes": 175,
+      "year": 2024,
+      "rating": 8.2,
       "genres": [
-        "Drama",
-        "Crime"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f1410",
-        "#0a0909"
-      ],
-      "directorOrCreator": "Francis Ford Coppola",
-      "source": "curated"
-    },
-    {
-      "id": "87108",
-      "slug": "chernobyl",
-      "title": "Chernobyl",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "The true story of one of the worst man-made catastrophes in history and the brave men and women who sacrificed to save Europe.",
-      "year": 2019,
-      "releaseDate": "2019-05-06",
-      "rating": 8.7,
-      "genres": [
-        "Drama",
-        "History"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c201d",
-        "#0b0d0c"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Miniseries",
-          "episodeCount": 5
-        }
-      ],
-      "directorOrCreator": "Craig Mazin",
-      "source": "curated"
-    },
-    {
-      "id": "37854",
-      "slug": "one-piece",
-      "title": "One Piece",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Years after the execution of Pirate King Gol D. Roger, Monkey D. Luffy sets sail across the Grand Line to find the legendary One Piece treasure.",
-      "year": 1999,
-      "releaseDate": "1999-10-20",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Comedy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182636",
-        "#241812"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "East Blue & Saga Listing",
-          "episodeCount": 61
-        }
-      ],
-      "directorOrCreator": "Eiichiro Oda (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because long-running anime use saga groupings.",
-      "source": "curated"
-    },
-    {
-      "id": "1429",
-      "slug": "attack-on-titan",
-      "title": "Attack on Titan",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Inside towering concentric walls shielding humanity from giant Titans, a young recruit joins the Scout Regiment to uncover the truth outside.",
-      "year": 2013,
-      "releaseDate": "2013-04-07",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#221814",
-        "#0b0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Final Season",
-          "episodeCount": 28
-        }
-      ],
-      "directorOrCreator": "Hajime Isayama (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because anime cours sometimes differ from fan-site numbering.",
-      "source": "curated"
-    },
-    {
-      "id": "100088",
-      "slug": "the-last-of-us",
-      "title": "The Last of Us",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "Twenty years after a fungal pandemic devastates civilization, a hardened survivor is hired to smuggle a teenager across a fractured America.",
-      "year": 2023,
-      "releaseDate": "2023-01-15",
-      "rating": 8.6,
-      "genres": [
-        "Drama",
-        "Action & Adventure"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English",
-        "Hindi",
-        "Multi-Audio"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1a2117",
-        "#0a0b0b"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Craig Mazin & Neil Druckmann",
-      "source": "curated"
-    },
-    {
-      "id": "424",
-      "slug": "schindlers-list",
-      "title": "Schindler's List",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis during World War II.",
-      "year": 1993,
-      "releaseDate": "1993-12-15",
-      "rating": 8.6,
-      "runtimeMinutes": 195,
-      "genres": [
-        "Drama",
-        "History",
-        "War"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c1e",
-        "#09090a"
-      ],
-      "directorOrCreator": "Steven Spielberg",
-      "source": "curated"
-    },
-    {
-      "id": "95479",
-      "slug": "jujutsu-kaisen",
-      "title": "Jujutsu Kaisen",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After swallowing a cursed relic to save his friends, a high school student enrolls at Tokyo Jujutsu High to confront growing curses.",
-      "year": 2020,
-      "releaseDate": "2020-10-03",
-      "rating": 8.6,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#181629",
-        "#0a0a0f"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 23
-        }
-      ],
-      "directorOrCreator": "Gege Akutami (Original)",
-      "animeNote": "Served via documented TMDB TV embed URL format (/embed/{tmdbId}/{season}/{episode}).",
-      "source": "curated"
-    },
-    {
-      "id": "66732",
-      "slug": "stranger-things",
-      "title": "Stranger Things",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "When a young boy vanishes in a small Indiana town, friends, family, and local police uncover secret experiments and supernatural forces.",
-      "year": 2016,
-      "releaseDate": "2016-07-15",
-      "rating": 8.6,
-      "genres": [
-        "Sci-Fi & Fantasy",
-        "Mystery",
+        "Sci-Fi",
+        "Adventure",
         "Drama"
       ],
       "country": "US",
@@ -447,51 +22,24 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281216",
-        "#0b0b12"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "The Duffer Brothers",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
-      "id": "1399",
-      "slug": "game-of-thrones",
-      "title": "Game of Thrones",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "Noble families vie for control of the Seven Kingdoms of Westeros while an ancient threat awakens beyond the northern Wall.",
-      "year": 2011,
-      "releaseDate": "2011-04-17",
-      "rating": 8.5,
+      "id": "533535",
+      "slug": "deadpool-and-wolverine",
+      "permalink": "/movie/533535-deadpool-and-wolverine-2024",
+      "title": "Deadpool & Wolverine",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2024,
+      "rating": 7.7,
       "genres": [
-        "Fantasy",
-        "Drama",
-        "Action & Adventure"
+        "Action",
+        "Comedy",
+        "Sci-Fi"
       ],
       "country": "US",
       "language": "EN",
@@ -500,66 +48,70 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_fantasy_series_1797799383295.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#141d26",
-        "#0a0b0e"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6263850/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6263850/img",
+      "canonicalSlug": "533535-deadpool-and-wolverine-2024"
+    },
+    {
+      "id": "558449",
+      "slug": "gladiator-ii",
+      "permalink": "/movie/558449-gladiator-ii-2024",
+      "title": "Gladiator II",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2024,
+      "rating": 6.8,
+      "genres": [
+        "Action",
+        "Adventure",
+        "History"
       ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 7,
-          "name": "Season 7",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 8,
-          "name": "Season 8",
-          "episodeCount": 6
-        }
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi"
       ],
-      "directorOrCreator": "David Benioff & D. B. Weiss",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9218128/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9218128/img",
+      "canonicalSlug": "558449-gladiator-ii-2024"
+    },
+    {
+      "id": "106379",
+      "slug": "fallout",
+      "permalink": "/tv/106379-fallout-2024",
+      "title": "Fallout",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2024,
+      "rating": 8.3,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Action & Adventure",
+        "Drama"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12637874/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12637874/img",
+      "canonicalSlug": "106379-fallout-2024"
     },
     {
       "id": "126308",
       "slug": "shogun",
+      "permalink": "/tv/126308-shogun-2024",
       "title": "Shōgun",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "In feudal Japan at the dawn of a century-defining civil war, Lord Yoshii Toranaga fights for his life as his enemies unite against him.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.5,
       "genres": [
         "Drama",
@@ -573,64 +125,248 @@
         "Japanese",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241a14",
-        "#0b0c10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        }
-      ],
-      "directorOrCreator": "Rachel Kondo & Justin Marks",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2788316/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2788316/img",
+      "canonicalSlug": "126308-shogun-2024"
     },
     {
-      "id": "19404",
-      "slug": "dilwale-dulhania-le-jayenge",
-      "title": "Dilwale Dulhania Le Jayenge",
+      "id": "872585",
+      "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
+      "title": "Oppenheimer",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Raj and Simran meet during a trip across Europe and fall in love, then face the challenge of winning over her traditional father in India.",
-      "year": 1995,
-      "releaseDate": "1995-10-20",
-      "rating": 8.5,
-      "runtimeMinutes": 190,
+      "year": 2023,
+      "rating": 8.1,
       "genres": [
-        "Comedy",
         "Drama",
-        "Romance"
+        "History"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
+    },
+    {
+      "id": "100088",
+      "slug": "the-last-of-us",
+      "permalink": "/tv/100088-the-last-of-us-2023",
+      "title": "The Last of Us",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2023,
+      "rating": 8.6,
+      "genres": [
+        "Drama",
+        "Action & Adventure"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3581920/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3581920/img",
+      "canonicalSlug": "100088-the-last-of-us-2023"
+    },
+    {
+      "id": "579974",
+      "slug": "rrr",
+      "permalink": "/movie/579974-rrr-2022",
+      "title": "RRR",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2022,
+      "rating": 7.8,
+      "genres": [
+        "Action",
+        "Drama",
+        "History"
       ],
       "country": "IN",
-      "language": "HI",
+      "language": "TE",
       "audioTags": [
         "Hindi",
+        "English",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt8178634/img",
+      "canonicalSlug": "579974-rrr-2022"
+    },
+    {
+      "id": "94997",
+      "slug": "house-of-the-dragon",
+      "permalink": "/tv/94997-house-of-the-dragon-2022",
+      "title": "House of the Dragon",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2022,
+      "rating": 8.4,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Drama",
+        "Action & Adventure"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11198330/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11198330/img",
+      "canonicalSlug": "94997-house-of-the-dragon-2022"
+    },
+    {
+      "id": "438631",
+      "slug": "dune",
+      "permalink": "/movie/438631-dune-2021",
+      "title": "Dune",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2021,
+      "rating": 7.8,
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Drama"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1160419/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1160419/img",
+      "canonicalSlug": "438631-dune-2021"
+    },
+    {
+      "id": "94605",
+      "slug": "arcane",
+      "permalink": "/tv/94605-arcane-2021",
+      "title": "Arcane",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2021,
+      "rating": 8.7,
+      "genres": [
+        "Animation",
+        "Sci-Fi & Fantasy",
+        "Action & Adventure"
+      ],
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11126994/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11126994/img",
+      "canonicalSlug": "94605-arcane-2021"
+    },
+    {
+      "id": "93405",
+      "slug": "squid-game",
+      "permalink": "/tv/93405-squid-game-2021",
+      "title": "Squid Game",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2021,
+      "rating": 7.9,
+      "genres": [
+        "Action & Adventure",
+        "Mystery",
+        "Drama",
+        "Thriller"
+      ],
+      "country": "KR",
+      "language": "KO",
+      "audioTags": [
+        "Korean",
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+      "canonicalSlug": "93405-squid-game-2021"
+    },
+    {
+      "id": "682110",
+      "slug": "my-octopus-teacher",
+      "permalink": "/movie/682110-my-octopus-teacher-2020",
+      "title": "My Octopus Teacher",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2020,
+      "rating": 8.2,
+      "genres": [
+        "Documentary"
+      ],
+      "country": "ZA",
+      "language": "EN",
+      "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2012",
-        "#101412"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+      "canonicalSlug": "682110-my-octopus-teacher-2020"
+    },
+    {
+      "id": "95479",
+      "slug": "jujutsu-kaisen",
+      "permalink": "/anime/95479-jujutsu-kaisen-2020",
+      "title": "Jujutsu Kaisen",
+      "mediaType": "tv",
+      "category": "anime",
+      "year": 2020,
+      "rating": 8.6,
+      "genres": [
+        "Animation",
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
       ],
-      "directorOrCreator": "Aditya Chopra",
-      "source": "curated"
+      "country": "JP",
+      "language": "JA",
+      "audioTags": [
+        "Japanese",
+        "English",
+        "Hindi"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12343534/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12343534/img",
+      "canonicalSlug": "95479-jujutsu-kaisen-2020"
     },
     {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -642,92 +378,48 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
-      "id": "155",
-      "slug": "the-dark-knight",
-      "title": "The Dark Knight",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "Batman, Lieutenant Gordon, and District Attorney Harvey Dent attempt to dismantle Gotham’s organized crime as the Joker plunges the city into anarchy.",
-      "year": 2008,
-      "releaseDate": "2008-07-16",
-      "rating": 8.5,
-      "runtimeMinutes": 152,
+      "id": "87108",
+      "slug": "chernobyl",
+      "permalink": "/tv/87108-chernobyl-2019",
+      "title": "Chernobyl",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2019,
+      "rating": 8.7,
       "genres": [
-        "Action",
-        "Crime",
-        "Drama"
+        "Drama",
+        "History"
       ],
       "country": "US",
       "language": "EN",
       "audioTags": [
         "English",
-        "Hindi",
-        "Multi-Audio"
+        "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#141820",
-        "#09090b"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7366338/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7366338/img",
+      "canonicalSlug": "87108-chernobyl-2019"
     },
     {
-      "id": "680",
-      "slug": "pulp-fiction",
-      "title": "Pulp Fiction",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four darkly comedic tales of violence and redemption.",
-      "year": 1994,
-      "releaseDate": "1994-09-10",
-      "rating": 8.5,
-      "runtimeMinutes": 154,
-      "genres": [
-        "Thriller",
-        "Crime",
-        "Comedy"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2b1814",
-        "#140f0c"
-      ],
-      "directorOrCreator": "Quentin Tarantino",
-      "source": "curated"
-    },
-    {
-      "id": "129",
-      "slug": "spirited-away",
-      "title": "Spirited Away",
-      "mediaType": "movie",
+      "id": "85937",
+      "slug": "demon-slayer",
+      "permalink": "/anime/85937-demon-slayer-2019",
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "mediaType": "tv",
       "category": "anime",
-      "overview": "During her family’s move, a young girl wanders into a realm ruled by spirits and must work in a magical bathhouse to rescue her parents.",
-      "year": 2001,
-      "releaseDate": "2001-07-20",
-      "rating": 8.5,
-      "runtimeMinutes": 125,
+      "year": 2019,
+      "rating": 8.7,
       "genres": [
         "Animation",
-        "Fantasy",
-        "Family"
+        "Action & Adventure",
+        "Fantasy"
       ],
       "country": "JP",
       "language": "JA",
@@ -736,29 +428,46 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241621",
-        "#0d0c14"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9335498/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9335498/img",
+      "canonicalSlug": "85937-demon-slayer-2019"
+    },
+    {
+      "id": "424694",
+      "slug": "bohemian-rhapsody",
+      "permalink": "/movie/424694-bohemian-rhapsody-2018",
+      "title": "Bohemian Rhapsody",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2018,
+      "rating": 8,
+      "genres": [
+        "Music",
+        "Drama",
+        "History"
       ],
-      "directorOrCreator": "Hayao Miyazaki",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "country": "GB",
+      "language": "EN",
+      "audioTags": [
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1727824/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1727824/img",
+      "canonicalSlug": "424694-bohemian-rhapsody-2018"
     }
   ],
   "popularMovies": [
     {
       "id": "238",
       "slug": "the-godfather",
+      "permalink": "/movie/238-the-godfather-1972",
       "title": "The Godfather",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.",
       "year": 1972,
-      "releaseDate": "1972-03-14",
       "rating": 8.7,
-      "runtimeMinutes": 175,
       "genres": [
         "Drama",
         "Crime"
@@ -768,26 +477,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f1410",
-        "#0a0909"
-      ],
-      "directorOrCreator": "Francis Ford Coppola",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0068646/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0068646/img",
+      "canonicalSlug": "238-the-godfather-1972"
     },
     {
       "id": "424",
       "slug": "schindlers-list",
+      "permalink": "/movie/424-schindlers-list-1993",
       "title": "Schindler's List",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis during World War II.",
       "year": 1993,
-      "releaseDate": "1993-12-15",
       "rating": 8.6,
-      "runtimeMinutes": 195,
       "genres": [
         "Drama",
         "History",
@@ -798,26 +501,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c1e",
-        "#09090a"
-      ],
-      "directorOrCreator": "Steven Spielberg",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0108052/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0108052/img",
+      "canonicalSlug": "424-schindlers-list-1993"
     },
     {
       "id": "19404",
       "slug": "dilwale-dulhania-le-jayenge",
+      "permalink": "/movie/19404-dilwale-dulhania-le-jayenge-1995",
       "title": "Dilwale Dulhania Le Jayenge",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Raj and Simran meet during a trip across Europe and fall in love, then face the challenge of winning over her traditional father in India.",
       "year": 1995,
-      "releaseDate": "1995-10-20",
       "rating": 8.5,
-      "runtimeMinutes": 190,
       "genres": [
         "Comedy",
         "Drama",
@@ -829,26 +526,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2012",
-        "#101412"
-      ],
-      "directorOrCreator": "Aditya Chopra",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0112870/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0112870/img",
+      "canonicalSlug": "19404-dilwale-dulhania-le-jayenge-1995"
     },
     {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -860,26 +551,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
       "id": "155",
       "slug": "the-dark-knight",
+      "permalink": "/movie/155-the-dark-knight-2008",
       "title": "The Dark Knight",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Batman, Lieutenant Gordon, and District Attorney Harvey Dent attempt to dismantle Gotham’s organized crime as the Joker plunges the city into anarchy.",
       "year": 2008,
-      "releaseDate": "2008-07-16",
       "rating": 8.5,
-      "runtimeMinutes": 152,
       "genres": [
         "Action",
         "Crime",
@@ -892,26 +577,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#141820",
-        "#09090b"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0468569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0468569/img",
+      "canonicalSlug": "155-the-dark-knight-2008"
     },
     {
       "id": "680",
       "slug": "pulp-fiction",
+      "permalink": "/movie/680-pulp-fiction-1994",
       "title": "Pulp Fiction",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four darkly comedic tales of violence and redemption.",
       "year": 1994,
-      "releaseDate": "1994-09-10",
       "rating": 8.5,
-      "runtimeMinutes": 154,
       "genres": [
         "Thriller",
         "Crime",
@@ -922,92 +601,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2b1814",
-        "#140f0c"
-      ],
-      "directorOrCreator": "Quentin Tarantino",
-      "source": "curated"
-    },
-    {
-      "id": "129",
-      "slug": "spirited-away",
-      "title": "Spirited Away",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "During her family’s move, a young girl wanders into a realm ruled by spirits and must work in a magical bathhouse to rescue her parents.",
-      "year": 2001,
-      "releaseDate": "2001-07-20",
-      "rating": 8.5,
-      "runtimeMinutes": 125,
-      "genres": [
-        "Animation",
-        "Fantasy",
-        "Family"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241621",
-        "#0d0c14"
-      ],
-      "directorOrCreator": "Hayao Miyazaki",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
-    },
-    {
-      "id": "372058",
-      "slug": "your-name",
-      "title": "Your Name.",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
-      "year": 2016,
-      "releaseDate": "2016-08-26",
-      "rating": 8.5,
-      "runtimeMinutes": 106,
-      "genres": [
-        "Animation",
-        "Romance",
-        "Drama"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#162038",
-        "#221830"
-      ],
-      "directorOrCreator": "Makoto Shinkai",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0110912/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0110912/img",
+      "canonicalSlug": "680-pulp-fiction-1994"
     },
     {
       "id": "157336",
       "slug": "interstellar",
+      "permalink": "/movie/157336-interstellar-2014",
       "title": "Interstellar",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "When Earth becomes uninhabitable in the future, a former pilot is tasked with navigating a wormhole to secure a habitable planet for humanity.",
       "year": 2014,
-      "releaseDate": "2014-11-05",
       "rating": 8.4,
-      "runtimeMinutes": 169,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -1020,26 +627,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241910",
-        "#0a0d14"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0816692/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0816692/img",
+      "canonicalSlug": "157336-interstellar-2014"
     },
     {
       "id": "550",
       "slug": "fight-club",
+      "permalink": "/movie/550-fight-club-1999",
       "title": "Fight Club",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "An insomniac office worker and a charismatic soap maker form an underground club that evolves into something far more volatile than either anticipated.",
       "year": 1999,
-      "releaseDate": "1999-10-15",
       "rating": 8.4,
-      "runtimeMinutes": 139,
       "genres": [
         "Drama",
         "Thriller"
@@ -1050,26 +651,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "/src/assets/images/poster_noir_thriller_1797799381420.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#1d1113",
-        "#0b0b0f"
-      ],
-      "directorOrCreator": "David Fincher",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0137523/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0137523/img",
+      "canonicalSlug": "550-fight-club-1999"
     },
     {
       "id": "27205",
       "slug": "inception",
+      "permalink": "/movie/27205-inception-2010",
       "title": "Inception",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A thief skilled in extracting secrets from the subconscious accepts an impossible assignment: planting an idea inside a target’s mind.",
       "year": 2010,
-      "releaseDate": "2010-07-15",
       "rating": 8.4,
-      "runtimeMinutes": 148,
       "genres": [
         "Action",
         "Sci-Fi",
@@ -1082,26 +677,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#18202c",
-        "#0b0c10"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1375666/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1375666/img",
+      "canonicalSlug": "27205-inception-2010"
     },
     {
       "id": "244786",
       "slug": "whiplash",
+      "permalink": "/movie/244786-whiplash-2014",
       "title": "Whiplash",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A promising young drummer enrolls at a cut-throat music conservatory where an abusive instructor pushes him past every limit.",
       "year": 2014,
-      "releaseDate": "2014-10-10",
       "rating": 8.4,
-      "runtimeMinutes": 107,
       "genres": [
         "Drama",
         "Music"
@@ -1111,26 +700,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1f10",
-        "#0c0b0b"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2582802/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2582802/img",
+      "canonicalSlug": "244786-whiplash-2014"
     },
     {
       "id": "598",
       "slug": "city-of-god",
+      "permalink": "/movie/598-city-of-god-2002",
       "title": "City of God",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "In the favelas of Rio de Janeiro, two boys growing up in the same violent neighborhood take vastly different paths.",
       "year": 2002,
-      "releaseDate": "2002-08-30",
       "rating": 8.4,
-      "runtimeMinutes": 130,
       "genres": [
         "Drama",
         "Crime"
@@ -1141,26 +724,20 @@
         "Multi-Audio",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c1c10",
-        "#120e0b"
-      ],
-      "directorOrCreator": "Fernando Meirelles & Kátia Lund",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0317248/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0317248/img",
+      "canonicalSlug": "598-city-of-god-2002"
     },
     {
       "id": "670",
       "slug": "oldboy",
+      "permalink": "/movie/670-oldboy-2003",
       "title": "Oldboy",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "After being mysteriously imprisoned for fifteen years and suddenly released, a man has five days to uncover the truth behind his captivity.",
       "year": 2003,
-      "releaseDate": "2003-11-21",
       "rating": 8.3,
-      "runtimeMinutes": 120,
       "genres": [
         "Drama",
         "Thriller",
@@ -1173,26 +750,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#22181e",
-        "#0a0b0d"
-      ],
-      "directorOrCreator": "Park Chan-wook",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0364569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0364569/img",
+      "canonicalSlug": "670-oldboy-2003"
     },
     {
       "id": "77338",
       "slug": "the-intouchables",
+      "permalink": "/movie/77338-the-intouchables-2011",
       "title": "The Intouchables",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "After a paragliding accident leaves him paralyzed, a wealthy aristocrat hires an unlikely caretaker from the Paris projects.",
       "year": 2011,
-      "releaseDate": "2011-11-02",
       "rating": 8.3,
-      "runtimeMinutes": 112,
       "genres": [
         "Drama",
         "Comedy"
@@ -1203,26 +774,20 @@
         "Multi-Audio",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b2026",
-        "#0e0f12"
-      ],
-      "directorOrCreator": "Olivier Nakache & Éric Toledano",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1675434/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1675434/img",
+      "canonicalSlug": "77338-the-intouchables-2011"
     },
     {
       "id": "693134",
       "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
       "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.2,
-      "runtimeMinutes": 166,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -1235,26 +800,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2c1c10",
-        "#0a0b0f"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
       "id": "603",
       "slug": "the-matrix",
+      "permalink": "/movie/603-the-matrix-1999",
       "title": "The Matrix",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A computer hacker discovers that the world he inhabits is a simulated reality and joins a rebellion fighting to free humanity.",
       "year": 1999,
-      "releaseDate": "1999-03-31",
       "rating": 8.2,
-      "runtimeMinutes": 136,
       "genres": [
         "Action",
         "Sci-Fi"
@@ -1265,26 +824,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102119",
-        "#090b0a"
-      ],
-      "directorOrCreator": "Lana & Lilly Wachowski",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0133093/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0133093/img",
+      "canonicalSlug": "603-the-matrix-1999"
     },
     {
       "id": "682110",
       "slug": "my-octopus-teacher",
+      "permalink": "/movie/682110-my-octopus-teacher-2020",
       "title": "My Octopus Teacher",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A filmmaker forges an unusual bond with an octopus living in a South African kelp forest, learning the secrets of her underwater world.",
       "year": 2020,
-      "releaseDate": "2020-09-07",
       "rating": 8.2,
-      "runtimeMinutes": 85,
       "genres": [
         "Documentary"
       ],
@@ -1293,59 +846,96 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102422",
-        "#081014"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+      "canonicalSlug": "682110-my-octopus-teacher-2020"
+    },
+    {
+      "id": "872585",
+      "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
+      "title": "Oppenheimer",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2023,
+      "rating": 8.1,
+      "genres": [
+        "Drama",
+        "History"
       ],
-      "directorOrCreator": "Pippa Ehrlich & James Reed",
-      "source": "curated"
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
+    },
+    {
+      "id": "843",
+      "slug": "in-the-mood-for-love",
+      "permalink": "/movie/843-in-the-mood-for-love-2000",
+      "title": "In the Mood for Love",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2000,
+      "rating": 8.1,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "country": "HK",
+      "language": "ZH",
+      "audioTags": [
+        "Multi-Audio",
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0118694/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0118694/img",
+      "canonicalSlug": "843-in-the-mood-for-love-2000"
     }
   ],
   "nowPlaying": [
     {
-      "id": "558449",
-      "slug": "gladiator-ii",
-      "title": "Gladiator II",
+      "id": "693134",
+      "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
+      "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Years after witnessing the death of Maximus, Lucius is forced to enter the Colosseum to restore glory to the people of Rome.",
       "year": 2024,
-      "releaseDate": "2024-11-13",
-      "rating": 6.8,
-      "runtimeMinutes": 148,
+      "rating": 8.2,
       "genres": [
-        "Action",
+        "Sci-Fi",
         "Adventure",
-        "History"
+        "Drama"
       ],
       "country": "US",
       "language": "EN",
       "audioTags": [
         "English",
-        "Hindi"
+        "Hindi",
+        "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c1c14",
-        "#0d0c0c"
-      ],
-      "directorOrCreator": "Ridley Scott",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
       "id": "533535",
       "slug": "deadpool-and-wolverine",
+      "permalink": "/movie/533535-deadpool-and-wolverine-2024",
       "title": "Deadpool & Wolverine",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A listless Wade Wilson toils away in civilian life until a sudden existential threat pulls him into a reluctant team-up with Wolverine.",
       "year": 2024,
-      "releaseDate": "2024-07-24",
       "rating": 7.7,
-      "runtimeMinutes": 128,
       "genres": [
         "Action",
         "Comedy",
@@ -1358,58 +948,45 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#321614",
-        "#16140a"
-      ],
-      "directorOrCreator": "Shawn Levy",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6263850/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6263850/img",
+      "canonicalSlug": "533535-deadpool-and-wolverine-2024"
     },
     {
-      "id": "693134",
-      "slug": "dune-part-two",
-      "title": "Dune: Part Two",
+      "id": "558449",
+      "slug": "gladiator-ii",
+      "permalink": "/movie/558449-gladiator-ii-2024",
+      "title": "Gladiator II",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
-      "rating": 8.2,
-      "runtimeMinutes": 166,
+      "rating": 6.8,
       "genres": [
-        "Sci-Fi",
+        "Action",
         "Adventure",
-        "Drama"
+        "History"
       ],
       "country": "US",
       "language": "EN",
       "audioTags": [
         "English",
-        "Hindi",
-        "Multi-Audio"
+        "Hindi"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2c1c10",
-        "#0a0b0f"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9218128/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9218128/img",
+      "canonicalSlug": "558449-gladiator-ii-2024"
     },
     {
       "id": "872585",
       "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
       "title": "Oppenheimer",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The story of J. Robert Oppenheimer and his pivotal role in developing the atomic bomb during World War II.",
       "year": 2023,
-      "releaseDate": "2023-07-19",
       "rating": 8.1,
-      "runtimeMinutes": 181,
       "genres": [
         "Drama",
         "History"
@@ -1420,26 +997,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1810",
-        "#0c0b0c"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
     },
     {
       "id": "579974",
       "slug": "rrr",
+      "permalink": "/movie/579974-rrr-2022",
       "title": "RRR",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A fearless revolutionary and an officer in the British force who once shared an unbreakable bond decide to join forces against despotic rule.",
       "year": 2022,
-      "releaseDate": "2022-03-24",
       "rating": 7.8,
-      "runtimeMinutes": 187,
       "genres": [
         "Action",
         "Drama",
@@ -1452,26 +1023,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1610",
-        "#121820"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt8178634/img",
+      "canonicalSlug": "579974-rrr-2022"
     },
     {
       "id": "438631",
       "slug": "dune",
+      "permalink": "/movie/438631-dune-2021",
       "title": "Dune",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides journeys to the most dangerous desert planet in the universe to protect the future of his family and his people.",
       "year": 2021,
-      "releaseDate": "2021-09-15",
       "rating": 7.8,
-      "runtimeMinutes": 155,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -1483,26 +1048,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2117",
-        "#0e0c0a"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1160419/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1160419/img",
+      "canonicalSlug": "438631-dune-2021"
     },
     {
       "id": "682110",
       "slug": "my-octopus-teacher",
+      "permalink": "/movie/682110-my-octopus-teacher-2020",
       "title": "My Octopus Teacher",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A filmmaker forges an unusual bond with an octopus living in a South African kelp forest, learning the secrets of her underwater world.",
       "year": 2020,
-      "releaseDate": "2020-09-07",
       "rating": 8.2,
-      "runtimeMinutes": 85,
       "genres": [
         "Documentary"
       ],
@@ -1511,26 +1070,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102422",
-        "#081014"
-      ],
-      "directorOrCreator": "Pippa Ehrlich & James Reed",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+      "canonicalSlug": "682110-my-octopus-teacher-2020"
     },
     {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -1542,26 +1095,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
       "id": "424694",
       "slug": "bohemian-rhapsody",
+      "permalink": "/movie/424694-bohemian-rhapsody-2018",
       "title": "Bohemian Rhapsody",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The story of the legendary British rock band Queen and lead singer Freddie Mercury leading up to their historic Live Aid performance.",
       "year": 2018,
-      "releaseDate": "2018-10-24",
       "rating": 8,
-      "runtimeMinutes": 135,
       "genres": [
         "Music",
         "Drama",
@@ -1572,26 +1119,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1628",
-        "#0d0c14"
-      ],
-      "directorOrCreator": "Bryan Singer",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1727824/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1727824/img",
+      "canonicalSlug": "424694-bohemian-rhapsody-2018"
     },
     {
       "id": "515042",
       "slug": "free-solo",
+      "permalink": "/movie/515042-free-solo-2018",
       "title": "Free Solo",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Follow Alex Honnold as he becomes the first person to free solo climb Yosemite’s 3,000-foot El Capitan wall without ropes.",
       "year": 2018,
-      "releaseDate": "2018-09-28",
       "rating": 7.9,
-      "runtimeMinutes": 100,
       "genres": [
         "Documentary",
         "Adventure"
@@ -1601,26 +1142,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1e262c",
-        "#0b0e12"
-      ],
-      "directorOrCreator": "Elizabeth Chai Vasarhelyi & Jimmy Chin",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7775622/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7775622/img",
+      "canonicalSlug": "515042-free-solo-2018"
     },
     {
       "id": "360814",
       "slug": "dangal",
+      "permalink": "/movie/360814-dangal-2016",
       "title": "Dangal",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A former wrestler trains his daughters Geeta and Babita to become India’s first world-class female wrestlers against intense social odds.",
       "year": 2016,
-      "releaseDate": "2016-12-21",
       "rating": 7.9,
-      "runtimeMinutes": 161,
       "genres": [
         "Drama",
         "History",
@@ -1632,90 +1167,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281d14",
-        "#0e0d0c"
-      ],
-      "directorOrCreator": "Nitesh Tiwari",
-      "source": "curated"
-    },
-    {
-      "id": "313369",
-      "slug": "la-la-land",
-      "title": "La La Land",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "An aspiring actress and a dedicated jazz musician navigate ambition and romance while chasing their dreams in Los Angeles.",
-      "year": 2016,
-      "releaseDate": "2016-11-29",
-      "rating": 7.9,
-      "runtimeMinutes": 128,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance",
-        "Music"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d1c36",
-        "#2c182c"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
-    },
-    {
-      "id": "372058",
-      "slug": "your-name",
-      "title": "Your Name.",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
-      "year": 2016,
-      "releaseDate": "2016-08-26",
-      "rating": 8.5,
-      "runtimeMinutes": 106,
-      "genres": [
-        "Animation",
-        "Romance",
-        "Drama"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#162038",
-        "#221830"
-      ],
-      "directorOrCreator": "Makoto Shinkai",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5074352/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5074352/img",
+      "canonicalSlug": "360814-dangal-2016"
     },
     {
       "id": "396535",
       "slug": "train-to-busan",
+      "permalink": "/movie/396535-train-to-busan-2016",
       "title": "Train to Busan",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "As a zombie outbreak erupts across South Korea, passengers aboard a speeding train to Busan fight to stay alive.",
       "year": 2016,
-      "releaseDate": "2016-07-20",
       "rating": 7.8,
-      "runtimeMinutes": 118,
       "genres": [
         "Action",
         "Horror",
@@ -1728,26 +1193,45 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d2124",
-        "#0b0c0f"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5700672/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5700672/img",
+      "canonicalSlug": "396535-train-to-busan-2016"
+    },
+    {
+      "id": "313369",
+      "slug": "la-la-land",
+      "permalink": "/movie/313369-la-la-land-2016",
+      "title": "La La Land",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2016,
+      "rating": 7.9,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Music"
       ],
-      "directorOrCreator": "Yeon Sang-ho",
-      "source": "curated"
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3783958/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3783958/img",
+      "canonicalSlug": "313369-la-la-land-2016"
     },
     {
       "id": "256040",
       "slug": "baahubali-the-beginning",
+      "permalink": "/movie/256040-baahubali-the-beginning-2015",
       "title": "Baahubali: The Beginning",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "In ancient India, an adventurous and daring young man discovers his royal heritage and destiny in the kingdom of Mahishmati.",
       "year": 2015,
-      "releaseDate": "2015-07-10",
       "rating": 7.5,
-      "runtimeMinutes": 159,
       "genres": [
         "Action",
         "Adventure",
@@ -1760,56 +1244,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f242c",
-        "#120f0c"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
-    },
-    {
-      "id": "205596",
-      "slug": "the-imitation-game",
-      "title": "The Imitation Game",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "During World War II, mathematician Alan Turing leads a team at Bletchley Park racing to break the Enigma cipher.",
-      "year": 2014,
-      "releaseDate": "2014-11-14",
-      "rating": 8,
-      "runtimeMinutes": 113,
-      "genres": [
-        "History",
-        "Drama",
-        "Thriller"
-      ],
-      "country": "GB",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c21",
-        "#0b0b0d"
-      ],
-      "directorOrCreator": "Morten Tyldum",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2631186/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2631186/img",
+      "canonicalSlug": "256040-baahubali-the-beginning-2015"
     },
     {
       "id": "157336",
       "slug": "interstellar",
+      "permalink": "/movie/157336-interstellar-2014",
       "title": "Interstellar",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "When Earth becomes uninhabitable in the future, a former pilot is tasked with navigating a wormhole to secure a habitable planet for humanity.",
       "year": 2014,
-      "releaseDate": "2014-11-05",
       "rating": 8.4,
-      "runtimeMinutes": 169,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -1822,26 +1270,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241910",
-        "#0a0d14"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0816692/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0816692/img",
+      "canonicalSlug": "157336-interstellar-2014"
     },
     {
       "id": "244786",
       "slug": "whiplash",
+      "permalink": "/movie/244786-whiplash-2014",
       "title": "Whiplash",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A promising young drummer enrolls at a cut-throat music conservatory where an abusive instructor pushes him past every limit.",
       "year": 2014,
-      "releaseDate": "2014-10-10",
       "rating": 8.4,
-      "runtimeMinutes": 107,
       "genres": [
         "Drama",
         "Music"
@@ -1851,59 +1293,96 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1f10",
-        "#0c0b0b"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2582802/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2582802/img",
+      "canonicalSlug": "244786-whiplash-2014"
+    },
+    {
+      "id": "205596",
+      "slug": "the-imitation-game",
+      "permalink": "/movie/205596-the-imitation-game-2014",
+      "title": "The Imitation Game",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2014,
+      "rating": 8,
+      "genres": [
+        "History",
+        "Drama",
+        "Thriller"
       ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "country": "GB",
+      "language": "EN",
+      "audioTags": [
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2084970/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2084970/img",
+      "canonicalSlug": "205596-the-imitation-game-2014"
+    },
+    {
+      "id": "77338",
+      "slug": "the-intouchables",
+      "permalink": "/movie/77338-the-intouchables-2011",
+      "title": "The Intouchables",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2011,
+      "rating": 8.3,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "country": "FR",
+      "language": "FR",
+      "audioTags": [
+        "Multi-Audio",
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1675434/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1675434/img",
+      "canonicalSlug": "77338-the-intouchables-2011"
     }
   ],
   "upcoming": [
     {
-      "id": "558449",
-      "slug": "gladiator-ii",
-      "title": "Gladiator II",
+      "id": "693134",
+      "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
+      "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Years after witnessing the death of Maximus, Lucius is forced to enter the Colosseum to restore glory to the people of Rome.",
       "year": 2024,
-      "releaseDate": "2024-11-13",
-      "rating": 6.8,
-      "runtimeMinutes": 148,
+      "rating": 8.2,
       "genres": [
-        "Action",
+        "Sci-Fi",
         "Adventure",
-        "History"
+        "Drama"
       ],
       "country": "US",
       "language": "EN",
       "audioTags": [
         "English",
-        "Hindi"
+        "Hindi",
+        "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c1c14",
-        "#0d0c0c"
-      ],
-      "directorOrCreator": "Ridley Scott",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
       "id": "533535",
       "slug": "deadpool-and-wolverine",
+      "permalink": "/movie/533535-deadpool-and-wolverine-2024",
       "title": "Deadpool & Wolverine",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A listless Wade Wilson toils away in civilian life until a sudden existential threat pulls him into a reluctant team-up with Wolverine.",
       "year": 2024,
-      "releaseDate": "2024-07-24",
       "rating": 7.7,
-      "runtimeMinutes": 128,
       "genres": [
         "Action",
         "Comedy",
@@ -1916,58 +1395,45 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#321614",
-        "#16140a"
-      ],
-      "directorOrCreator": "Shawn Levy",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6263850/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6263850/img",
+      "canonicalSlug": "533535-deadpool-and-wolverine-2024"
     },
     {
-      "id": "693134",
-      "slug": "dune-part-two",
-      "title": "Dune: Part Two",
+      "id": "558449",
+      "slug": "gladiator-ii",
+      "permalink": "/movie/558449-gladiator-ii-2024",
+      "title": "Gladiator II",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
-      "rating": 8.2,
-      "runtimeMinutes": 166,
+      "rating": 6.8,
       "genres": [
-        "Sci-Fi",
+        "Action",
         "Adventure",
-        "Drama"
+        "History"
       ],
       "country": "US",
       "language": "EN",
       "audioTags": [
         "English",
-        "Hindi",
-        "Multi-Audio"
+        "Hindi"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2c1c10",
-        "#0a0b0f"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9218128/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9218128/img",
+      "canonicalSlug": "558449-gladiator-ii-2024"
     },
     {
       "id": "872585",
       "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
       "title": "Oppenheimer",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The story of J. Robert Oppenheimer and his pivotal role in developing the atomic bomb during World War II.",
       "year": 2023,
-      "releaseDate": "2023-07-19",
       "rating": 8.1,
-      "runtimeMinutes": 181,
       "genres": [
         "Drama",
         "History"
@@ -1978,26 +1444,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1810",
-        "#0c0b0c"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
     },
     {
       "id": "579974",
       "slug": "rrr",
+      "permalink": "/movie/579974-rrr-2022",
       "title": "RRR",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A fearless revolutionary and an officer in the British force who once shared an unbreakable bond decide to join forces against despotic rule.",
       "year": 2022,
-      "releaseDate": "2022-03-24",
       "rating": 7.8,
-      "runtimeMinutes": 187,
       "genres": [
         "Action",
         "Drama",
@@ -2010,26 +1470,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1610",
-        "#121820"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt8178634/img",
+      "canonicalSlug": "579974-rrr-2022"
     },
     {
       "id": "438631",
       "slug": "dune",
+      "permalink": "/movie/438631-dune-2021",
       "title": "Dune",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides journeys to the most dangerous desert planet in the universe to protect the future of his family and his people.",
       "year": 2021,
-      "releaseDate": "2021-09-15",
       "rating": 7.8,
-      "runtimeMinutes": 155,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -2041,26 +1495,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2117",
-        "#0e0c0a"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1160419/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1160419/img",
+      "canonicalSlug": "438631-dune-2021"
     },
     {
       "id": "682110",
       "slug": "my-octopus-teacher",
+      "permalink": "/movie/682110-my-octopus-teacher-2020",
       "title": "My Octopus Teacher",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A filmmaker forges an unusual bond with an octopus living in a South African kelp forest, learning the secrets of her underwater world.",
       "year": 2020,
-      "releaseDate": "2020-09-07",
       "rating": 8.2,
-      "runtimeMinutes": 85,
       "genres": [
         "Documentary"
       ],
@@ -2069,26 +1517,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102422",
-        "#081014"
-      ],
-      "directorOrCreator": "Pippa Ehrlich & James Reed",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+      "canonicalSlug": "682110-my-octopus-teacher-2020"
     },
     {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -2100,26 +1542,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
       "id": "424694",
       "slug": "bohemian-rhapsody",
+      "permalink": "/movie/424694-bohemian-rhapsody-2018",
       "title": "Bohemian Rhapsody",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The story of the legendary British rock band Queen and lead singer Freddie Mercury leading up to their historic Live Aid performance.",
       "year": 2018,
-      "releaseDate": "2018-10-24",
       "rating": 8,
-      "runtimeMinutes": 135,
       "genres": [
         "Music",
         "Drama",
@@ -2130,26 +1566,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1628",
-        "#0d0c14"
-      ],
-      "directorOrCreator": "Bryan Singer",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1727824/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1727824/img",
+      "canonicalSlug": "424694-bohemian-rhapsody-2018"
     },
     {
       "id": "515042",
       "slug": "free-solo",
+      "permalink": "/movie/515042-free-solo-2018",
       "title": "Free Solo",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Follow Alex Honnold as he becomes the first person to free solo climb Yosemite’s 3,000-foot El Capitan wall without ropes.",
       "year": 2018,
-      "releaseDate": "2018-09-28",
       "rating": 7.9,
-      "runtimeMinutes": 100,
       "genres": [
         "Documentary",
         "Adventure"
@@ -2159,26 +1589,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1e262c",
-        "#0b0e12"
-      ],
-      "directorOrCreator": "Elizabeth Chai Vasarhelyi & Jimmy Chin",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7775622/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7775622/img",
+      "canonicalSlug": "515042-free-solo-2018"
     },
     {
       "id": "360814",
       "slug": "dangal",
+      "permalink": "/movie/360814-dangal-2016",
       "title": "Dangal",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A former wrestler trains his daughters Geeta and Babita to become India’s first world-class female wrestlers against intense social odds.",
       "year": 2016,
-      "releaseDate": "2016-12-21",
       "rating": 7.9,
-      "runtimeMinutes": 161,
       "genres": [
         "Drama",
         "History",
@@ -2190,90 +1614,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281d14",
-        "#0e0d0c"
-      ],
-      "directorOrCreator": "Nitesh Tiwari",
-      "source": "curated"
-    },
-    {
-      "id": "313369",
-      "slug": "la-la-land",
-      "title": "La La Land",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "An aspiring actress and a dedicated jazz musician navigate ambition and romance while chasing their dreams in Los Angeles.",
-      "year": 2016,
-      "releaseDate": "2016-11-29",
-      "rating": 7.9,
-      "runtimeMinutes": 128,
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Romance",
-        "Music"
-      ],
-      "country": "US",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d1c36",
-        "#2c182c"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
-    },
-    {
-      "id": "372058",
-      "slug": "your-name",
-      "title": "Your Name.",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
-      "year": 2016,
-      "releaseDate": "2016-08-26",
-      "rating": 8.5,
-      "runtimeMinutes": 106,
-      "genres": [
-        "Animation",
-        "Romance",
-        "Drama"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#162038",
-        "#221830"
-      ],
-      "directorOrCreator": "Makoto Shinkai",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5074352/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5074352/img",
+      "canonicalSlug": "360814-dangal-2016"
     },
     {
       "id": "396535",
       "slug": "train-to-busan",
+      "permalink": "/movie/396535-train-to-busan-2016",
       "title": "Train to Busan",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "As a zombie outbreak erupts across South Korea, passengers aboard a speeding train to Busan fight to stay alive.",
       "year": 2016,
-      "releaseDate": "2016-07-20",
       "rating": 7.8,
-      "runtimeMinutes": 118,
       "genres": [
         "Action",
         "Horror",
@@ -2286,26 +1640,45 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d2124",
-        "#0b0c0f"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5700672/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5700672/img",
+      "canonicalSlug": "396535-train-to-busan-2016"
+    },
+    {
+      "id": "313369",
+      "slug": "la-la-land",
+      "permalink": "/movie/313369-la-la-land-2016",
+      "title": "La La Land",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2016,
+      "rating": 7.9,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance",
+        "Music"
       ],
-      "directorOrCreator": "Yeon Sang-ho",
-      "source": "curated"
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3783958/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3783958/img",
+      "canonicalSlug": "313369-la-la-land-2016"
     },
     {
       "id": "256040",
       "slug": "baahubali-the-beginning",
+      "permalink": "/movie/256040-baahubali-the-beginning-2015",
       "title": "Baahubali: The Beginning",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "In ancient India, an adventurous and daring young man discovers his royal heritage and destiny in the kingdom of Mahishmati.",
       "year": 2015,
-      "releaseDate": "2015-07-10",
       "rating": 7.5,
-      "runtimeMinutes": 159,
       "genres": [
         "Action",
         "Adventure",
@@ -2318,56 +1691,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f242c",
-        "#120f0c"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
-    },
-    {
-      "id": "205596",
-      "slug": "the-imitation-game",
-      "title": "The Imitation Game",
-      "mediaType": "movie",
-      "category": "movie",
-      "overview": "During World War II, mathematician Alan Turing leads a team at Bletchley Park racing to break the Enigma cipher.",
-      "year": 2014,
-      "releaseDate": "2014-11-14",
-      "rating": 8,
-      "runtimeMinutes": 113,
-      "genres": [
-        "History",
-        "Drama",
-        "Thriller"
-      ],
-      "country": "GB",
-      "language": "EN",
-      "audioTags": [
-        "English"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c21",
-        "#0b0b0d"
-      ],
-      "directorOrCreator": "Morten Tyldum",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2631186/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2631186/img",
+      "canonicalSlug": "256040-baahubali-the-beginning-2015"
     },
     {
       "id": "157336",
       "slug": "interstellar",
+      "permalink": "/movie/157336-interstellar-2014",
       "title": "Interstellar",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "When Earth becomes uninhabitable in the future, a former pilot is tasked with navigating a wormhole to secure a habitable planet for humanity.",
       "year": 2014,
-      "releaseDate": "2014-11-05",
       "rating": 8.4,
-      "runtimeMinutes": 169,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -2380,26 +1717,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241910",
-        "#0a0d14"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0816692/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0816692/img",
+      "canonicalSlug": "157336-interstellar-2014"
     },
     {
       "id": "244786",
       "slug": "whiplash",
+      "permalink": "/movie/244786-whiplash-2014",
       "title": "Whiplash",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A promising young drummer enrolls at a cut-throat music conservatory where an abusive instructor pushes him past every limit.",
       "year": 2014,
-      "releaseDate": "2014-10-10",
       "rating": 8.4,
-      "runtimeMinutes": 107,
       "genres": [
         "Drama",
         "Music"
@@ -2409,26 +1740,69 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1f10",
-        "#0c0b0b"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2582802/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2582802/img",
+      "canonicalSlug": "244786-whiplash-2014"
+    },
+    {
+      "id": "205596",
+      "slug": "the-imitation-game",
+      "permalink": "/movie/205596-the-imitation-game-2014",
+      "title": "The Imitation Game",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2014,
+      "rating": 8,
+      "genres": [
+        "History",
+        "Drama",
+        "Thriller"
       ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "country": "GB",
+      "language": "EN",
+      "audioTags": [
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2084970/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2084970/img",
+      "canonicalSlug": "205596-the-imitation-game-2014"
+    },
+    {
+      "id": "77338",
+      "slug": "the-intouchables",
+      "permalink": "/movie/77338-the-intouchables-2011",
+      "title": "The Intouchables",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2011,
+      "rating": 8.3,
+      "genres": [
+        "Drama",
+        "Comedy"
+      ],
+      "country": "FR",
+      "language": "FR",
+      "audioTags": [
+        "Multi-Audio",
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1675434/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1675434/img",
+      "canonicalSlug": "77338-the-intouchables-2011"
     }
   ],
   "popularTv": [
     {
       "id": "1396",
       "slug": "breaking-bad",
+      "permalink": "/tv/1396-breaking-bad-2008",
       "title": "Breaking Bad",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine in New Mexico to secure his family’s future.",
       "year": 2008,
-      "releaseDate": "2008-01-20",
       "rating": 8.9,
       "genres": [
         "Drama",
@@ -2442,105 +1816,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_desert_crime_1797799387097.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241b12",
-        "#0d0d10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 16
-        }
-      ],
-      "directorOrCreator": "Vince Gilligan",
-      "source": "curated"
-    },
-    {
-      "id": "85937",
-      "slug": "demon-slayer",
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After a demon attack claims his family, a kindhearted boy sets out as a demon slayer to restore his sister’s humanity.",
-      "year": 2019,
-      "releaseDate": "2019-04-06",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "/src/assets/images/poster_anime_action_1797799384751.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2b1212",
-        "#0c0b10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Unwavering Resolve Arc",
-          "episodeCount": 26
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Mugen Train & Entertainment District",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Swordsmith Village Arc",
-          "episodeCount": 11
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Hashira Training Arc",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Haruo Sotozaki",
-      "animeNote": "Anime playback uses the standard TV embed format (/embed/{tmdbId}/{season}/{episode}) because frameXTV does not document a separate anime endpoint. Stream compatibility varies by title.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0903747/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0903747/img",
+      "canonicalSlug": "1396-breaking-bad-2008"
     },
     {
       "id": "94605",
       "slug": "arcane",
+      "permalink": "/tv/94605-arcane-2021",
       "title": "Arcane",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
       "year": 2021,
-      "releaseDate": "2021-11-06",
       "rating": 8.7,
       "genres": [
         "Animation",
@@ -2554,36 +1842,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182032",
-        "#120d1e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Christian Linke & Alex Yee",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11126994/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11126994/img",
+      "canonicalSlug": "94605-arcane-2021"
     },
     {
       "id": "87108",
       "slug": "chernobyl",
+      "permalink": "/tv/87108-chernobyl-2019",
       "title": "Chernobyl",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "The true story of one of the worst man-made catastrophes in history and the brave men and women who sacrificed to save Europe.",
       "year": 2019,
-      "releaseDate": "2019-05-06",
       "rating": 8.7,
       "genres": [
         "Drama",
@@ -2595,124 +1866,19 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c201d",
-        "#0b0d0c"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Miniseries",
-          "episodeCount": 5
-        }
-      ],
-      "directorOrCreator": "Craig Mazin",
-      "source": "curated"
-    },
-    {
-      "id": "37854",
-      "slug": "one-piece",
-      "title": "One Piece",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Years after the execution of Pirate King Gol D. Roger, Monkey D. Luffy sets sail across the Grand Line to find the legendary One Piece treasure.",
-      "year": 1999,
-      "releaseDate": "1999-10-20",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Comedy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182636",
-        "#241812"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "East Blue & Saga Listing",
-          "episodeCount": 61
-        }
-      ],
-      "directorOrCreator": "Eiichiro Oda (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because long-running anime use saga groupings.",
-      "source": "curated"
-    },
-    {
-      "id": "1429",
-      "slug": "attack-on-titan",
-      "title": "Attack on Titan",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Inside towering concentric walls shielding humanity from giant Titans, a young recruit joins the Scout Regiment to uncover the truth outside.",
-      "year": 2013,
-      "releaseDate": "2013-04-07",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#221814",
-        "#0b0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Final Season",
-          "episodeCount": 28
-        }
-      ],
-      "directorOrCreator": "Hajime Isayama (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because anime cours sometimes differ from fan-site numbering.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7366338/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7366338/img",
+      "canonicalSlug": "87108-chernobyl-2019"
     },
     {
       "id": "100088",
       "slug": "the-last-of-us",
+      "permalink": "/tv/100088-the-last-of-us-2023",
       "title": "The Last of Us",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Twenty years after a fungal pandemic devastates civilization, a hardened survivor is hired to smuggle a teenager across a fractured America.",
       "year": 2023,
-      "releaseDate": "2023-01-15",
       "rating": 8.6,
       "genres": [
         "Drama",
@@ -2725,75 +1891,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1a2117",
-        "#0a0b0b"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Craig Mazin & Neil Druckmann",
-      "source": "curated"
-    },
-    {
-      "id": "95479",
-      "slug": "jujutsu-kaisen",
-      "title": "Jujutsu Kaisen",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After swallowing a cursed relic to save his friends, a high school student enrolls at Tokyo Jujutsu High to confront growing curses.",
-      "year": 2020,
-      "releaseDate": "2020-10-03",
-      "rating": 8.6,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#181629",
-        "#0a0a0f"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 23
-        }
-      ],
-      "directorOrCreator": "Gege Akutami (Original)",
-      "animeNote": "Served via documented TMDB TV embed URL format (/embed/{tmdbId}/{season}/{episode}).",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3581920/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3581920/img",
+      "canonicalSlug": "100088-the-last-of-us-2023"
     },
     {
       "id": "66732",
       "slug": "stranger-things",
+      "permalink": "/tv/66732-stranger-things-2016",
       "title": "Stranger Things",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "When a young boy vanishes in a small Indiana town, friends, family, and local police uncover secret experiments and supernatural forces.",
       "year": 2016,
-      "releaseDate": "2016-07-15",
       "rating": 8.6,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -2807,46 +1917,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281216",
-        "#0b0b12"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "The Duffer Brothers",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt4574334/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt4574334/img",
+      "canonicalSlug": "66732-stranger-things-2016"
     },
     {
       "id": "1399",
       "slug": "game-of-thrones",
+      "permalink": "/tv/1399-game-of-thrones-2011",
       "title": "Game of Thrones",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Noble families vie for control of the Seven Kingdoms of Westeros while an ancient threat awakens beyond the northern Wall.",
       "year": 2011,
-      "releaseDate": "2011-04-17",
       "rating": 8.5,
       "genres": [
         "Fantasy",
@@ -2860,66 +1943,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_fantasy_series_1797799383295.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#141d26",
-        "#0a0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 7,
-          "name": "Season 7",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 8,
-          "name": "Season 8",
-          "episodeCount": 6
-        }
-      ],
-      "directorOrCreator": "David Benioff & D. B. Weiss",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0944947/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0944947/img",
+      "canonicalSlug": "1399-game-of-thrones-2011"
     },
     {
       "id": "126308",
       "slug": "shogun",
+      "permalink": "/tv/126308-shogun-2024",
       "title": "Shōgun",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "In feudal Japan at the dawn of a century-defining civil war, Lord Yoshii Toranaga fights for his life as his enemies unite against him.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.5,
       "genres": [
         "Drama",
@@ -2933,31 +1969,19 @@
         "Japanese",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241a14",
-        "#0b0c10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        }
-      ],
-      "directorOrCreator": "Rachel Kondo & Justin Marks",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2788316/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2788316/img",
+      "canonicalSlug": "126308-shogun-2024"
     },
     {
       "id": "94997",
       "slug": "house-of-the-dragon",
+      "permalink": "/tv/94997-house-of-the-dragon-2022",
       "title": "House of the Dragon",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "The Targaryen dynasty stands at the height of its power, two centuries before the events of Game of Thrones, as a succession crisis erupts.",
       "year": 2022,
-      "releaseDate": "2022-08-21",
       "rating": 8.4,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -2971,36 +1995,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#291311",
-        "#0c0b0d"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Ryan Condal & George R. R. Martin",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11198330/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11198330/img",
+      "canonicalSlug": "94997-house-of-the-dragon-2022"
     },
     {
       "id": "106379",
       "slug": "fallout",
+      "permalink": "/tv/106379-fallout-2024",
       "title": "Fallout",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Two hundred years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated wasteland their ancestors left behind.",
       "year": 2024,
-      "releaseDate": "2024-04-10",
       "rating": 8.3,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -3014,31 +2021,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#242616",
-        "#0c0d0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Graham Wagner & Geneva Robertson-Dworet",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12637874/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12637874/img",
+      "canonicalSlug": "106379-fallout-2024"
     },
     {
       "id": "93405",
       "slug": "squid-game",
+      "permalink": "/tv/93405-squid-game-2021",
       "title": "Squid Game",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Hundreds of cash-strapped players accept a strange invitation to compete in children’s games with a massive prize and fatal stakes.",
       "year": 2021,
-      "releaseDate": "2021-09-17",
       "rating": 7.9,
       "genres": [
         "Action & Adventure",
@@ -3054,40 +2049,22 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2d1420",
-        "#0c1614"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 7
-        }
-      ],
-      "directorOrCreator": "Hwang Dong-hyuk",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+      "canonicalSlug": "93405-squid-game-2021"
     }
   ],
   "topMovies": [
     {
       "id": "238",
       "slug": "the-godfather",
+      "permalink": "/movie/238-the-godfather-1972",
       "title": "The Godfather",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.",
       "year": 1972,
-      "releaseDate": "1972-03-14",
       "rating": 8.7,
-      "runtimeMinutes": 175,
       "genres": [
         "Drama",
         "Crime"
@@ -3097,26 +2074,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f1410",
-        "#0a0909"
-      ],
-      "directorOrCreator": "Francis Ford Coppola",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0068646/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0068646/img",
+      "canonicalSlug": "238-the-godfather-1972"
     },
     {
       "id": "424",
       "slug": "schindlers-list",
+      "permalink": "/movie/424-schindlers-list-1993",
       "title": "Schindler's List",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis during World War II.",
       "year": 1993,
-      "releaseDate": "1993-12-15",
       "rating": 8.6,
-      "runtimeMinutes": 195,
       "genres": [
         "Drama",
         "History",
@@ -3127,26 +2098,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c1e",
-        "#09090a"
-      ],
-      "directorOrCreator": "Steven Spielberg",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0108052/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0108052/img",
+      "canonicalSlug": "424-schindlers-list-1993"
     },
     {
       "id": "19404",
       "slug": "dilwale-dulhania-le-jayenge",
+      "permalink": "/movie/19404-dilwale-dulhania-le-jayenge-1995",
       "title": "Dilwale Dulhania Le Jayenge",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Raj and Simran meet during a trip across Europe and fall in love, then face the challenge of winning over her traditional father in India.",
       "year": 1995,
-      "releaseDate": "1995-10-20",
       "rating": 8.5,
-      "runtimeMinutes": 190,
       "genres": [
         "Comedy",
         "Drama",
@@ -3158,26 +2123,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2012",
-        "#101412"
-      ],
-      "directorOrCreator": "Aditya Chopra",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0112870/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0112870/img",
+      "canonicalSlug": "19404-dilwale-dulhania-le-jayenge-1995"
     },
     {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -3189,26 +2148,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
       "id": "155",
       "slug": "the-dark-knight",
+      "permalink": "/movie/155-the-dark-knight-2008",
       "title": "The Dark Knight",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Batman, Lieutenant Gordon, and District Attorney Harvey Dent attempt to dismantle Gotham’s organized crime as the Joker plunges the city into anarchy.",
       "year": 2008,
-      "releaseDate": "2008-07-16",
       "rating": 8.5,
-      "runtimeMinutes": 152,
       "genres": [
         "Action",
         "Crime",
@@ -3221,26 +2174,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#141820",
-        "#09090b"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0468569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0468569/img",
+      "canonicalSlug": "155-the-dark-knight-2008"
     },
     {
       "id": "680",
       "slug": "pulp-fiction",
+      "permalink": "/movie/680-pulp-fiction-1994",
       "title": "Pulp Fiction",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four darkly comedic tales of violence and redemption.",
       "year": 1994,
-      "releaseDate": "1994-09-10",
       "rating": 8.5,
-      "runtimeMinutes": 154,
       "genres": [
         "Thriller",
         "Crime",
@@ -3251,92 +2198,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2b1814",
-        "#140f0c"
-      ],
-      "directorOrCreator": "Quentin Tarantino",
-      "source": "curated"
-    },
-    {
-      "id": "129",
-      "slug": "spirited-away",
-      "title": "Spirited Away",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "During her family’s move, a young girl wanders into a realm ruled by spirits and must work in a magical bathhouse to rescue her parents.",
-      "year": 2001,
-      "releaseDate": "2001-07-20",
-      "rating": 8.5,
-      "runtimeMinutes": 125,
-      "genres": [
-        "Animation",
-        "Fantasy",
-        "Family"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241621",
-        "#0d0c14"
-      ],
-      "directorOrCreator": "Hayao Miyazaki",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
-    },
-    {
-      "id": "372058",
-      "slug": "your-name",
-      "title": "Your Name.",
-      "mediaType": "movie",
-      "category": "anime",
-      "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
-      "year": 2016,
-      "releaseDate": "2016-08-26",
-      "rating": 8.5,
-      "runtimeMinutes": 106,
-      "genres": [
-        "Animation",
-        "Romance",
-        "Drama"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#162038",
-        "#221830"
-      ],
-      "directorOrCreator": "Makoto Shinkai",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0110912/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0110912/img",
+      "canonicalSlug": "680-pulp-fiction-1994"
     },
     {
       "id": "157336",
       "slug": "interstellar",
+      "permalink": "/movie/157336-interstellar-2014",
       "title": "Interstellar",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "When Earth becomes uninhabitable in the future, a former pilot is tasked with navigating a wormhole to secure a habitable planet for humanity.",
       "year": 2014,
-      "releaseDate": "2014-11-05",
       "rating": 8.4,
-      "runtimeMinutes": 169,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -3349,26 +2224,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241910",
-        "#0a0d14"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0816692/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0816692/img",
+      "canonicalSlug": "157336-interstellar-2014"
     },
     {
       "id": "550",
       "slug": "fight-club",
+      "permalink": "/movie/550-fight-club-1999",
       "title": "Fight Club",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "An insomniac office worker and a charismatic soap maker form an underground club that evolves into something far more volatile than either anticipated.",
       "year": 1999,
-      "releaseDate": "1999-10-15",
       "rating": 8.4,
-      "runtimeMinutes": 139,
       "genres": [
         "Drama",
         "Thriller"
@@ -3379,26 +2248,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "/src/assets/images/poster_noir_thriller_1797799381420.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#1d1113",
-        "#0b0b0f"
-      ],
-      "directorOrCreator": "David Fincher",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0137523/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0137523/img",
+      "canonicalSlug": "550-fight-club-1999"
     },
     {
       "id": "27205",
       "slug": "inception",
+      "permalink": "/movie/27205-inception-2010",
       "title": "Inception",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A thief skilled in extracting secrets from the subconscious accepts an impossible assignment: planting an idea inside a target’s mind.",
       "year": 2010,
-      "releaseDate": "2010-07-15",
       "rating": 8.4,
-      "runtimeMinutes": 148,
       "genres": [
         "Action",
         "Sci-Fi",
@@ -3411,26 +2274,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#18202c",
-        "#0b0c10"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1375666/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1375666/img",
+      "canonicalSlug": "27205-inception-2010"
     },
     {
       "id": "244786",
       "slug": "whiplash",
+      "permalink": "/movie/244786-whiplash-2014",
       "title": "Whiplash",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A promising young drummer enrolls at a cut-throat music conservatory where an abusive instructor pushes him past every limit.",
       "year": 2014,
-      "releaseDate": "2014-10-10",
       "rating": 8.4,
-      "runtimeMinutes": 107,
       "genres": [
         "Drama",
         "Music"
@@ -3440,26 +2297,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1f10",
-        "#0c0b0b"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2582802/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2582802/img",
+      "canonicalSlug": "244786-whiplash-2014"
     },
     {
       "id": "598",
       "slug": "city-of-god",
+      "permalink": "/movie/598-city-of-god-2002",
       "title": "City of God",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "In the favelas of Rio de Janeiro, two boys growing up in the same violent neighborhood take vastly different paths.",
       "year": 2002,
-      "releaseDate": "2002-08-30",
       "rating": 8.4,
-      "runtimeMinutes": 130,
       "genres": [
         "Drama",
         "Crime"
@@ -3470,26 +2321,20 @@
         "Multi-Audio",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c1c10",
-        "#120e0b"
-      ],
-      "directorOrCreator": "Fernando Meirelles & Kátia Lund",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0317248/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0317248/img",
+      "canonicalSlug": "598-city-of-god-2002"
     },
     {
       "id": "670",
       "slug": "oldboy",
+      "permalink": "/movie/670-oldboy-2003",
       "title": "Oldboy",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "After being mysteriously imprisoned for fifteen years and suddenly released, a man has five days to uncover the truth behind his captivity.",
       "year": 2003,
-      "releaseDate": "2003-11-21",
       "rating": 8.3,
-      "runtimeMinutes": 120,
       "genres": [
         "Drama",
         "Thriller",
@@ -3502,26 +2347,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#22181e",
-        "#0a0b0d"
-      ],
-      "directorOrCreator": "Park Chan-wook",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0364569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0364569/img",
+      "canonicalSlug": "670-oldboy-2003"
     },
     {
       "id": "77338",
       "slug": "the-intouchables",
+      "permalink": "/movie/77338-the-intouchables-2011",
       "title": "The Intouchables",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "After a paragliding accident leaves him paralyzed, a wealthy aristocrat hires an unlikely caretaker from the Paris projects.",
       "year": 2011,
-      "releaseDate": "2011-11-02",
       "rating": 8.3,
-      "runtimeMinutes": 112,
       "genres": [
         "Drama",
         "Comedy"
@@ -3532,26 +2371,20 @@
         "Multi-Audio",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b2026",
-        "#0e0f12"
-      ],
-      "directorOrCreator": "Olivier Nakache & Éric Toledano",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1675434/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1675434/img",
+      "canonicalSlug": "77338-the-intouchables-2011"
     },
     {
       "id": "693134",
       "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
       "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.2,
-      "runtimeMinutes": 166,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -3564,26 +2397,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2c1c10",
-        "#0a0b0f"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
       "id": "603",
       "slug": "the-matrix",
+      "permalink": "/movie/603-the-matrix-1999",
       "title": "The Matrix",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A computer hacker discovers that the world he inhabits is a simulated reality and joins a rebellion fighting to free humanity.",
       "year": 1999,
-      "releaseDate": "1999-03-31",
       "rating": 8.2,
-      "runtimeMinutes": 136,
       "genres": [
         "Action",
         "Sci-Fi"
@@ -3594,26 +2421,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102119",
-        "#090b0a"
-      ],
-      "directorOrCreator": "Lana & Lilly Wachowski",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0133093/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0133093/img",
+      "canonicalSlug": "603-the-matrix-1999"
     },
     {
       "id": "682110",
       "slug": "my-octopus-teacher",
+      "permalink": "/movie/682110-my-octopus-teacher-2020",
       "title": "My Octopus Teacher",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A filmmaker forges an unusual bond with an octopus living in a South African kelp forest, learning the secrets of her underwater world.",
       "year": 2020,
-      "releaseDate": "2020-09-07",
       "rating": 8.2,
-      "runtimeMinutes": 85,
       "genres": [
         "Documentary"
       ],
@@ -3622,26 +2443,69 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102422",
-        "#081014"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12888462/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12888462/img",
+      "canonicalSlug": "682110-my-octopus-teacher-2020"
+    },
+    {
+      "id": "872585",
+      "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
+      "title": "Oppenheimer",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2023,
+      "rating": 8.1,
+      "genres": [
+        "Drama",
+        "History"
       ],
-      "directorOrCreator": "Pippa Ehrlich & James Reed",
-      "source": "curated"
+      "country": "US",
+      "language": "EN",
+      "audioTags": [
+        "English",
+        "Hindi"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
+    },
+    {
+      "id": "843",
+      "slug": "in-the-mood-for-love",
+      "permalink": "/movie/843-in-the-mood-for-love-2000",
+      "title": "In the Mood for Love",
+      "mediaType": "movie",
+      "category": "movie",
+      "year": 2000,
+      "rating": 8.1,
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "country": "HK",
+      "language": "ZH",
+      "audioTags": [
+        "Multi-Audio",
+        "English"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0118694/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0118694/img",
+      "canonicalSlug": "843-in-the-mood-for-love-2000"
     }
   ],
   "topTv": [
     {
       "id": "1396",
       "slug": "breaking-bad",
+      "permalink": "/tv/1396-breaking-bad-2008",
       "title": "Breaking Bad",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine in New Mexico to secure his family’s future.",
       "year": 2008,
-      "releaseDate": "2008-01-20",
       "rating": 8.9,
       "genres": [
         "Drama",
@@ -3655,105 +2519,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_desert_crime_1797799387097.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241b12",
-        "#0d0d10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 13
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 16
-        }
-      ],
-      "directorOrCreator": "Vince Gilligan",
-      "source": "curated"
-    },
-    {
-      "id": "85937",
-      "slug": "demon-slayer",
-      "title": "Demon Slayer: Kimetsu no Yaiba",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After a demon attack claims his family, a kindhearted boy sets out as a demon slayer to restore his sister’s humanity.",
-      "year": 2019,
-      "releaseDate": "2019-04-06",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "/src/assets/images/poster_anime_action_1797799384751.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2b1212",
-        "#0c0b10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Unwavering Resolve Arc",
-          "episodeCount": 26
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Mugen Train & Entertainment District",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Swordsmith Village Arc",
-          "episodeCount": 11
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Hashira Training Arc",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Haruo Sotozaki",
-      "animeNote": "Anime playback uses the standard TV embed format (/embed/{tmdbId}/{season}/{episode}) because frameXTV does not document a separate anime endpoint. Stream compatibility varies by title.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0903747/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0903747/img",
+      "canonicalSlug": "1396-breaking-bad-2008"
     },
     {
       "id": "94605",
       "slug": "arcane",
+      "permalink": "/tv/94605-arcane-2021",
       "title": "Arcane",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Amid the stark discord of twin cities Piltover and Zaun, two sisters fight on rival sides of a war between magic technologies and clashing convictions.",
       "year": 2021,
-      "releaseDate": "2021-11-06",
       "rating": 8.7,
       "genres": [
         "Animation",
@@ -3767,36 +2545,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182032",
-        "#120d1e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Christian Linke & Alex Yee",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11126994/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11126994/img",
+      "canonicalSlug": "94605-arcane-2021"
     },
     {
       "id": "87108",
       "slug": "chernobyl",
+      "permalink": "/tv/87108-chernobyl-2019",
       "title": "Chernobyl",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "The true story of one of the worst man-made catastrophes in history and the brave men and women who sacrificed to save Europe.",
       "year": 2019,
-      "releaseDate": "2019-05-06",
       "rating": 8.7,
       "genres": [
         "Drama",
@@ -3808,124 +2569,19 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c201d",
-        "#0b0d0c"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Miniseries",
-          "episodeCount": 5
-        }
-      ],
-      "directorOrCreator": "Craig Mazin",
-      "source": "curated"
-    },
-    {
-      "id": "37854",
-      "slug": "one-piece",
-      "title": "One Piece",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Years after the execution of Pirate King Gol D. Roger, Monkey D. Luffy sets sail across the Grand Line to find the legendary One Piece treasure.",
-      "year": 1999,
-      "releaseDate": "1999-10-20",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Comedy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182636",
-        "#241812"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "East Blue & Saga Listing",
-          "episodeCount": 61
-        }
-      ],
-      "directorOrCreator": "Eiichiro Oda (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because long-running anime use saga groupings.",
-      "source": "curated"
-    },
-    {
-      "id": "1429",
-      "slug": "attack-on-titan",
-      "title": "Attack on Titan",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "Inside towering concentric walls shielding humanity from giant Titans, a young recruit joins the Scout Regiment to uncover the truth outside.",
-      "year": 2013,
-      "releaseDate": "2013-04-07",
-      "rating": 8.7,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#221814",
-        "#0b0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Final Season",
-          "episodeCount": 28
-        }
-      ],
-      "directorOrCreator": "Hajime Isayama (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because anime cours sometimes differ from fan-site numbering.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7366338/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7366338/img",
+      "canonicalSlug": "87108-chernobyl-2019"
     },
     {
       "id": "100088",
       "slug": "the-last-of-us",
+      "permalink": "/tv/100088-the-last-of-us-2023",
       "title": "The Last of Us",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Twenty years after a fungal pandemic devastates civilization, a hardened survivor is hired to smuggle a teenager across a fractured America.",
       "year": 2023,
-      "releaseDate": "2023-01-15",
       "rating": 8.6,
       "genres": [
         "Drama",
@@ -3938,75 +2594,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1a2117",
-        "#0a0b0b"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "Craig Mazin & Neil Druckmann",
-      "source": "curated"
-    },
-    {
-      "id": "95479",
-      "slug": "jujutsu-kaisen",
-      "title": "Jujutsu Kaisen",
-      "mediaType": "tv",
-      "category": "anime",
-      "overview": "After swallowing a cursed relic to save his friends, a high school student enrolls at Tokyo Jujutsu High to confront growing curses.",
-      "year": 2020,
-      "releaseDate": "2020-10-03",
-      "rating": 8.6,
-      "genres": [
-        "Animation",
-        "Action & Adventure",
-        "Sci-Fi & Fantasy"
-      ],
-      "country": "JP",
-      "language": "JA",
-      "audioTags": [
-        "Japanese",
-        "English",
-        "Hindi"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#181629",
-        "#0a0a0f"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 23
-        }
-      ],
-      "directorOrCreator": "Gege Akutami (Original)",
-      "animeNote": "Served via documented TMDB TV embed URL format (/embed/{tmdbId}/{season}/{episode}).",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3581920/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3581920/img",
+      "canonicalSlug": "100088-the-last-of-us-2023"
     },
     {
       "id": "66732",
       "slug": "stranger-things",
+      "permalink": "/tv/66732-stranger-things-2016",
       "title": "Stranger Things",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "When a young boy vanishes in a small Indiana town, friends, family, and local police uncover secret experiments and supernatural forces.",
       "year": 2016,
-      "releaseDate": "2016-07-15",
       "rating": 8.6,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -4020,46 +2620,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281216",
-        "#0b0b12"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 8
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 9
-        }
-      ],
-      "directorOrCreator": "The Duffer Brothers",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt4574334/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt4574334/img",
+      "canonicalSlug": "66732-stranger-things-2016"
     },
     {
       "id": "1399",
       "slug": "game-of-thrones",
+      "permalink": "/tv/1399-game-of-thrones-2011",
       "title": "Game of Thrones",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Noble families vie for control of the Seven Kingdoms of Westeros while an ancient threat awakens beyond the northern Wall.",
       "year": 2011,
-      "releaseDate": "2011-04-17",
       "rating": 8.5,
       "genres": [
         "Fantasy",
@@ -4073,66 +2646,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_fantasy_series_1797799383295.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#141d26",
-        "#0a0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Season 4",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 5,
-          "name": "Season 5",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 6,
-          "name": "Season 6",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 7,
-          "name": "Season 7",
-          "episodeCount": 7
-        },
-        {
-          "seasonNumber": 8,
-          "name": "Season 8",
-          "episodeCount": 6
-        }
-      ],
-      "directorOrCreator": "David Benioff & D. B. Weiss",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0944947/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0944947/img",
+      "canonicalSlug": "1399-game-of-thrones-2011"
     },
     {
       "id": "126308",
       "slug": "shogun",
+      "permalink": "/tv/126308-shogun-2024",
       "title": "Shōgun",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "In feudal Japan at the dawn of a century-defining civil war, Lord Yoshii Toranaga fights for his life as his enemies unite against him.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.5,
       "genres": [
         "Drama",
@@ -4146,31 +2672,19 @@
         "Japanese",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241a14",
-        "#0b0c10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        }
-      ],
-      "directorOrCreator": "Rachel Kondo & Justin Marks",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2788316/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2788316/img",
+      "canonicalSlug": "126308-shogun-2024"
     },
     {
       "id": "94997",
       "slug": "house-of-the-dragon",
+      "permalink": "/tv/94997-house-of-the-dragon-2022",
       "title": "House of the Dragon",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "The Targaryen dynasty stands at the height of its power, two centuries before the events of Game of Thrones, as a succession crisis erupts.",
       "year": 2022,
-      "releaseDate": "2022-08-21",
       "rating": 8.4,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -4184,36 +2698,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#291311",
-        "#0c0b0d"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 10
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Ryan Condal & George R. R. Martin",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt11198330/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt11198330/img",
+      "canonicalSlug": "94997-house-of-the-dragon-2022"
     },
     {
       "id": "106379",
       "slug": "fallout",
+      "permalink": "/tv/106379-fallout-2024",
       "title": "Fallout",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Two hundred years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated wasteland their ancestors left behind.",
       "year": 2024,
-      "releaseDate": "2024-04-10",
       "rating": 8.3,
       "genres": [
         "Sci-Fi & Fantasy",
@@ -4227,31 +2724,19 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#242616",
-        "#0c0d0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Graham Wagner & Geneva Robertson-Dworet",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12637874/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12637874/img",
+      "canonicalSlug": "106379-fallout-2024"
     },
     {
       "id": "93405",
       "slug": "squid-game",
+      "permalink": "/tv/93405-squid-game-2021",
       "title": "Squid Game",
       "mediaType": "tv",
       "category": "tv",
-      "overview": "Hundreds of cash-strapped players accept a strange invitation to compete in children’s games with a massive prize and fatal stakes.",
       "year": 2021,
-      "releaseDate": "2021-09-17",
       "rating": 7.9,
       "genres": [
         "Action & Adventure",
@@ -4267,40 +2752,22 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2d1420",
-        "#0c1614"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 7
-        }
-      ],
-      "directorOrCreator": "Hwang Dong-hyuk",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+      "canonicalSlug": "93405-squid-game-2021"
     }
   ],
   "hollywood": [
     {
       "id": "693134",
       "slug": "dune-part-two",
+      "permalink": "/movie/693134-dune-part-two-2024",
       "title": "Dune: Part Two",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
       "year": 2024,
-      "releaseDate": "2024-02-27",
       "rating": 8.2,
-      "runtimeMinutes": 166,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -4313,26 +2780,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2c1c10",
-        "#0a0b0f"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15239678/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15239678/img",
+      "canonicalSlug": "693134-dune-part-two-2024"
     },
     {
       "id": "157336",
       "slug": "interstellar",
+      "permalink": "/movie/157336-interstellar-2014",
       "title": "Interstellar",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "When Earth becomes uninhabitable in the future, a former pilot is tasked with navigating a wormhole to secure a habitable planet for humanity.",
       "year": 2014,
-      "releaseDate": "2014-11-05",
       "rating": 8.4,
-      "runtimeMinutes": 169,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -4345,26 +2806,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "/src/assets/images/poster_scifi_odyssey_1797799386471.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#241910",
-        "#0a0d14"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0816692/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0816692/img",
+      "canonicalSlug": "157336-interstellar-2014"
     },
     {
       "id": "550",
       "slug": "fight-club",
+      "permalink": "/movie/550-fight-club-1999",
       "title": "Fight Club",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "An insomniac office worker and a charismatic soap maker form an underground club that evolves into something far more volatile than either anticipated.",
       "year": 1999,
-      "releaseDate": "1999-10-15",
       "rating": 8.4,
-      "runtimeMinutes": 139,
       "genres": [
         "Drama",
         "Thriller"
@@ -4375,26 +2830,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "/src/assets/images/poster_noir_thriller_1797799381420.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#1d1113",
-        "#0b0b0f"
-      ],
-      "directorOrCreator": "David Fincher",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0137523/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0137523/img",
+      "canonicalSlug": "550-fight-club-1999"
     },
     {
       "id": "533535",
       "slug": "deadpool-and-wolverine",
+      "permalink": "/movie/533535-deadpool-and-wolverine-2024",
       "title": "Deadpool & Wolverine",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A listless Wade Wilson toils away in civilian life until a sudden existential threat pulls him into a reluctant team-up with Wolverine.",
       "year": 2024,
-      "releaseDate": "2024-07-24",
       "rating": 7.7,
-      "runtimeMinutes": 128,
       "genres": [
         "Action",
         "Comedy",
@@ -4407,26 +2856,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#321614",
-        "#16140a"
-      ],
-      "directorOrCreator": "Shawn Levy",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6263850/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6263850/img",
+      "canonicalSlug": "533535-deadpool-and-wolverine-2024"
     },
     {
       "id": "558449",
       "slug": "gladiator-ii",
+      "permalink": "/movie/558449-gladiator-ii-2024",
       "title": "Gladiator II",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Years after witnessing the death of Maximus, Lucius is forced to enter the Colosseum to restore glory to the people of Rome.",
       "year": 2024,
-      "releaseDate": "2024-11-13",
       "rating": 6.8,
-      "runtimeMinutes": 148,
       "genres": [
         "Action",
         "Adventure",
@@ -4438,26 +2881,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c1c14",
-        "#0d0c0c"
-      ],
-      "directorOrCreator": "Ridley Scott",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9218128/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9218128/img",
+      "canonicalSlug": "558449-gladiator-ii-2024"
     },
     {
       "id": "872585",
       "slug": "oppenheimer",
+      "permalink": "/movie/872585-oppenheimer-2023",
       "title": "Oppenheimer",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The story of J. Robert Oppenheimer and his pivotal role in developing the atomic bomb during World War II.",
       "year": 2023,
-      "releaseDate": "2023-07-19",
       "rating": 8.1,
-      "runtimeMinutes": 181,
       "genres": [
         "Drama",
         "History"
@@ -4468,26 +2905,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1810",
-        "#0c0b0c"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt15398776/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt15398776/img",
+      "canonicalSlug": "872585-oppenheimer-2023"
     },
     {
       "id": "27205",
       "slug": "inception",
+      "permalink": "/movie/27205-inception-2010",
       "title": "Inception",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A thief skilled in extracting secrets from the subconscious accepts an impossible assignment: planting an idea inside a target’s mind.",
       "year": 2010,
-      "releaseDate": "2010-07-15",
       "rating": 8.4,
-      "runtimeMinutes": 148,
       "genres": [
         "Action",
         "Sci-Fi",
@@ -4500,26 +2931,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#18202c",
-        "#0b0c10"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1375666/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1375666/img",
+      "canonicalSlug": "27205-inception-2010"
     },
     {
       "id": "155",
       "slug": "the-dark-knight",
+      "permalink": "/movie/155-the-dark-knight-2008",
       "title": "The Dark Knight",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Batman, Lieutenant Gordon, and District Attorney Harvey Dent attempt to dismantle Gotham’s organized crime as the Joker plunges the city into anarchy.",
       "year": 2008,
-      "releaseDate": "2008-07-16",
       "rating": 8.5,
-      "runtimeMinutes": 152,
       "genres": [
         "Action",
         "Crime",
@@ -4532,26 +2957,20 @@
         "Hindi",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#141820",
-        "#09090b"
-      ],
-      "directorOrCreator": "Christopher Nolan",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0468569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0468569/img",
+      "canonicalSlug": "155-the-dark-knight-2008"
     },
     {
       "id": "438631",
       "slug": "dune",
+      "permalink": "/movie/438631-dune-2021",
       "title": "Dune",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Paul Atreides journeys to the most dangerous desert planet in the universe to protect the future of his family and his people.",
       "year": 2021,
-      "releaseDate": "2021-09-15",
       "rating": 7.8,
-      "runtimeMinutes": 155,
       "genres": [
         "Sci-Fi",
         "Adventure",
@@ -4563,26 +2982,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2117",
-        "#0e0c0a"
-      ],
-      "directorOrCreator": "Denis Villeneuve",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1160419/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1160419/img",
+      "canonicalSlug": "438631-dune-2021"
     },
     {
       "id": "603",
       "slug": "the-matrix",
+      "permalink": "/movie/603-the-matrix-1999",
       "title": "The Matrix",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A computer hacker discovers that the world he inhabits is a simulated reality and joins a rebellion fighting to free humanity.",
       "year": 1999,
-      "releaseDate": "1999-03-31",
       "rating": 8.2,
-      "runtimeMinutes": 136,
       "genres": [
         "Action",
         "Sci-Fi"
@@ -4593,26 +3006,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#102119",
-        "#090b0a"
-      ],
-      "directorOrCreator": "Lana & Lilly Wachowski",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0133093/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0133093/img",
+      "canonicalSlug": "603-the-matrix-1999"
     },
     {
       "id": "238",
       "slug": "the-godfather",
+      "permalink": "/movie/238-the-godfather-1972",
       "title": "The Godfather",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.",
       "year": 1972,
-      "releaseDate": "1972-03-14",
       "rating": 8.7,
-      "runtimeMinutes": 175,
       "genres": [
         "Drama",
         "Crime"
@@ -4622,26 +3029,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f1410",
-        "#0a0909"
-      ],
-      "directorOrCreator": "Francis Ford Coppola",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0068646/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0068646/img",
+      "canonicalSlug": "238-the-godfather-1972"
     },
     {
       "id": "680",
       "slug": "pulp-fiction",
+      "permalink": "/movie/680-pulp-fiction-1994",
       "title": "Pulp Fiction",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The lives of two mob hitmen, a boxer, a gangster and his wife intertwine in four darkly comedic tales of violence and redemption.",
       "year": 1994,
-      "releaseDate": "1994-09-10",
       "rating": 8.5,
-      "runtimeMinutes": 154,
       "genres": [
         "Thriller",
         "Crime",
@@ -4652,26 +3053,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2b1814",
-        "#140f0c"
-      ],
-      "directorOrCreator": "Quentin Tarantino",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0110912/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0110912/img",
+      "canonicalSlug": "680-pulp-fiction-1994"
     },
     {
       "id": "424",
       "slug": "schindlers-list",
+      "permalink": "/movie/424-schindlers-list-1993",
       "title": "Schindler's List",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "The true story of how businessman Oskar Schindler saved over a thousand Jewish lives from the Nazis during World War II.",
       "year": 1993,
-      "releaseDate": "1993-12-15",
       "rating": 8.6,
-      "runtimeMinutes": 195,
       "genres": [
         "Drama",
         "History",
@@ -4682,26 +3077,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1c1c1e",
-        "#09090a"
-      ],
-      "directorOrCreator": "Steven Spielberg",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0108052/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0108052/img",
+      "canonicalSlug": "424-schindlers-list-1993"
     },
     {
       "id": "244786",
       "slug": "whiplash",
+      "permalink": "/movie/244786-whiplash-2014",
       "title": "Whiplash",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A promising young drummer enrolls at a cut-throat music conservatory where an abusive instructor pushes him past every limit.",
       "year": 2014,
-      "releaseDate": "2014-10-10",
       "rating": 8.4,
-      "runtimeMinutes": 107,
       "genres": [
         "Drama",
         "Music"
@@ -4711,26 +3100,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2a1f10",
-        "#0c0b0b"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2582802/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2582802/img",
+      "canonicalSlug": "244786-whiplash-2014"
     },
     {
       "id": "313369",
       "slug": "la-la-land",
+      "permalink": "/movie/313369-la-la-land-2016",
       "title": "La La Land",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "An aspiring actress and a dedicated jazz musician navigate ambition and romance while chasing their dreams in Los Angeles.",
       "year": 2016,
-      "releaseDate": "2016-11-29",
       "rating": 7.9,
-      "runtimeMinutes": 128,
       "genres": [
         "Comedy",
         "Drama",
@@ -4742,26 +3125,20 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d1c36",
-        "#2c182c"
-      ],
-      "directorOrCreator": "Damien Chazelle",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt3783958/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt3783958/img",
+      "canonicalSlug": "313369-la-la-land-2016"
     },
     {
       "id": "515042",
       "slug": "free-solo",
+      "permalink": "/movie/515042-free-solo-2018",
       "title": "Free Solo",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Follow Alex Honnold as he becomes the first person to free solo climb Yosemite’s 3,000-foot El Capitan wall without ropes.",
       "year": 2018,
-      "releaseDate": "2018-09-28",
       "rating": 7.9,
-      "runtimeMinutes": 100,
       "genres": [
         "Documentary",
         "Adventure"
@@ -4771,28 +3148,22 @@
       "audioTags": [
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1e262c",
-        "#0b0e12"
-      ],
-      "directorOrCreator": "Elizabeth Chai Vasarhelyi & Jimmy Chin",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt7775622/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt7775622/img",
+      "canonicalSlug": "515042-free-solo-2018"
     }
   ],
   "bollywood": [
     {
       "id": "360814",
       "slug": "dangal",
+      "permalink": "/movie/360814-dangal-2016",
       "title": "Dangal",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A former wrestler trains his daughters Geeta and Babita to become India’s first world-class female wrestlers against intense social odds.",
       "year": 2016,
-      "releaseDate": "2016-12-21",
       "rating": 7.9,
-      "runtimeMinutes": 161,
       "genres": [
         "Drama",
         "History",
@@ -4804,26 +3175,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281d14",
-        "#0e0d0c"
-      ],
-      "directorOrCreator": "Nitesh Tiwari",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5074352/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5074352/img",
+      "canonicalSlug": "360814-dangal-2016"
     },
     {
       "id": "20453",
       "slug": "3-idiots",
+      "permalink": "/movie/20453-3-idiots-2009",
       "title": "3 Idiots",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Two friends embark on a quest for a lost college companion who inspired them to think differently about education and life.",
       "year": 2009,
-      "releaseDate": "2009-12-23",
       "rating": 8,
-      "runtimeMinutes": 170,
       "genres": [
         "Comedy",
         "Drama"
@@ -4834,26 +3199,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#18262e",
-        "#0d1014"
-      ],
-      "directorOrCreator": "Rajkumar Hirani",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1187043/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1187043/img",
+      "canonicalSlug": "20453-3-idiots-2009"
     },
     {
       "id": "19404",
       "slug": "dilwale-dulhania-le-jayenge",
+      "permalink": "/movie/19404-dilwale-dulhania-le-jayenge-1995",
       "title": "Dilwale Dulhania Le Jayenge",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Raj and Simran meet during a trip across Europe and fall in love, then face the challenge of winning over her traditional father in India.",
       "year": 1995,
-      "releaseDate": "1995-10-20",
       "rating": 8.5,
-      "runtimeMinutes": 190,
       "genres": [
         "Comedy",
         "Drama",
@@ -4865,28 +3224,22 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2012",
-        "#101412"
-      ],
-      "directorOrCreator": "Aditya Chopra",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0112870/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0112870/img",
+      "canonicalSlug": "19404-dilwale-dulhania-le-jayenge-1995"
     }
   ],
   "indian": [
     {
       "id": "579974",
       "slug": "rrr",
+      "permalink": "/movie/579974-rrr-2022",
       "title": "RRR",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A fearless revolutionary and an officer in the British force who once shared an unbreakable bond decide to join forces against despotic rule.",
       "year": 2022,
-      "releaseDate": "2022-03-24",
       "rating": 7.8,
-      "runtimeMinutes": 187,
       "genres": [
         "Action",
         "Drama",
@@ -4899,26 +3252,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2e1610",
-        "#121820"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt8178634/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt8178634/img",
+      "canonicalSlug": "579974-rrr-2022"
     },
     {
       "id": "360814",
       "slug": "dangal",
+      "permalink": "/movie/360814-dangal-2016",
       "title": "Dangal",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A former wrestler trains his daughters Geeta and Babita to become India’s first world-class female wrestlers against intense social odds.",
       "year": 2016,
-      "releaseDate": "2016-12-21",
       "rating": 7.9,
-      "runtimeMinutes": 161,
       "genres": [
         "Drama",
         "History",
@@ -4930,26 +3277,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#281d14",
-        "#0e0d0c"
-      ],
-      "directorOrCreator": "Nitesh Tiwari",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5074352/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5074352/img",
+      "canonicalSlug": "360814-dangal-2016"
     },
     {
       "id": "20453",
       "slug": "3-idiots",
+      "permalink": "/movie/20453-3-idiots-2009",
       "title": "3 Idiots",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Two friends embark on a quest for a lost college companion who inspired them to think differently about education and life.",
       "year": 2009,
-      "releaseDate": "2009-12-23",
       "rating": 8,
-      "runtimeMinutes": 170,
       "genres": [
         "Comedy",
         "Drama"
@@ -4960,26 +3301,20 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#18262e",
-        "#0d1014"
-      ],
-      "directorOrCreator": "Rajkumar Hirani",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt1187043/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt1187043/img",
+      "canonicalSlug": "20453-3-idiots-2009"
     },
     {
       "id": "256040",
       "slug": "baahubali-the-beginning",
+      "permalink": "/movie/256040-baahubali-the-beginning-2015",
       "title": "Baahubali: The Beginning",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "In ancient India, an adventurous and daring young man discovers his royal heritage and destiny in the kingdom of Mahishmati.",
       "year": 2015,
-      "releaseDate": "2015-07-10",
       "rating": 7.5,
-      "runtimeMinutes": 159,
       "genres": [
         "Action",
         "Adventure",
@@ -4992,26 +3327,20 @@
         "English",
         "Multi-Audio"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1f242c",
-        "#120f0c"
-      ],
-      "directorOrCreator": "S. S. Rajamouli",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2631186/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2631186/img",
+      "canonicalSlug": "256040-baahubali-the-beginning-2015"
     },
     {
       "id": "19404",
       "slug": "dilwale-dulhania-le-jayenge",
+      "permalink": "/movie/19404-dilwale-dulhania-le-jayenge-1995",
       "title": "Dilwale Dulhania Le Jayenge",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "Raj and Simran meet during a trip across Europe and fall in love, then face the challenge of winning over her traditional father in India.",
       "year": 1995,
-      "releaseDate": "1995-10-20",
       "rating": 8.5,
-      "runtimeMinutes": 190,
       "genres": [
         "Comedy",
         "Drama",
@@ -5023,26 +3352,21 @@
         "Hindi",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2c2012",
-        "#101412"
-      ],
-      "directorOrCreator": "Aditya Chopra",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0112870/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0112870/img",
+      "canonicalSlug": "19404-dilwale-dulhania-le-jayenge-1995"
     }
   ],
   "anime": [
     {
       "id": "85937",
       "slug": "demon-slayer",
+      "permalink": "/anime/85937-demon-slayer-2019",
       "title": "Demon Slayer: Kimetsu no Yaiba",
       "mediaType": "tv",
       "category": "anime",
-      "overview": "After a demon attack claims his family, a kindhearted boy sets out as a demon slayer to restore his sister’s humanity.",
       "year": 2019,
-      "releaseDate": "2019-04-06",
       "rating": 8.7,
       "genres": [
         "Animation",
@@ -5056,49 +3380,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "/src/assets/images/poster_anime_action_1797799384751.jpg",
-      "backdrop": "/src/assets/images/hero_cinema_backdrop_1797799383946.jpg",
-      "palette": [
-        "#2b1212",
-        "#0c0b10"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Unwavering Resolve Arc",
-          "episodeCount": 26
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Mugen Train & Entertainment District",
-          "episodeCount": 18
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Swordsmith Village Arc",
-          "episodeCount": 11
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Hashira Training Arc",
-          "episodeCount": 8
-        }
-      ],
-      "directorOrCreator": "Haruo Sotozaki",
-      "animeNote": "Anime playback uses the standard TV embed format (/embed/{tmdbId}/{season}/{episode}) because frameXTV does not document a separate anime endpoint. Stream compatibility varies by title.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt9335498/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt9335498/img",
+      "canonicalSlug": "85937-demon-slayer-2019"
     },
     {
       "id": "129",
       "slug": "spirited-away",
+      "permalink": "/anime/129-spirited-away-2001",
       "title": "Spirited Away",
       "mediaType": "movie",
       "category": "anime",
-      "overview": "During her family’s move, a young girl wanders into a realm ruled by spirits and must work in a magical bathhouse to rescue her parents.",
       "year": 2001,
-      "releaseDate": "2001-07-20",
       "rating": 8.5,
-      "runtimeMinutes": 125,
       "genres": [
         "Animation",
         "Fantasy",
@@ -5111,27 +3406,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#241621",
-        "#0d0c14"
-      ],
-      "directorOrCreator": "Hayao Miyazaki",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0245429/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0245429/img",
+      "canonicalSlug": "129-spirited-away-2001"
     },
     {
       "id": "372058",
       "slug": "your-name",
+      "permalink": "/anime/372058-your-name-2016",
       "title": "Your Name.",
       "mediaType": "movie",
       "category": "anime",
-      "overview": "Two teenagers share a profound, magical connection upon discovering they are swapping bodies across distance and time.",
       "year": 2016,
-      "releaseDate": "2016-08-26",
       "rating": 8.5,
-      "runtimeMinutes": 106,
       "genres": [
         "Animation",
         "Romance",
@@ -5144,25 +3432,19 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#162038",
-        "#221830"
-      ],
-      "directorOrCreator": "Makoto Shinkai",
-      "animeNote": "Anime films use the standard movie embed format (/embed/{tmdbId}) when supported by frameXTV.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5311514/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5311514/img",
+      "canonicalSlug": "372058-your-name-2016"
     },
     {
       "id": "37854",
       "slug": "one-piece",
+      "permalink": "/anime/37854-one-piece-1999",
       "title": "One Piece",
       "mediaType": "tv",
       "category": "anime",
-      "overview": "Years after the execution of Pirate King Gol D. Roger, Monkey D. Luffy sets sail across the Grand Line to find the legendary One Piece treasure.",
       "year": 1999,
-      "releaseDate": "1999-10-20",
       "rating": 8.7,
       "genres": [
         "Animation",
@@ -5176,32 +3458,19 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#182636",
-        "#241812"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "East Blue & Saga Listing",
-          "episodeCount": 61
-        }
-      ],
-      "directorOrCreator": "Eiichiro Oda (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because long-running anime use saga groupings.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0388629/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0388629/img",
+      "canonicalSlug": "37854-one-piece-1999"
     },
     {
       "id": "1429",
       "slug": "attack-on-titan",
+      "permalink": "/anime/1429-attack-on-titan-2013",
       "title": "Attack on Titan",
       "mediaType": "tv",
       "category": "anime",
-      "overview": "Inside towering concentric walls shielding humanity from giant Titans, a young recruit joins the Scout Regiment to uncover the truth outside.",
       "year": 2013,
-      "releaseDate": "2013-04-07",
       "rating": 8.7,
       "genres": [
         "Animation",
@@ -5215,47 +3484,19 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#221814",
-        "#0b0b0e"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 25
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 12
-        },
-        {
-          "seasonNumber": 3,
-          "name": "Season 3",
-          "episodeCount": 22
-        },
-        {
-          "seasonNumber": 4,
-          "name": "Final Season",
-          "episodeCount": 28
-        }
-      ],
-      "directorOrCreator": "Hajime Isayama (Original)",
-      "animeNote": "Verify TMDB TV season numbering before playback because anime cours sometimes differ from fan-site numbering.",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt2560140/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt2560140/img",
+      "canonicalSlug": "1429-attack-on-titan-2013"
     },
     {
       "id": "95479",
       "slug": "jujutsu-kaisen",
+      "permalink": "/anime/95479-jujutsu-kaisen-2020",
       "title": "Jujutsu Kaisen",
       "mediaType": "tv",
       "category": "anime",
-      "overview": "After swallowing a cursed relic to save his friends, a high school student enrolls at Tokyo Jujutsu High to confront growing curses.",
       "year": 2020,
-      "releaseDate": "2020-10-03",
       "rating": 8.6,
       "genres": [
         "Animation",
@@ -5269,86 +3510,22 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#181629",
-        "#0a0a0f"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 24
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 23
-        }
-      ],
-      "directorOrCreator": "Gege Akutami (Original)",
-      "animeNote": "Served via documented TMDB TV embed URL format (/embed/{tmdbId}/{season}/{episode}).",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt12343534/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt12343534/img",
+      "canonicalSlug": "95479-jujutsu-kaisen-2020"
     }
   ],
   "kdrama": [
     {
-      "id": "93405",
-      "slug": "squid-game",
-      "title": "Squid Game",
-      "mediaType": "tv",
-      "category": "tv",
-      "overview": "Hundreds of cash-strapped players accept a strange invitation to compete in children’s games with a massive prize and fatal stakes.",
-      "year": 2021,
-      "releaseDate": "2021-09-17",
-      "rating": 7.9,
-      "genres": [
-        "Action & Adventure",
-        "Mystery",
-        "Drama",
-        "Thriller"
-      ],
-      "country": "KR",
-      "language": "KO",
-      "audioTags": [
-        "Korean",
-        "English",
-        "Hindi",
-        "Multi-Audio"
-      ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#2d1420",
-        "#0c1614"
-      ],
-      "seasons": [
-        {
-          "seasonNumber": 1,
-          "name": "Season 1",
-          "episodeCount": 9
-        },
-        {
-          "seasonNumber": 2,
-          "name": "Season 2",
-          "episodeCount": 7
-        }
-      ],
-      "directorOrCreator": "Hwang Dong-hyuk",
-      "source": "curated"
-    },
-    {
       "id": "496243",
       "slug": "parasite",
+      "permalink": "/movie/496243-parasite-2019",
       "title": "Parasite",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "A struggling family schemes to become employed inside a wealthy household, triggering an escalating clash of class and deception.",
       "year": 2019,
-      "releaseDate": "2019-05-30",
       "rating": 8.5,
-      "runtimeMinutes": 132,
       "genres": [
         "Drama",
         "Thriller",
@@ -5360,26 +3537,20 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1b1e1b",
-        "#0a0b0c"
-      ],
-      "directorOrCreator": "Bong Joon-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt6751668/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt6751668/img",
+      "canonicalSlug": "496243-parasite-2019"
     },
     {
       "id": "396535",
       "slug": "train-to-busan",
+      "permalink": "/movie/396535-train-to-busan-2016",
       "title": "Train to Busan",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "As a zombie outbreak erupts across South Korea, passengers aboard a speeding train to Busan fight to stay alive.",
       "year": 2016,
-      "releaseDate": "2016-07-20",
       "rating": 7.8,
-      "runtimeMinutes": 118,
       "genres": [
         "Action",
         "Horror",
@@ -5392,26 +3563,20 @@
         "English",
         "Hindi"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#1d2124",
-        "#0b0c0f"
-      ],
-      "directorOrCreator": "Yeon Sang-ho",
-      "source": "curated"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt5700672/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt5700672/img",
+      "canonicalSlug": "396535-train-to-busan-2016"
     },
     {
       "id": "670",
       "slug": "oldboy",
+      "permalink": "/movie/670-oldboy-2003",
       "title": "Oldboy",
       "mediaType": "movie",
       "category": "movie",
-      "overview": "After being mysteriously imprisoned for fifteen years and suddenly released, a man has five days to uncover the truth behind his captivity.",
       "year": 2003,
-      "releaseDate": "2003-11-21",
       "rating": 8.3,
-      "runtimeMinutes": 120,
       "genres": [
         "Drama",
         "Thriller",
@@ -5424,14 +3589,38 @@
         "Korean",
         "English"
       ],
-      "poster": "",
-      "backdrop": "",
-      "palette": [
-        "#22181e",
-        "#0a0b0d"
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt0364569/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt0364569/img",
+      "canonicalSlug": "670-oldboy-2003"
+    },
+    {
+      "id": "93405",
+      "slug": "squid-game",
+      "permalink": "/tv/93405-squid-game-2021",
+      "title": "Squid Game",
+      "mediaType": "tv",
+      "category": "tv",
+      "year": 2021,
+      "rating": 7.9,
+      "genres": [
+        "Action & Adventure",
+        "Mystery",
+        "Drama",
+        "Thriller"
       ],
-      "directorOrCreator": "Park Chan-wook",
-      "source": "curated"
+      "country": "KR",
+      "language": "KO",
+      "audioTags": [
+        "Korean",
+        "English",
+        "Hindi",
+        "Multi-Audio"
+      ],
+      "updatedAt": "2026-12-20",
+      "poster": "https://images.metahub.space/poster/medium/tt10919420/img",
+      "backdrop": "https://images.metahub.space/background/medium/tt10919420/img",
+      "canonicalSlug": "93405-squid-game-2021"
     }
   ]
 }

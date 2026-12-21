@@ -156,10 +156,22 @@ export default function App() {
                 existing
                   ? {
                       ...existing,
-                      poster: item.poster || existing.poster,
-                      backdrop: item.backdrop || existing.backdrop,
+                      poster: /^https?:\/\//.test(item.poster || '')
+                        ? item.poster
+                        : existing.poster,
+                      backdrop: /^https?:\/\//.test(item.backdrop || '')
+                        ? item.backdrop
+                        : existing.backdrop,
+                      genres:
+                        Array.isArray(item.genres) && item.genres.length > 0
+                          ? item.genres
+                          : existing.genres,
+                      overview: item.overview || existing.overview,
                       rating: item.rating ?? existing.rating,
-                      audioTags: item.audioTags || existing.audioTags,
+                      audioTags:
+                        Array.isArray(item.audioTags) && item.audioTags.length > 0
+                          ? item.audioTags
+                          : existing.audioTags,
                     }
                   : item,
               );

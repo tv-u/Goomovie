@@ -22,26 +22,31 @@ export function PosterArtwork({
   priority = false,
   useBackdrop = false,
 }: PosterArtworkProps) {
-  const src = useBackdrop ? item.backdrop || item.poster : item.poster || item.backdrop;
-  const [failed, setFailed] = useState(false);
+  const candidates = useBackdrop
+    ? [item.backdrop, item.poster].filter((u): u is string => Boolean(u))
+    : [item.poster, item.backdrop].filter((u): u is string => Boolean(u));
+
+  const [attempt, setAttempt] = useState(0);
+  const srcKey = candidates.join('|');
 
   useEffect(() => {
-    setFailed(false);
-  }, [src]);
+    setAttempt(0);
+  }, [srcKey]);
 
-  const showImage = Boolean(src) && !failed;
+  const activeSrc = candidates[attempt] || '';
+  const showImage = Boolean(activeSrc);
   const [colorA, colorB] = item.palette || ['#141F32', '#070B14'];
 
   if (showImage) {
     return (
       <div className={`relative overflow-hidden bg-[#0D1422] ${className}`}>
         <img
-          src={src}
-          alt={`${item.title} artwork`}
+          src={activeSrc}
+          alt={`${item.title} ${item.year > 0 ? `(${item.year}) ` : ''}official poster`}
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setAttempt((prev) => prev + 1)}
           className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.04]"
         />
       </div>

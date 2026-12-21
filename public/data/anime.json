@@ -20,7 +20,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt9335498/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt9335498/img",
+    "canonicalSlug": "85937-demon-slayer-2019"
   },
   {
     "id": "129",
@@ -43,7 +46,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt0245429/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt0245429/img",
+    "canonicalSlug": "129-spirited-away-2001"
   },
   {
     "id": "372058",
@@ -66,7 +72,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt5311514/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt5311514/img",
+    "canonicalSlug": "372058-your-name-2016"
   },
   {
     "id": "37854",
@@ -89,7 +98,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt0388629/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt0388629/img",
+    "canonicalSlug": "37854-one-piece-1999"
   },
   {
     "id": "1429",
@@ -112,7 +124,10 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt2560140/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt2560140/img",
+    "canonicalSlug": "1429-attack-on-titan-2013"
   },
   {
     "id": "95479",
@@ -135,6 +150,9 @@
       "English",
       "Hindi"
     ],
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-20",
+    "poster": "https://images.metahub.space/poster/medium/tt12343534/img",
+    "backdrop": "https://images.metahub.space/background/medium/tt12343534/img",
+    "canonicalSlug": "95479-jujutsu-kaisen-2020"
   }
 ]

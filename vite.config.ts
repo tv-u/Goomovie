@@ -97,7 +97,21 @@ export default defineConfig(() => {
               options: {
                 cacheName: 'tmdb-images-cache',
                 expiration: {
-                  maxEntries: 120,
+                  maxEntries: 150,
+                  maxAgeSeconds: 60 * 60 * 24 * 14,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: /^https:\/\/images\.metahub\.space\/.*/i,
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'metahub-images-cache',
+                expiration: {
+                  maxEntries: 150,
                   maxAgeSeconds: 60 * 60 * 24 * 14,
                 },
                 cacheableResponse: {

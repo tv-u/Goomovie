@@ -1,9 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tv-u.github.io/Goomovie/anime/85937-demon-slayer-2019</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tv-u.github.io/Goomovie/anime/129-spirited-away-2001</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tv-u.github.io/Goomovie/anime/372058-your-name-2016</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tv-u.github.io/Goomovie/anime/37854-one-piece-1999</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tv-u.github.io/Goomovie/anime/1429-attack-on-titan-2013</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://tv-u.github.io/Goomovie/anime/95479-jujutsu-kaisen-2020</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/85937-demon-slayer-2019</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt9335498/img</image:loc><image:title>Demon Slayer: Kimetsu no Yaiba (2019)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/129-spirited-away-2001</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0245429/img</image:loc><image:title>Spirited Away (2001)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/372058-your-name-2016</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt5311514/img</image:loc><image:title>Your Name. (2016)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/37854-one-piece-1999</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt0388629/img</image:loc><image:title>One Piece (1999)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/1429-attack-on-titan-2013</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt2560140/img</image:loc><image:title>Attack on Titan (2013)</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://tv-u.github.io/Goomovie/anime/95479-jujutsu-kaisen-2020</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://images.metahub.space/poster/medium/tt12343534/img</image:loc><image:title>Jujutsu Kaisen (2020)</image:title></image:image>
+  </url>
 </urlset>
