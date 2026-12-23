@@ -7,6 +7,7 @@
     "dev": "tsx server.ts",
     "build": "vite build",
     "build:gh-pages": "GITHUB_PAGES=true VITE_BASE_PATH=/Goomovie/ VITE_STATIC_HOST=true vite build",
+    "build:cloudflare": "VITE_BASE_PATH=/ VITE_STATIC_HOST=true vite build",
     "start": "node server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

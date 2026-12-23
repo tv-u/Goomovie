@@ -1,5 +1,5 @@
-import {ArrowLeft, ArrowRight, Film, Globe2, Languages, Search, Sparkles} from 'lucide-react';
-import {useEffect, useMemo, useState} from 'react';
+import {ArrowLeft, ArrowRight, ChevronDown, Film, Globe2, Languages, Loader2, Search, Sparkles} from 'lucide-react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {MediaCard} from '../components/MediaCard';
 import {
   INDUSTRY_REGIONS,
@@ -218,64 +218,99 @@ export function IndustryDetailPage({
   onToggleSave: (item: MediaItem) => void;
   onMergeCatalog?: (items: MediaItem[]) => void;
 }) {
+  const BATCH_SIZE = 28;
   const [liveItems, setLiveItems] = useState<MediaItem[]>([]);
+  const [remotePage, setRemotePage] = useState(0);
+  const [remoteTotalPages, setRemoteTotalPages] = useState(0);
+  const [remoteTotalResults, setRemoteTotalResults] = useState(0);
   const [loadingLive, setLoadingLive] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(BATCH_SIZE);
+  const [fallbackLimit, setFallbackLimit] = useState(BATCH_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const region = getRegionDef(industry.regionId);
   const sisterIndustries = useMemo(
     () =>
-      getIndustriesByRegion(industry.regionId)
-        .filter((e) => e.slug !== industry.slug)
-        .slice(0, 12),
+      getIndustriesByRegion(industry.regionId).filter((e) => e.slug !== industry.slug),
     [industry],
   );
 
-  // Live TMDB discover fetch when backend API proxy is active
+  // Reset pagination whenever selected industry changes
   useEffect(() => {
     setLiveItems([]);
-    if (!tmdbLive) return;
-    let active = true;
-    const params = new URLSearchParams();
-    params.set('type', industry.mediaCategory === 'anime' ? 'anime' : industry.mediaCategory === 'tv' ? 'tv' : 'movie');
-    if (industry.countryCodes[0]) params.set('country', industry.countryCodes[0]);
-    if (industry.languages[0] && industry.languages[0].length === 2) {
-      params.set('language', industry.languages[0]);
-    }
-    if (industry.tmdbGenreIds?.[0]) {
-      params.set('genre', String(industry.tmdbGenreIds[0]));
-    }
-    if (industry.maxYear) {
-      params.set('maxYear', String(industry.maxYear));
-    }
+    setRemotePage(0);
+    setRemoteTotalPages(0);
+    setRemoteTotalResults(0);
+    setVisibleLimit(BATCH_SIZE);
+    setFallbackLimit(BATCH_SIZE);
+  }, [industry.slug]);
 
-    setLoadingLive(true);
-    cachedFetchJson<{results?: Omit<MediaItem, 'palette' | 'language'>[]}>(
-      `/api/tmdb/discover?${params.toString()}`,
-      {ttlMs: 10 * 60 * 1000},
-    )
-      .then((res) => {
-        if (!active || !Array.isArray(res?.results)) return;
-        const mapped: MediaItem[] = res.results.map((raw) => ({
-          ...raw,
-          language: industry.languages[0] || raw.country || 'en',
-          palette: ['#141F32', '#070B14'],
-        }));
-        setLiveItems(mapped);
-        if (onMergeCatalog && mapped.length > 0) {
-          onMergeCatalog(mapped);
+  const fetchIndustryPage = useCallback(
+    async (pageNum: number) => {
+      if (!tmdbLive || pageNum > 500) return;
+      setLoadingLive(true);
+      try {
+        const params = new URLSearchParams();
+        params.set(
+          'type',
+          industry.mediaCategory === 'anime'
+            ? 'anime'
+            : industry.mediaCategory === 'tv'
+              ? 'tv'
+              : 'movie',
+        );
+        params.set('page', String(pageNum));
+        if (industry.countryCodes[0]) params.set('country', industry.countryCodes[0]);
+        if (industry.languages[0] && industry.languages[0].length === 2) {
+          params.set('language', industry.languages[0]);
         }
-      })
-      .catch(() => {
-        // Fallback smoothly to curated local catalog
-      })
-      .finally(() => {
-        if (active) setLoadingLive(false);
-      });
+        if (industry.tmdbGenreIds?.[0]) {
+          params.set('genre', String(industry.tmdbGenreIds[0]));
+        }
+        if (industry.maxYear) {
+          params.set('maxYear', String(industry.maxYear));
+        }
 
-    return () => {
-      active = false;
-    };
-  }, [industry, tmdbLive, onMergeCatalog]);
+        const res = await cachedFetchJson<{
+          results?: Omit<MediaItem, 'palette' | 'language'>[];
+          page?: number;
+          totalPages?: number;
+          totalResults?: number;
+        }>(`/api/tmdb/discover?${params.toString()}`, {ttlMs: 10 * 60 * 1000});
+
+        if (Array.isArray(res?.results)) {
+          const mapped: MediaItem[] = res.results.map((raw) => ({
+            ...raw,
+            language: industry.languages[0] || raw.country || 'en',
+            palette: ['#141F32', '#070B14'],
+          }));
+          setLiveItems((prev) => {
+            const byKey = new Map(prev.map((i) => [`${i.mediaType}:${i.id}`, i]));
+            for (const item of mapped) byKey.set(`${item.mediaType}:${item.id}`, item);
+            return Array.from(byKey.values());
+          });
+          setRemotePage(Number(res.page) || pageNum);
+          setRemoteTotalPages(Math.min(500, Number(res.totalPages) || pageNum));
+          setRemoteTotalResults(Number(res.totalResults) || 0);
+          if (onMergeCatalog && mapped.length > 0) {
+            onMergeCatalog(mapped);
+          }
+        }
+      } catch {
+        // Fallback smoothly to curated local catalog
+      } finally {
+        setLoadingLive(false);
+      }
+    },
+    [industry, tmdbLive, onMergeCatalog],
+  );
+
+  // Auto-load TMDB page 1 whenever live API is available
+  useEffect(() => {
+    if (tmdbLive && remotePage === 0) {
+      void fetchIndustryPage(1);
+    }
+  }, [tmdbLive, remotePage, fetchIndustryPage]);
 
   const displayedItems = useMemo(() => {
     const localMatched = catalog.filter((m) => matchesIndustryEntry(m, industry));
@@ -287,12 +322,49 @@ export function IndustryDetailPage({
     return Array.from(byKey.values()).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   }, [catalog, industry, liveItems]);
 
+  const visibleDisplayed = useMemo(
+    () => displayedItems.slice(0, visibleLimit),
+    [displayedItems, visibleLimit],
+  );
+
   const fallbackWorldTitles = useMemo(() => {
     if (displayedItems.length > 0) return [];
-    return [...catalog]
-      .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
-      .slice(0, 14);
+    return [...catalog].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
   }, [catalog, displayedItems.length]);
+
+  const visibleFallback = useMemo(
+    () => fallbackWorldTitles.slice(0, fallbackLimit),
+    [fallbackWorldTitles, fallbackLimit],
+  );
+
+  const hasMoreLocal = visibleLimit < displayedItems.length;
+  const hasMoreRemote = Boolean(tmdbLive && remotePage < remoteTotalPages && remotePage < 500);
+  const canLoadMoreMain = hasMoreLocal || hasMoreRemote;
+
+  const handleLoadMoreMain = useCallback(() => {
+    if (loadingLive) return;
+    if (hasMoreLocal) {
+      setVisibleLimit((prev) => prev + BATCH_SIZE);
+    }
+    if (hasMoreRemote && visibleLimit + BATCH_SIZE >= displayedItems.length) {
+      void fetchIndustryPage(remotePage + 1);
+    }
+  }, [loadingLive, hasMoreLocal, hasMoreRemote, visibleLimit, displayedItems.length, fetchIndustryPage, remotePage]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !canLoadMoreMain || loadingLive) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          handleLoadMoreMain();
+        }
+      },
+      {rootMargin: '420px'},
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [canLoadMoreMain, loadingLive, handleLoadMoreMain]);
 
   return (
     <div className="mx-auto max-w-[1440px] space-y-10 px-4 py-10 sm:px-6 lg:px-8">
@@ -332,7 +404,9 @@ export function IndustryDetailPage({
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] px-2.5 py-1 font-mono tabular-nums text-[#20D99A]">
                 <Film className="h-3.5 w-3.5" aria-hidden="true" />
-                {displayedItems.length} {displayedItems.length === 1 ? 'title' : 'titles'}
+                {remoteTotalResults > displayedItems.length
+                  ? `${remoteTotalResults.toLocaleString()}+ titles`
+                  : `${displayedItems.length.toLocaleString()} ${displayedItems.length === 1 ? 'title' : 'titles'}`}
               </span>
             </div>
           </div>
@@ -349,28 +423,63 @@ export function IndustryDetailPage({
       </div>
 
       {/* Results Grid */}
-      {loadingLive && displayedItems.length === 0 ? (
+      {loadingLive && visibleDisplayed.length === 0 ? (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
-          {Array.from({length: 7}).map((_, i) => (
+          {Array.from({length: 14}).map((_, i) => (
             <div
               key={i}
               className="aspect-[2/3] animate-pulse rounded-2xl bg-slate-200 dark:bg-[#141F32]"
             />
           ))}
         </div>
-      ) : displayedItems.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
-          {displayedItems.map((item) => (
-            <MediaCard
-              key={`${item.category}-${item.id}`}
-              item={item}
-              variant="shelf"
-              isSaved={myListIds.has(item.id)}
-              onNavigate={onNavigate}
-              onToggleSave={onToggleSave}
-            />
-          ))}
-        </div>
+      ) : visibleDisplayed.length > 0 ? (
+        <>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
+            {visibleDisplayed.map((item) => (
+              <MediaCard
+                key={`${item.category}-${item.mediaType}-${item.id}`}
+                item={item}
+                variant="shelf"
+                isSaved={myListIds.has(item.id)}
+                onNavigate={onNavigate}
+                onToggleSave={onToggleSave}
+              />
+            ))}
+          </div>
+
+          <div ref={sentinelRef} className="flex flex-col items-center justify-center gap-3 pt-4">
+            {loadingLive && (
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00E5FF]">
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Loading more {industry.shortName} titles...
+              </div>
+            )}
+            {canLoadMoreMain && (
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  disabled={loadingLive}
+                  onClick={handleLoadMoreMain}
+                  className="btn-primary h-11 px-6 text-xs font-bold disabled:opacity-50"
+                >
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  {hasMoreRemote && !hasMoreLocal
+                    ? `Load More (Page ${remotePage + 1}${remoteTotalPages ? ` of ${remoteTotalPages}` : ''})`
+                    : `Load More (${Math.max(0, displayedItems.length - visibleDisplayed.length)} ready${hasMoreRemote ? ' + more live' : ''})`}
+                </button>
+                {hasMoreLocal && displayedItems.length - visibleDisplayed.length > BATCH_SIZE && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleLimit(displayedItems.length)}
+                    className="btn-secondary h-11 px-5 text-xs font-semibold"
+                  >
+                    Show All {displayedItems.length} Loaded
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </>
       ) : (
         <div className="space-y-8">
           <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -382,12 +491,20 @@ export function IndustryDetailPage({
                 This industry page is live, indexed, and mapped to{' '}
                 {industry.countryCodes.length > 0 ? industry.countryCodes.join(', ') : 'global'}{' '}
                 / {industry.languageName} on TMDB. Use Search to query additional titles anytime, or
-                explore top-rated world cinema below.
+                browse our full world cinema catalog below.
               </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate(`/search?q=${encodeURIComponent(industry.countryName === 'Global' ? industry.name : `${industry.countryName} movies`)}`)}
+              onClick={() =>
+                onNavigate(
+                  `/search?q=${encodeURIComponent(
+                    industry.countryName === 'Global'
+                      ? industry.name
+                      : `${industry.countryName} movies`,
+                  )}`,
+                )
+              }
               className="btn-primary h-10 px-5 text-xs whitespace-nowrap shrink-0"
             >
               Find {industry.shortName} Movies
@@ -395,13 +512,18 @@ export function IndustryDetailPage({
           </div>
 
           <section className="space-y-4">
-            <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
-              Popular World Cinema Picks
-            </h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
+                Full World Cinema Catalog
+              </h3>
+              <span className="text-xs font-mono tabular-nums text-slate-500 dark:text-[#AAB6C8]">
+                Showing {visibleFallback.length} of {fallbackWorldTitles.length}
+              </span>
+            </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7">
-              {fallbackWorldTitles.map((item) => (
+              {visibleFallback.map((item) => (
                 <MediaCard
-                  key={`${item.category}-${item.id}`}
+                  key={`${item.category}-${item.mediaType}-${item.id}`}
                   item={item}
                   variant="shelf"
                   isSaved={myListIds.has(item.id)}
@@ -410,6 +532,25 @@ export function IndustryDetailPage({
                 />
               ))}
             </div>
+            {fallbackLimit < fallbackWorldTitles.length && (
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setFallbackLimit((prev) => prev + BATCH_SIZE)}
+                  className="btn-primary h-11 px-6 text-xs font-bold"
+                >
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  Load More ({fallbackWorldTitles.length - visibleFallback.length} remaining)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFallbackLimit(fallbackWorldTitles.length)}
+                  className="btn-secondary h-11 px-5 text-xs font-semibold"
+                >
+                  Show All {fallbackWorldTitles.length}
+                </button>
+              </div>
+            )}
           </section>
         </div>
       )}
@@ -418,7 +559,7 @@ export function IndustryDetailPage({
       {sisterIndustries.length > 0 && (
         <section className="space-y-4 border-t border-slate-200 dark:border-white/10 pt-8">
           <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
-            More in {region.label}
+            More in {region.label} ({sisterIndustries.length})
           </h2>
           <div className="flex flex-wrap gap-2">
             {sisterIndustries.map((entry) => (

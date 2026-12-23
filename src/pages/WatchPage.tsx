@@ -1,7 +1,8 @@
 import {ArrowLeft, Bookmark, BookmarkCheck} from 'lucide-react';
-import {useCallback, useMemo} from 'react';
+import {useCallback, useEffect, useMemo, useRef} from 'react';
 import {FrameXTVPlayer} from '../components/FrameXTVPlayer';
 import {MediaCard} from '../components/MediaCard';
+import {recordWatchTime} from '../lib/analytics';
 import {buildMediaPermalink} from '../lib/permalinks';
 import {formatTime} from '../lib/storage';
 import type {MediaItem, MediaType, UserPreferences, WatchHistoryEntry} from '../types';
@@ -61,8 +62,47 @@ export function WatchPage({
     .filter((c) => c.id !== tmdbId && c.mediaType === mediaType)
     .slice(0, 6);
 
+  const lastProgressTimeRef = useRef<number | null>(null);
+  const lastPostMessageAtRef = useRef<number>(0);
+
+  // Reset delta tracker when switching title/episode
+  useEffect(() => {
+    lastProgressTimeRef.current = null;
+    lastPostMessageAtRef.current = 0;
+  }, [mediaType, tmdbId, season, episode]);
+
+  // Real active-viewing heartbeat (30s) when embedded iframe does not emit postMessage progress
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - lastPostMessageAtRef.current < 25_000) return;
+      recordWatchTime({
+        mediaId: tmdbId,
+        title: item?.title || `TMDB ${tmdbId}`,
+        category: item?.category || mediaType,
+        seconds: 30,
+      });
+    }, 30_000);
+    return () => window.clearInterval(interval);
+  }, [mediaType, tmdbId, item]);
+
   const handleProgress = useCallback(
     (payload: {currentTime: number; duration: number; season?: number; episode?: number}) => {
+      lastPostMessageAtRef.current = Date.now();
+      const prev = lastProgressTimeRef.current;
+      if (prev !== null && payload.currentTime > prev) {
+        const delta = payload.currentTime - prev;
+        if (delta >= 1 && delta <= 120) {
+          recordWatchTime({
+            mediaId: tmdbId,
+            title: item?.title || `TMDB ${tmdbId}`,
+            category: item?.category || mediaType,
+            seconds: Math.round(delta),
+          });
+        }
+      }
+      lastProgressTimeRef.current = payload.currentTime;
+
       onRecordProgress({
         mediaType,
         id: tmdbId,

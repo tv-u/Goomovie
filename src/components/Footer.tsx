@@ -148,6 +148,7 @@ export function Footer({
                 ['Privacy Policy', '/privacy'],
                 ['Terms of Service', '/terms'],
                 ['DMCA / Copyright Contact', '/dmca'],
+                ['Admin Analytics', '/admin'],
               ].map(([label, path]) => (
                 <li key={path}>
                   <button

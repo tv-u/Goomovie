@@ -27,6 +27,8 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
+          'icon.svg',
+          'apple-touch-icon.png',
           'robots.txt',
           'sitemap.xml',
           'sitemap-index.xml',
@@ -37,12 +39,14 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: basePath,
-          name: 'GOOGOO MOVIES',
-          short_name: 'GOOGOO',
-          description: 'Entertainment discovery and streaming hub for movies, TV series, and anime.',
+          name: 'GOOMOVIES',
+          short_name: 'GOOMOVIES',
+          description: 'Installable entertainment app for worldwide movies, TV series, anime, K-dramas, and regional cinema.',
           theme_color: '#070B14',
           background_color: '#070B14',
           display: 'standalone',
+          orientation: 'any',
+          categories: ['entertainment', 'movies', 'video'],
           start_url: basePath,
           scope: basePath,
           icons: [
@@ -63,6 +67,32 @@ export default defineConfig(() => {
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
+            },
+          ],
+          shortcuts: [
+            {
+              name: 'Movies',
+              short_name: 'Movies',
+              url: `${basePath}movies`,
+              icons: [{src: 'pwa-192x192.png', sizes: '192x192'}],
+            },
+            {
+              name: 'TV Shows',
+              short_name: 'TV Shows',
+              url: `${basePath}tv`,
+              icons: [{src: 'pwa-192x192.png', sizes: '192x192'}],
+            },
+            {
+              name: 'Anime',
+              short_name: 'Anime',
+              url: `${basePath}anime`,
+              icons: [{src: 'pwa-192x192.png', sizes: '192x192'}],
+            },
+            {
+              name: 'World Industries',
+              short_name: 'Industries',
+              url: `${basePath}industries`,
+              icons: [{src: 'pwa-192x192.png', sizes: '192x192'}],
             },
           ],
         },

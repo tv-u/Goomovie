@@ -14,6 +14,7 @@ import {
 import {useEffect, useState} from 'react';
 import {LANGUAGE_LABELS, getTranslations} from '../lib/i18n';
 import type {RouteState, SiteLanguage} from '../types';
+import {PWAInstallButton} from './PWAInstallButton';
 
 interface HeaderProps {
   route: RouteState;
@@ -88,12 +89,12 @@ export function Header({
             : 'border-b border-slate-200/50 dark:border-white/5 bg-white/80 dark:bg-[#070B14]/75 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
           <button
             type="button"
             onClick={() => handleGo('/')}
-            className="font-display text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 group"
+            className="font-display text-[15px] sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 sm:gap-2 group"
           >
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00A8FF] via-[#00E5FF] to-[#8758FF] text-xs font-black text-[#04101f] shadow-[0_6px_20px_-6px_rgba(0,229,255,0.75)] transition-transform group-hover:scale-105">
               G
@@ -130,8 +131,8 @@ export function Header({
             ))}
           </nav>
 
-          {/* Right: Smart Search + Watchlist + Settings */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right: Smart Search + 3D Red Install App + Settings */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleGo('/search')}
@@ -142,19 +143,7 @@ export function Header({
               <span className="hidden sm:inline">Smart Search</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => handleGo('/my-list')}
-              aria-label={`Watchlist (${myListCount})`}
-              className="btn-icon relative h-9 w-9 shrink-0"
-            >
-              <Bookmark className="h-4 w-4" aria-hidden="true" />
-              {myListCount > 0 && (
-                <span className="absolute -top-1 -right-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-gradient-to-r from-[#20D99A] to-[#00E5FF] px-1 text-[10px] font-extrabold text-[#04101f] tabular-nums shadow-sm">
-                  {myListCount > 99 ? '99+' : myListCount}
-                </span>
-              )}
-            </button>
+            <PWAInstallButton variant="header3d" />
 
             <div className="relative hidden sm:block">
               <button
@@ -168,6 +157,21 @@ export function Header({
 
               {settingsOpen && (
                 <div className="absolute right-0 mt-2 w-60 rounded-2xl border border-slate-200 dark:border-[#00A8FF]/25 bg-white dark:bg-[#0D1422] p-3 shadow-2xl space-y-2 z-50 backdrop-blur-xl">
+                  <button
+                    type="button"
+                    onClick={() => handleGo('/my-list')}
+                    className="flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-[#141F32] cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Bookmark className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
+                      My List
+                    </span>
+                    {myListCount > 0 && (
+                      <span className="rounded-full bg-[#20D99A]/20 px-2 py-0.5 text-[10px] font-bold text-[#20D99A] tabular-nums">
+                        {myListCount}
+                      </span>
+                    )}
+                  </button>
                   <button
                     type="button"
                     onClick={() => handleGo('/history')}

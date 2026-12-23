@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback routing (serves index.html for all deep links)
+/*  /index.html  200

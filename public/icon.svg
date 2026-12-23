@@ -1,5 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GOOGOO MOVIES icon">
-  <rect width="512" height="512" rx="96" fill="#08080a"/>
-  <rect x="36" y="36" width="440" height="440" rx="72" fill="#121216" stroke="#e50914" stroke-width="14"/>
-  <polygon points="204,156 364,256 204,356" fill="#e50914"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GOOMOVIES app icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1424"/>
+      <stop offset="55%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#1b070c"/>
+    </linearGradient>
+    <linearGradient id="redBtn" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="55%" stop-color="#e51923"/>
+      <stop offset="100%" stop-color="#9c060e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#8758ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="url(#redBtn)" stroke-width="14"/>
+  <rect x="116" y="106" width="280" height="220" rx="56" fill="url(#redBtn)"/>
+  <polygon points="222,162 326,216 222,270" fill="#ffffff"/>
+  <rect x="116" y="106" width="280" height="76" rx="44" fill="#ffffff" opacity="0.16"/>
+  <text x="256" y="408" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="60" font-weight="900" letter-spacing="-1" fill="#ffffff">GOO<tspan fill="url(#accent)">MOVIES</tspan></text>
 </svg>

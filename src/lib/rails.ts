@@ -179,7 +179,7 @@ export function buildThirtyRails(params: {
     .filter((i): i is MediaItem => Boolean(i));
 
   const mergeWithFallback = (live: MediaItem[] | undefined, fallback: MediaItem[]) =>
-    dedupeMedia(live && live.length > 0 ? [...live, ...fallback] : fallback).slice(0, 16);
+    dedupeMedia(live && live.length > 0 ? [...live, ...fallback] : fallback).slice(0, 30);
 
   const trendingAll = mergeWithFallback(
     liveFeeds?.trending,

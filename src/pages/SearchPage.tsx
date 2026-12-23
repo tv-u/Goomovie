@@ -1,5 +1,5 @@
-import {Search, Sparkles, X} from 'lucide-react';
-import {useEffect, useMemo, useState} from 'react';
+import {ChevronDown, Loader2, Search, Sparkles, X} from 'lucide-react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {MediaCard} from '../components/MediaCard';
 import {getTranslations} from '../lib/i18n';
 import type {AiSearchResult, MediaItem, SiteLanguage} from '../types';
@@ -17,6 +17,8 @@ interface SearchPageProps {
   onMergeCatalog: (items: MediaItem[]) => void;
 }
 
+const LOCAL_SEARCH_BATCH = 28;
+
 export function SearchPage({
   initialQuery,
   catalog,
@@ -33,8 +35,15 @@ export function SearchPage({
   const [query, setQuery] = useState(initialQuery);
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'movie' | 'tv' | 'anime'>('all');
   const [remoteResults, setRemoteResults] = useState<MediaItem[]>([]);
+  const [remotePage, setRemotePage] = useState(0);
+  const [remoteTotalPages, setRemoteTotalPages] = useState(0);
+  const [remoteTotalResults, setRemoteTotalResults] = useState(0);
+  const [visibleLimit, setVisibleLimit] = useState(LOCAL_SEARCH_BATCH);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [remoteError, setRemoteError] = useState('');
+  const [activeRemoteQuery, setActiveRemoteQuery] = useState('');
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
@@ -44,11 +53,16 @@ export function SearchPage({
     setQuery(initialQuery);
   }, [initialQuery]);
 
-  // Live server-side TMDB proxy search when configured
+  // Live server-side TMDB proxy search (page 1)
   useEffect(() => {
     const trimmed = query.trim();
+    setVisibleLimit(LOCAL_SEARCH_BATCH);
     if (!tmdbLive || trimmed.length < 2) {
       setRemoteResults([]);
+      setRemotePage(0);
+      setRemoteTotalPages(0);
+      setRemoteTotalResults(0);
+      setActiveRemoteQuery('');
       setRemoteError('');
       return;
     }
@@ -58,17 +72,27 @@ export function SearchPage({
       setLoading(true);
       setRemoteError('');
       try {
-        const res = await fetch(`/api/tmdb/search?q=${encodeURIComponent(trimmed)}`, {
-          signal: controller.signal,
-        });
+        const res = await fetch(
+          `/api/tmdb/search?q=${encodeURIComponent(trimmed)}&page=1`,
+          {signal: controller.signal},
+        );
         if (!res.ok) throw new Error('Search request failed');
-        const data = (await res.json()) as {results?: Omit<MediaItem, 'palette' | 'language'>[]};
+        const data = (await res.json()) as {
+          results?: Omit<MediaItem, 'palette' | 'language'>[];
+          page?: number;
+          totalPages?: number;
+          totalResults?: number;
+        };
         const mapped: MediaItem[] = (data.results || []).map((r) => ({
           ...r,
-          language: 'EN',
+          language: r.country || 'EN',
           palette: ['#1a1a22', '#09090c'],
         }));
         setRemoteResults(mapped);
+        setRemotePage(Number(data.page) || 1);
+        setRemoteTotalPages(Math.min(500, Number(data.totalPages) || 1));
+        setRemoteTotalResults(Number(data.totalResults) || mapped.length);
+        setActiveRemoteQuery(trimmed);
         if (mapped.length > 0) onMergeCatalog(mapped);
       } catch (err) {
         if ((err as Error).name !== 'AbortError') {
@@ -84,6 +108,43 @@ export function SearchPage({
       window.clearTimeout(timer);
     };
   }, [query, tmdbLive, onMergeCatalog]);
+
+  const fetchNextRemotePage = useCallback(async () => {
+    if (!tmdbLive || !activeRemoteQuery || loadingMore) return;
+    if (remotePage >= remoteTotalPages || remotePage >= 500) return;
+    setLoadingMore(true);
+    try {
+      const nextPage = remotePage + 1;
+      const res = await fetch(
+        `/api/tmdb/search?q=${encodeURIComponent(activeRemoteQuery)}&page=${nextPage}`,
+      );
+      if (!res.ok) throw new Error('Search page failed');
+      const data = (await res.json()) as {
+        results?: Omit<MediaItem, 'palette' | 'language'>[];
+        page?: number;
+        totalPages?: number;
+        totalResults?: number;
+      };
+      const mapped: MediaItem[] = (data.results || []).map((r) => ({
+        ...r,
+        language: r.country || 'EN',
+        palette: ['#1a1a22', '#09090c'],
+      }));
+      setRemoteResults((prev) => {
+        const byKey = new Map(prev.map((i) => [`${i.mediaType}:${i.id}`, i]));
+        for (const item of mapped) byKey.set(`${item.mediaType}:${item.id}`, item);
+        return Array.from(byKey.values());
+      });
+      setRemotePage(Number(data.page) || nextPage);
+      setRemoteTotalPages(Math.min(500, Number(data.totalPages) || nextPage));
+      setRemoteTotalResults(Number(data.totalResults) || 0);
+      if (mapped.length > 0) onMergeCatalog(mapped);
+    } catch {
+      // Keep existing loaded results intact
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [tmdbLive, activeRemoteQuery, loadingMore, remotePage, remoteTotalPages, onMergeCatalog]);
 
   const handleRunAiSearch = async () => {
     const trimmed = query.trim();
@@ -117,19 +178,27 @@ export function SearchPage({
       if (data.mediaType && data.mediaType !== 'all') {
         setCategoryFilter(data.mediaType);
       }
-      // If TMDB is live and AI extracted a focused search term, fetch it automatically
       const topTerm = data.searchTerms?.[0];
       if (tmdbLive && topTerm && topTerm.toLowerCase() !== trimmed.toLowerCase()) {
-        const tmdbRes = await fetch(`/api/tmdb/search?q=${encodeURIComponent(topTerm)}`);
+        const tmdbRes = await fetch(`/api/tmdb/search?q=${encodeURIComponent(topTerm)}&page=1`);
         if (tmdbRes.ok) {
-          const tmdbData = (await tmdbRes.json()) as {results?: Omit<MediaItem, 'palette' | 'language'>[]};
+          const tmdbData = (await tmdbRes.json()) as {
+            results?: Omit<MediaItem, 'palette' | 'language'>[];
+            page?: number;
+            totalPages?: number;
+            totalResults?: number;
+          };
           const mapped: MediaItem[] = (tmdbData.results || []).map((r) => ({
             ...r,
-            language: 'EN',
+            language: r.country || 'EN',
             palette: ['#1a1a22', '#09090c'],
           }));
           if (mapped.length > 0) {
             setRemoteResults(mapped);
+            setRemotePage(Number(tmdbData.page) || 1);
+            setRemoteTotalPages(Math.min(500, Number(tmdbData.totalPages) || 1));
+            setRemoteTotalResults(Number(tmdbData.totalResults) || mapped.length);
+            setActiveRemoteQuery(topTerm);
             onMergeCatalog(mapped);
           }
         }
@@ -169,6 +238,40 @@ export function SearchPage({
 
     return pool.filter((item) => categoryFilter === 'all' || item.category === categoryFilter);
   }, [query, remoteResults, catalog, categoryFilter, aiResult]);
+
+  const visibleResults = useMemo(
+    () => results.slice(0, visibleLimit),
+    [results, visibleLimit],
+  );
+
+  const hasMoreLocal = visibleLimit < results.length;
+  const hasMoreRemote = Boolean(tmdbLive && activeRemoteQuery && remotePage < remoteTotalPages && remotePage < 500);
+  const canLoadMore = hasMoreLocal || hasMoreRemote;
+
+  const handleLoadMore = useCallback(() => {
+    if (loadingMore) return;
+    if (hasMoreLocal) {
+      setVisibleLimit((prev) => prev + LOCAL_SEARCH_BATCH);
+    }
+    if (hasMoreRemote && visibleLimit + LOCAL_SEARCH_BATCH >= results.length) {
+      void fetchNextRemotePage();
+    }
+  }, [loadingMore, hasMoreLocal, hasMoreRemote, visibleLimit, results.length, fetchNextRemotePage]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || !canLoadMore || loadingMore) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          handleLoadMore();
+        }
+      },
+      {rootMargin: '420px'},
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [canLoadMore, loadingMore, handleLoadMore]);
 
   const recentItems = useMemo(
     () =>
@@ -318,7 +421,15 @@ export function SearchPage({
             ))}
           </div>
           <span className="text-xs text-slate-500 dark:text-[#AAB6C8] tabular-nums">
-            {loading ? t.search.aiRunning : `${results.length} ${t.search.resultsSuffix}`}
+            {loading
+              ? t.search.aiRunning
+              : `Showing ${visibleResults.length} of ${
+                  remoteTotalResults > results.length
+                    ? `${remoteTotalResults.toLocaleString()}+`
+                    : results.length.toLocaleString()
+                } ${t.search.resultsSuffix}${
+                  remoteTotalPages > 1 ? ` · Page ${remotePage}/${remoteTotalPages}` : ''
+                }`}
           </span>
         </div>
 
@@ -327,24 +438,49 @@ export function SearchPage({
         )}
       </div>
 
-      {results.length === 0 ? (
+      {visibleResults.length === 0 && !loading ? (
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-12 text-center">
           <p className="text-sm text-slate-600 dark:text-[#AAB6C8]">
             No matching titles found for “{query}”.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {results.map((item) => (
-            <MediaCard
-              key={`search-${item.mediaType}-${item.id}`}
-              item={item}
-              isSaved={myListIds.has(item.id)}
-              onNavigate={onNavigate}
-              onToggleSave={onToggleSave}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {visibleResults.map((item) => (
+              <MediaCard
+                key={`search-${item.mediaType}-${item.id}`}
+                item={item}
+                isSaved={myListIds.has(item.id)}
+                onNavigate={onNavigate}
+                onToggleSave={onToggleSave}
+              />
+            ))}
+          </div>
+
+          <div ref={sentinelRef} className="flex flex-col items-center justify-center gap-3 pt-6">
+            {loadingMore && (
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#00E5FF]">
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                Loading more results...
+              </div>
+            )}
+            {canLoadMore && (
+              <button
+                type="button"
+                disabled={loadingMore}
+                onClick={handleLoadMore}
+                className="btn-primary h-11 px-6 text-xs font-bold disabled:opacity-50"
+              >
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                Load More Results
+                {hasMoreRemote && !hasMoreLocal
+                  ? ` (Page ${remotePage + 1} of ${remoteTotalPages})`
+                  : ''}
+              </button>
+            )}
+          </div>
+        </>
       )}
 
       {recentItems.length > 0 && (

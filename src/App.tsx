@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
+import {BackToTop} from './components/BackToTop';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {OfflineIndicator} from './components/OfflineIndicator';
@@ -14,6 +15,7 @@ import {
   findIndustryBySlug,
   getRegionDef,
 } from './data/industries';
+import {recordVisit} from './lib/analytics';
 import {cachedFetchJson} from './lib/api-cache';
 import {buildMediaPermalink} from './lib/permalinks';
 import type {LiveHomeFeeds} from './lib/rails';
@@ -31,6 +33,7 @@ import {
   upsertHistoryEntry,
   type LibraryBackup,
 } from './lib/storage';
+import {AdminPage} from './pages/AdminPage';
 import {CatalogPage} from './pages/CatalogPage';
 import {DetailsPage} from './pages/DetailsPage';
 import {CollectionsPage, GenresPage} from './pages/ExplorePages';
@@ -84,20 +87,148 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Check server-side TMDB & Gemini AI capabilities and hydrate 15-min cached homepage feeds
+  // Check server-side TMDB & Gemini AI capabilities and hydrate ALL catalog JSON feeds
   useEffect(() => {
     let active = true;
-    const toMediaItem = (raw: Omit<MediaItem, 'palette' | 'language'>): MediaItem => ({
-      ...raw,
-      language: raw.country || 'EN',
-      palette: ['#141F32', '#070B14'],
-    });
+    const toMediaItem = (raw: Record<string, unknown>): MediaItem | null => {
+      const rawId = String(raw.tmdb_id || raw.id || '')
+        .replace(/^(movie|tv|anime)-/i, '')
+        .trim();
+      const title = typeof raw.title === 'string' ? raw.title : typeof raw.name === 'string' ? raw.name : '';
+      if (!/^\d+$/.test(rawId) || !title) return null;
+      const mediaType: 'movie' | 'tv' =
+        raw.mediaType === 'tv' || raw.media_type === 'tv' || raw.category === 'tv' || raw.category === 'anime'
+          ? 'tv'
+          : 'movie';
+      const category: 'movie' | 'tv' | 'anime' =
+        raw.category === 'anime' ? 'anime' : mediaType;
+      const yearNum = Number(raw.year) || 0;
+      const cleanSlug =
+        typeof raw.slug === 'string' && raw.slug
+          ? raw.slug
+              .toLowerCase()
+              .replace(new RegExp(`-${rawId}$`), '')
+              .replace(yearNum > 0 ? new RegExp(`-${yearNum}$`) : /$^/, '')
+              .replace(/^-+|-+$/g, '') || 'title'
+          : title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '-')
+              .replace(/^-+|-+$/g, '') || 'title';
+      const poster =
+        typeof raw.poster === 'string' && /^https?:\/\//.test(raw.poster)
+          ? raw.poster
+          : typeof raw.poster_path === 'string' && raw.poster_path.startsWith('/')
+            ? `https://image.tmdb.org/t/p/w500${raw.poster_path}`
+            : '';
+      const backdrop =
+        typeof raw.backdrop === 'string' && /^https?:\/\//.test(raw.backdrop)
+          ? raw.backdrop
+          : typeof raw.backdrop_path === 'string' && raw.backdrop_path.startsWith('/')
+            ? `https://image.tmdb.org/t/p/w1280${raw.backdrop_path}`
+            : '';
+      const country =
+        typeof raw.country === 'string' && raw.country ? raw.country.toUpperCase() : 'US';
+      const language =
+        typeof raw.language === 'string' && raw.language
+          ? raw.language.toLowerCase()
+          : typeof raw.original_language === 'string' && raw.original_language
+            ? raw.original_language.toLowerCase()
+            : 'en';
+      const ratingRaw =
+        typeof raw.rating === 'number'
+          ? raw.rating
+          : typeof raw.vote_average === 'number'
+            ? raw.vote_average
+            : null;
+      return {
+        id: rawId,
+        slug: cleanSlug,
+        title,
+        mediaType,
+        category,
+        overview:
+          typeof raw.overview === 'string' && raw.overview
+            ? raw.overview
+            : `${title}${yearNum > 0 ? ` (${yearNum})` : ''} — TMDB ${rawId}.`,
+        year: yearNum,
+        releaseDate: typeof raw.releaseDate === 'string' ? raw.releaseDate : yearNum > 0 ? `${yearNum}-01-01` : '',
+        rating: ratingRaw !== null ? Number(ratingRaw.toFixed(1)) : null,
+        genres: Array.isArray(raw.genres) ? raw.genres.map(String) : [],
+        country,
+        language,
+        audioTags: Array.isArray(raw.audioTags)
+          ? (raw.audioTags as MediaItem['audioTags'])
+          : undefined,
+        poster,
+        backdrop,
+        palette: ['#141F32', '#070B14'],
+        source: raw.source === 'curated' ? 'curated' : 'tmdb',
+      };
+    };
+
+    const mergeIntoCatalog = (incoming: MediaItem[]) => {
+      if (!active || incoming.length === 0) return;
+      setCatalog((prev) => {
+        const byKey = new Map(prev.map((i) => [`${i.mediaType}:${i.id}`, i]));
+        for (const item of incoming) {
+          const k = `${item.mediaType}:${item.id}`;
+          const existing = byKey.get(k);
+          byKey.set(
+            k,
+            existing
+              ? {
+                  ...existing,
+                  poster: /^https?:\/\//.test(item.poster || '')
+                    ? item.poster
+                    : existing.poster,
+                  backdrop: /^https?:\/\//.test(item.backdrop || '')
+                    ? item.backdrop
+                    : existing.backdrop,
+                  genres:
+                    Array.isArray(item.genres) && item.genres.length > 0
+                      ? item.genres
+                      : existing.genres,
+                  overview:
+                    item.overview && !item.overview.includes(' — TMDB ')
+                      ? item.overview
+                      : existing.overview,
+                  rating: item.rating ?? existing.rating,
+                  audioTags:
+                    Array.isArray(item.audioTags) && item.audioTags.length > 0
+                      ? item.audioTags
+                      : existing.audioTags,
+                }
+              : item,
+          );
+        }
+        return Array.from(byKey.values());
+      });
+    };
 
     (async () => {
       try {
+        // Hydrate full static JSON datasets in parallel (movies, tv, anime, tmdb-catalog)
+        const [moviesJson, tvJson, animeJson, tmdbCatalogJson] = await Promise.all([
+          cachedFetchJson<Record<string, unknown>[]>(assetUrl('data/movies.json')).catch(() => null),
+          cachedFetchJson<Record<string, unknown>[]>(assetUrl('data/tv.json')).catch(() => null),
+          cachedFetchJson<Record<string, unknown>[]>(assetUrl('data/anime.json')).catch(() => null),
+          cachedFetchJson<{items?: Record<string, unknown>[]}>(assetUrl('data/tmdb-catalog.json')).catch(() => null),
+        ]);
+        const staticExtras: MediaItem[] = [];
+        for (const arr of [moviesJson, tvJson, animeJson, tmdbCatalogJson?.items]) {
+          if (Array.isArray(arr)) {
+            for (const row of arr) {
+              if (row && typeof row === 'object') {
+                const parsed = toMediaItem(row);
+                if (parsed) staticExtras.push(parsed);
+              }
+            }
+          }
+        }
+        mergeIntoCatalog(staticExtras);
+
         let payload: Record<string, unknown> | null = null;
         if (isStaticHost()) {
-          // Pure static hosting (e.g. GitHub Pages): skip /api/* calls to avoid 404 console errors
           payload = await cachedFetchJson<Record<string, unknown>>(assetUrl('data/home.json'));
         } else {
           const status = await cachedFetchJson<{
@@ -114,7 +245,6 @@ export default function App() {
             setTmdbLive(true);
             payload = await cachedFetchJson<Record<string, unknown>>('/api/tmdb/home');
           } else {
-            // Optional static GitHub Actions snapshot fallback (public/data/home.json)
             payload = await cachedFetchJson<Record<string, unknown>>(assetUrl('data/home.json'));
           }
         }
@@ -142,10 +272,9 @@ export default function App() {
           const list = payload[key];
           if (Array.isArray(list) && list.length > 0) {
             const mapped = list
-              .filter((r): r is Omit<MediaItem, 'palette' | 'language'> =>
-                Boolean(r && typeof r === 'object' && 'id' in r && 'title' in r),
-              )
-              .map(toMediaItem);
+              .filter((r): r is Record<string, unknown> => Boolean(r && typeof r === 'object'))
+              .map(toMediaItem)
+              .filter((x): x is MediaItem => x !== null);
             parsedFeeds[key] = mapped;
             flat.push(...mapped);
           }
@@ -153,38 +282,7 @@ export default function App() {
 
         if (flat.length > 0 && active) {
           setLiveFeeds(parsedFeeds);
-          setCatalog((prev) => {
-            const byKey = new Map(prev.map((i) => [`${i.mediaType}:${i.id}`, i]));
-            for (const item of flat) {
-              const k = `${item.mediaType}:${item.id}`;
-              const existing = byKey.get(k);
-              byKey.set(
-                k,
-                existing
-                  ? {
-                      ...existing,
-                      poster: /^https?:\/\//.test(item.poster || '')
-                        ? item.poster
-                        : existing.poster,
-                      backdrop: /^https?:\/\//.test(item.backdrop || '')
-                        ? item.backdrop
-                        : existing.backdrop,
-                      genres:
-                        Array.isArray(item.genres) && item.genres.length > 0
-                          ? item.genres
-                          : existing.genres,
-                      overview: item.overview || existing.overview,
-                      rating: item.rating ?? existing.rating,
-                      audioTags:
-                        Array.isArray(item.audioTags) && item.audioTags.length > 0
-                          ? item.audioTags
-                          : existing.audioTags,
-                    }
-                  : item,
-              );
-            }
-            return Array.from(byKey.values());
-          });
+          mergeIntoCatalog(flat);
         }
       } catch {
         // Offline or static hosting — keep curated catalog seamlessly
@@ -207,6 +305,45 @@ export default function App() {
     setRouteUrl(path);
     window.scrollTo({top: 0, behavior: 'auto'});
   }, []);
+
+  // Global keyboard shortcut: '/' opens Smart Search when not typing in an input
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      e.preventDefault();
+      navigate('/search');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
+
+  // Track real page visits (skips /admin automatically inside recordVisit)
+  useEffect(() => {
+    const [pathname = '/'] = routeUrl.split('?');
+    const categoryMap: Record<string, string> = {
+      home: 'home',
+      movies: 'movie',
+      tv: 'tv',
+      anime: 'anime',
+      kdrama: 'kdrama',
+      collections: 'collections',
+      industries: 'industries',
+      industry: 'industries',
+      genres: 'genres',
+      genre: 'genres',
+      search: 'search',
+      reels: 'reels',
+      'watch-movie': 'movie',
+      'watch-tv': 'tv',
+      details: route.category || 'movie',
+    };
+    recordVisit(pathname, categoryMap[route.name] || 'other');
+  }, [routeUrl, route.name, route.category]);
 
   const myListIds = useMemo(() => new Set(myList.map((i) => i.id)), [myList]);
 
@@ -356,6 +493,7 @@ export default function App() {
       privacy: ['Privacy Policy', 'How GOOGOO MOVIES handles local storage, search requests, and embedded playback.'],
       terms: ['Terms of Use', 'Platform terms and authorized streaming guidelines for GOOGOO MOVIES.'],
       dmca: ['DMCA & Copyright Notice', 'Submit copyright notices or review content hosting policies.'],
+      admin: ['Admin Analytics', 'Protected real-time visits and watch-time analytics dashboard.'],
     };
 
     const [t, d] = metaByRoute[route.name] || [
@@ -393,9 +531,12 @@ export default function App() {
       content = (
         <CatalogPage
           title="Movies"
-          description="Feature films organized by canonical TMDB ID, title, and release year with instant filtering."
+          description="Feature films organized by canonical TMDB ID, title, and release year with unlimited pagination."
           items={catalog.filter((i) => i.category === 'movie')}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'movie'}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -405,9 +546,12 @@ export default function App() {
       content = (
         <CatalogPage
           title="TV Series"
-          description="Multi-season television dramas and series with season/episode selectors and next-episode controls."
+          description="Multi-season television dramas and series with season/episode selectors and unlimited pagination."
           items={catalog.filter((i) => i.category === 'tv')}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'tv'}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -417,10 +561,13 @@ export default function App() {
       content = (
         <CatalogPage
           title="Anime"
-          description="Anime series and theatrical features mapped through verified TMDB identifiers."
+          description="Anime series and theatrical features mapped through verified TMDB identifiers with unlimited pagination."
           note="Note: frameXTV does not document a separate anime URL structure; anime titles use standard TMDB movie or TV embed formats when supported."
           items={catalog.filter((i) => i.category === 'anime')}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'anime'}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -430,9 +577,12 @@ export default function App() {
       content = (
         <CatalogPage
           title="K-Drama & Korean Cinema"
-          description="South Korean television series and acclaimed films with canonical TMDB URLs."
-          items={catalog.filter((i) => i.country === 'KR' || i.language === 'KO')}
+          description="South Korean television series and acclaimed films with unlimited pagination and canonical TMDB URLs."
+          items={catalog.filter((i) => i.country === 'KR' || i.language === 'ko' || i.language === 'KO')}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'tv', country: 'KR', language: 'ko'}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -467,6 +617,27 @@ export default function App() {
     case 'genre': {
       const slug = route.param || '';
       const matched = catalog.filter((i) => matchesGenreFilter(i, slug));
+      const GENRE_TMDB_IDS: Record<string, string> = {
+        action: '28',
+        adventure: '12',
+        animation: '16',
+        comedy: '35',
+        crime: '80',
+        documentary: '99',
+        drama: '18',
+        family: '10751',
+        fantasy: '14',
+        history: '36',
+        horror: '27',
+        music: '10402',
+        mystery: '9648',
+        romance: '10749',
+        'sci-fi': '878',
+        thriller: '53',
+        war: '10752',
+        western: '37',
+        anime: '16',
+      };
       const label =
         slug === 'history'
           ? 'Historical'
@@ -475,9 +646,15 @@ export default function App() {
       content = (
         <CatalogPage
           title={`${label} Titles`}
-          description={`Movies, TV series, and anime tagged under ${label}.`}
+          description={`Movies, TV series, and anime tagged under ${label} with unlimited pagination.`}
           items={matched}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{
+            type: slug === 'anime' ? 'anime' : 'movie',
+            genreId: GENRE_TMDB_IDS[slug],
+          }}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -489,9 +666,12 @@ export default function App() {
       content = (
         <CatalogPage
           title={`${yr} Releases`}
-          description={`Titles originally released in ${yr}.`}
+          description={`Titles originally released in ${yr} with unlimited pagination.`}
           items={catalog.filter((i) => String(i.year) === yr)}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'movie', year: yr}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -503,9 +683,12 @@ export default function App() {
       content = (
         <CatalogPage
           title={COUNTRY_LABELS[code] || code}
-          description={`Catalog entries originating from ${COUNTRY_LABELS[code] || code}.`}
+          description={`Catalog entries originating from ${COUNTRY_LABELS[code] || code} with unlimited pagination.`}
           items={catalog.filter((i) => i.country === code)}
           myListIds={myListIds}
+          tmdbLive={tmdbLive}
+          tmdbQuery={{type: 'movie', country: code}}
+          onMergeCatalog={handleMergeCatalog}
           onNavigate={navigate}
           onToggleSave={handleToggleSave}
         />
@@ -631,6 +814,9 @@ export default function App() {
     case 'dmca':
       content = <DmcaPage onNavigate={navigate} />;
       break;
+    case 'admin':
+      content = <AdminPage catalog={catalog} tmdbLive={tmdbLive} />;
+      break;
     default:
       content = <NotFoundPage onNavigate={navigate} />;
   }
@@ -659,6 +845,7 @@ export default function App() {
         onNavigate={navigate}
       />
       <OfflineIndicator />
+      <BackToTop />
     </div>
   );
 }

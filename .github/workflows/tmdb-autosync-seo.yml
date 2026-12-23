@@ -25,6 +25,7 @@ jobs:
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
+          TMDB_SYNC_PAGES: '8'
           SITE_URL: ${{ vars.SITE_URL || 'https://tv-u.github.io/Goomovie' }}
         run: |
           node scripts/sync-tmdb.mjs

@@ -4,7 +4,7 @@ import {getTmdbKeys, tmdbGetJson} from './tmdb-client.mjs';
 
 const TMDB_KEYS = getTmdbKeys();
 const OUT_DIR = path.resolve('public/data');
-const PAGES_PER_FEED = Math.min(5, Math.max(1, Number(process.env.TMDB_SYNC_PAGES || 3)));
+const PAGES_PER_FEED = Math.min(20, Math.max(1, Number(process.env.TMDB_SYNC_PAGES || 5)));
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const FALLBACK_GENRES = {

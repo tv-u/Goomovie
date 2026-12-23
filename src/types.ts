@@ -191,6 +191,7 @@ export interface RouteState {
     | 'privacy'
     | 'terms'
     | 'dmca'
+    | 'admin'
     | 'not-found';
   slug?: string;
   category?: ContentCategory;

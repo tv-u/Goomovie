@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /search
+Disallow: /admin
 
 Sitemap: https://tv-u.github.io/Goomovie/sitemap-index.xml
 Sitemap: https://tv-u.github.io/Goomovie/sitemap.xml

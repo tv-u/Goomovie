@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import {GoogleGenAI} from '@google/genai';
+import crypto from 'crypto';
 import express, {type Request, type Response} from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -222,6 +223,360 @@ interface ContactRecord {
 
 const contactSubmissions: ContactRecord[] = [];
 
+// --- Secure Path-Confined Analytics & Admin Auth Store ---
+const DATA_DIR = path.resolve(__dirname, 'data');
+const ANALYTICS_MAX_EVENTS = 25000;
+const ANALYTICS_RETENTION_MS = 370 * 24 * 60 * 60 * 1000;
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+
+type AnalyticsRange = '24h' | '3d' | '7d' | '1m' | '3m' | '6m' | '1y' | 'all';
+type DeviceType = 'mobile' | 'tablet' | 'desktop';
+
+interface StoredAnalyticsEvent {
+  type: 'visit' | 'watch';
+  ts: number;
+  visitorId: string;
+  path: string;
+  category: string;
+  device: DeviceType;
+  mediaId?: string;
+  title?: string;
+  seconds?: number;
+}
+
+interface StoredAdminAuth {
+  username: string;
+  salt: string;
+  hash: string;
+  createdAt: number;
+}
+
+function safeDataFile(fileName: string): string {
+  const resolved = path.resolve(DATA_DIR, fileName);
+  if (!resolved.startsWith(DATA_DIR + path.sep)) {
+    throw new Error('Invalid data file path');
+  }
+  return resolved;
+}
+
+function ensureDataDir(): void {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, {recursive: true, mode: 0o700});
+  }
+}
+
+function writeJsonAtomic(fileName: string, data: unknown, mode = 0o600): void {
+  ensureDataDir();
+  const target = safeDataFile(fileName);
+  const tmp = safeDataFile(`${fileName}.${process.pid}.${Date.now()}.tmp`);
+  fs.writeFileSync(tmp, JSON.stringify(data), {encoding: 'utf8', mode});
+  fs.renameSync(tmp, target);
+}
+
+function readJsonSafe<T>(fileName: string, fallback: T): T {
+  try {
+    const target = safeDataFile(fileName);
+    if (!fs.existsSync(target)) return fallback;
+    const raw = fs.readFileSync(target, 'utf8');
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function pruneEvents(events: StoredAnalyticsEvent[]): StoredAnalyticsEvent[] {
+  const cutoff = Date.now() - ANALYTICS_RETENTION_MS;
+  const fresh = events.filter(
+    (e) =>
+      e &&
+      (e.type === 'visit' || e.type === 'watch') &&
+      typeof e.ts === 'number' &&
+      e.ts >= cutoff,
+  );
+  return fresh.length > ANALYTICS_MAX_EVENTS
+    ? fresh.slice(fresh.length - ANALYTICS_MAX_EVENTS)
+    : fresh;
+}
+
+let analyticsEvents: StoredAnalyticsEvent[] = pruneEvents(
+  readJsonSafe<StoredAnalyticsEvent[]>('analytics.json', []),
+);
+let analyticsFlushTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingAnalyticsWrites = 0;
+
+function flushAnalyticsNow(): void {
+  if (analyticsFlushTimer) {
+    clearTimeout(analyticsFlushTimer);
+    analyticsFlushTimer = null;
+  }
+  pendingAnalyticsWrites = 0;
+  try {
+    analyticsEvents = pruneEvents(analyticsEvents);
+    writeJsonAtomic('analytics.json', analyticsEvents);
+  } catch (err) {
+    console.error('Analytics write failed:', (err as Error)?.message);
+  }
+}
+
+function scheduleAnalyticsFlush(): void {
+  pendingAnalyticsWrites += 1;
+  if (pendingAnalyticsWrites >= 50) {
+    flushAnalyticsNow();
+    return;
+  }
+  if (!analyticsFlushTimer) {
+    analyticsFlushTimer = setTimeout(flushAnalyticsNow, 2000);
+  }
+}
+
+function isEnvAdminConfigured(): boolean {
+  return Boolean(
+    process.env.ADMIN_USERNAME?.trim() && process.env.ADMIN_PASSWORD?.trim(),
+  );
+}
+
+function loadClaimedAdmin(): StoredAdminAuth | null {
+  const record = readJsonSafe<Partial<StoredAdminAuth> | null>('admin-auth.json', null);
+  if (
+    record &&
+    typeof record.username === 'string' &&
+    typeof record.salt === 'string' &&
+    typeof record.hash === 'string' &&
+    record.username.length >= 3 &&
+    record.salt.length >= 16 &&
+    record.hash.length >= 64
+  ) {
+    return record as StoredAdminAuth;
+  }
+  return null;
+}
+
+function safeEqualStrings(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) {
+    crypto.timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function hashPasswordScrypt(password: string, saltHex: string): string {
+  return crypto.scryptSync(password, saltHex, 64).toString('hex');
+}
+
+const adminSessions = new Map<string, {username: string; expiresAt: number}>();
+const loginFailures = new Map<string, {count: number; resetAt: number}>();
+
+function createAdminSession(username: string): {token: string; username: string; expiresAt: number} {
+  const now = Date.now();
+  for (const [k, v] of adminSessions.entries()) {
+    if (v.expiresAt <= now) adminSessions.delete(k);
+  }
+  const token = crypto.randomBytes(32).toString('hex');
+  const expiresAt = now + SESSION_TTL_MS;
+  adminSessions.set(token, {username, expiresAt});
+  return {token, username, expiresAt};
+}
+
+function verifyBearerSession(req: Request): {username: string; expiresAt: number} | null {
+  const header = req.headers.authorization || '';
+  if (!header.startsWith('Bearer ')) return null;
+  const token = header.slice(7).trim();
+  if (!token || token.length < 32) return null;
+  const session = adminSessions.get(token);
+  if (!session) return null;
+  if (session.expiresAt <= Date.now()) {
+    adminSessions.delete(token);
+    return null;
+  }
+  return session;
+}
+
+function getClientIpKey(req: Request): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim()) {
+    return forwarded.split(',')[0].trim().slice(0, 64);
+  }
+  return (req.socket?.remoteAddress || 'unknown').slice(0, 64);
+}
+
+function isLoginRateLimited(ipKey: string): boolean {
+  const entry = loginFailures.get(ipKey);
+  if (!entry) return false;
+  if (Date.now() > entry.resetAt) {
+    loginFailures.delete(ipKey);
+    return false;
+  }
+  return entry.count >= 8;
+}
+
+function recordLoginFailure(ipKey: string): void {
+  const now = Date.now();
+  const entry = loginFailures.get(ipKey);
+  if (!entry || now > entry.resetAt) {
+    loginFailures.set(ipKey, {count: 1, resetAt: now + 15 * 60 * 1000});
+  } else {
+    entry.count += 1;
+  }
+}
+
+function rangeToSinceMs(range: AnalyticsRange, now: number): number {
+  const hour = 60 * 60 * 1000;
+  const day = 24 * hour;
+  switch (range) {
+    case '24h':
+      return now - 24 * hour;
+    case '3d':
+      return now - 3 * day;
+    case '7d':
+      return now - 7 * day;
+    case '1m':
+      return now - 30 * day;
+    case '3m':
+      return now - 90 * day;
+    case '6m':
+      return now - 180 * day;
+    case '1y':
+      return now - 365 * day;
+    case 'all':
+    default:
+      return 0;
+  }
+}
+
+function aggregateServerAnalytics(events: StoredAnalyticsEvent[], range: AnalyticsRange) {
+  const now = Date.now();
+  const since = rangeToSinceMs(range, now);
+  const filtered = events.filter((e) => e.ts >= since && e.ts <= now + 60_000);
+
+  let totalVisits = 0;
+  let totalWatchSeconds = 0;
+  const uniqueSet = new Set<string>();
+  const titleViewSet = new Set<string>();
+  const categoryMap = new Map<string, {visits: number; watchSeconds: number}>();
+  const deviceVisitors = new Map<DeviceType, Set<string>>([
+    ['mobile', new Set()],
+    ['tablet', new Set()],
+    ['desktop', new Set()],
+  ]);
+  const deviceVisits = new Map<DeviceType, number>([
+    ['mobile', 0],
+    ['tablet', 0],
+    ['desktop', 0],
+  ]);
+  const titleMap = new Map<
+    string,
+    {mediaId: string; title: string; category: string; views: number; watchSeconds: number}
+  >();
+
+  const bucketCount =
+    range === '24h' ? 12 : range === '3d' ? 6 : range === '7d' ? 7 : range === '1m' ? 10 : 12;
+  const effectiveSince =
+    since > 0
+      ? since
+      : filtered.length > 0
+        ? Math.min(...filtered.map((e) => e.ts))
+        : now - 30 * 24 * 60 * 60 * 1000;
+  const span = Math.max(1, now - effectiveSince);
+  const step = span / bucketCount;
+
+  const series = Array.from({length: bucketCount}, (_, idx) => {
+    const start = effectiveSince + idx * step;
+    const d = new Date(start);
+    const label =
+      range === '24h'
+        ? `${String(d.getHours()).padStart(2, '0')}:00`
+        : range === '3d' || range === '7d' || range === '1m'
+          ? d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'})
+          : d.toLocaleDateString('en-US', {month: 'short', year: '2-digit'});
+    return {label, visits: 0, watchSeconds: 0};
+  });
+
+  for (const e of filtered) {
+    uniqueSet.add(e.visitorId);
+    const bucketIdx = Math.min(
+      bucketCount - 1,
+      Math.max(0, Math.floor((e.ts - effectiveSince) / step)),
+    );
+    const catKey = (e.category || 'other').toLowerCase();
+    const cat = categoryMap.get(catKey) || {visits: 0, watchSeconds: 0};
+    const dev: DeviceType =
+      e.device === 'mobile' || e.device === 'tablet' || e.device === 'desktop'
+        ? e.device
+        : 'desktop';
+    deviceVisitors.get(dev)?.add(e.visitorId);
+
+    if (e.type === 'visit') {
+      totalVisits += 1;
+      cat.visits += 1;
+      deviceVisits.set(dev, (deviceVisits.get(dev) || 0) + 1);
+      series[bucketIdx].visits += 1;
+      if (
+        e.path.startsWith('/movie/') ||
+        e.path.startsWith('/tv/') ||
+        e.path.startsWith('/anime/') ||
+        e.path.startsWith('/watch/')
+      ) {
+        titleViewSet.add(`${e.visitorId}:${e.path}:${Math.floor(e.ts / 60000)}`);
+      }
+    } else if (e.type === 'watch') {
+      const secs = Math.max(0, Math.round(e.seconds || 0));
+      totalWatchSeconds += secs;
+      cat.watchSeconds += secs;
+      series[bucketIdx].watchSeconds += secs;
+      if (e.mediaId) {
+        const existing = titleMap.get(e.mediaId) || {
+          mediaId: e.mediaId,
+          title: e.title || `TMDB ${e.mediaId}`,
+          category: catKey,
+          views: 0,
+          watchSeconds: 0,
+        };
+        existing.watchSeconds += secs;
+        existing.views += 1;
+        titleMap.set(e.mediaId, existing);
+      }
+    }
+    categoryMap.set(catKey, cat);
+  }
+
+  const byCategory = Array.from(categoryMap.entries())
+    .map(([category, stats]) => ({category, visits: stats.visits, watchSeconds: stats.watchSeconds}))
+    .sort((a, b) => b.visits + b.watchSeconds / 60 - (a.visits + a.watchSeconds / 60));
+
+  const byDevice = (['mobile', 'tablet', 'desktop'] as DeviceType[]).map((device) => ({
+    device,
+    visits: deviceVisits.get(device) || 0,
+    uniqueVisitors: deviceVisitors.get(device)?.size || 0,
+  }));
+
+  const topTitles = Array.from(titleMap.values())
+    .sort((a, b) => b.watchSeconds - a.watchSeconds)
+    .slice(0, 15);
+
+  return {
+    range,
+    since,
+    now,
+    totalVisits,
+    uniqueVisitors: uniqueSet.size,
+    totalWatchSeconds,
+    titleViews: Math.max(titleViewSet.size, topTitles.length),
+    avgWatchSecondsPerVisit: totalVisits > 0 ? Math.round(totalWatchSeconds / totalVisits) : 0,
+    series,
+    byCategory,
+    byDevice,
+    topTitles,
+    eventCount: filtered.length,
+  };
+}
+
+function cleanText(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
+}
+
 async function startServer() {
   const app = express();
   app.disable('x-powered-by');
@@ -236,20 +591,33 @@ async function startServer() {
     });
   });
 
-  app.get('/api/tmdb/trending', async (_req: Request, res: Response) => {
+  app.get('/api/tmdb/trending', async (req: Request, res: Response) => {
     if (!getTmdbKey()) {
       res.status(503).json({error: 'TMDB API key is not configured on the server.'});
       return;
     }
+    const rawPage = typeof req.query.page === 'string' && /^\d{1,3}$/.test(req.query.page)
+      ? Math.min(500, Math.max(1, Number(req.query.page)))
+      : 1;
     try {
-      const data = (await fetchTmdb('/trending/all/week', {language: 'en-US'})) as {
+      const data = (await fetchTmdb('/trending/all/week', {
+        language: 'en-US',
+        page: String(rawPage),
+      })) as {
         results?: TmdbRawItem[];
+        page?: number;
+        total_pages?: number;
+        total_results?: number;
       };
       const items = (data.results || [])
         .filter((item) => item.media_type === 'movie' || item.media_type === 'tv')
-        .slice(0, 20)
         .map((item) => mapTmdbItem(item, item.media_type === 'tv' ? 'tv' : 'movie'));
-      res.json({results: items});
+      res.json({
+        results: items,
+        page: Number(data.page) || rawPage,
+        totalPages: Math.min(500, Number(data.total_pages) || 1),
+        totalResults: Number(data.total_results) || items.length,
+      });
     } catch {
       res.status(502).json({error: 'Unable to fetch trending titles from TMDB.'});
     }
@@ -283,7 +651,6 @@ async function startServer() {
                 ? item.media_type === 'movie' || item.media_type === 'tv'
                 : true,
             )
-            .slice(0, 18)
             .map((item) => mapTmdbItem(item, fallbackType));
         } catch {
           return [];
@@ -346,15 +713,31 @@ async function startServer() {
       res.status(503).json({error: 'TMDB API key is not configured on the server.'});
       return;
     }
+    const ALLOWED_SORTS = new Set([
+      'popularity.desc',
+      'vote_average.desc',
+      'primary_release_date.desc',
+      'first_air_date.desc',
+      'original_title.asc',
+    ]);
     const rawType = typeof req.query.type === 'string' ? req.query.type : 'movie';
     const mediaType: 'movie' | 'tv' = rawType === 'tv' || rawType === 'anime' ? 'tv' : 'movie';
+    const requestedSort =
+      typeof req.query.sort === 'string' && ALLOWED_SORTS.has(req.query.sort)
+        ? req.query.sort
+        : 'popularity.desc';
+    const pageNum =
+      typeof req.query.page === 'string' && /^\d{1,3}$/.test(req.query.page)
+        ? Math.min(500, Math.max(1, Number(req.query.page)))
+        : 1;
     const params: Record<string, string> = {
       language: 'en-US',
       include_adult: 'false',
-      sort_by: 'popularity.desc',
+      sort_by: requestedSort,
+      page: String(pageNum),
     };
-    if (typeof req.query.page === 'string' && /^\d{1,2}$/.test(req.query.page)) {
-      params.page = req.query.page;
+    if (requestedSort === 'vote_average.desc') {
+      params['vote_count.gte'] = '50';
     }
     if (typeof req.query.year === 'string' && /^\d{4}$/.test(req.query.year)) {
       params[mediaType === 'movie' ? 'primary_release_year' : 'first_air_date_year'] =
@@ -380,11 +763,17 @@ async function startServer() {
     try {
       const data = (await fetchTmdb(`/discover/${mediaType}`, params)) as {
         results?: TmdbRawItem[];
+        page?: number;
+        total_pages?: number;
+        total_results?: number;
       };
-      const items = (data.results || [])
-        .slice(0, 24)
-        .map((item) => mapTmdbItem(item, mediaType));
-      res.json({results: items});
+      const items = (data.results || []).map((item) => mapTmdbItem(item, mediaType));
+      res.json({
+        results: items,
+        page: Number(data.page) || pageNum,
+        totalPages: Math.min(500, Number(data.total_pages) || 1),
+        totalResults: Number(data.total_results) || items.length,
+      });
     } catch {
       res.status(502).json({error: 'Unable to discover titles from TMDB.'});
     }
@@ -400,17 +789,31 @@ async function startServer() {
       res.status(400).json({error: 'Provide a search query between 1 and 100 characters.'});
       return;
     }
+    const pageNum =
+      typeof req.query.page === 'string' && /^\d{1,3}$/.test(req.query.page)
+        ? Math.min(500, Math.max(1, Number(req.query.page)))
+        : 1;
     try {
       const data = (await fetchTmdb('/search/multi', {
         query: rawQuery,
         include_adult: 'false',
         language: 'en-US',
-      })) as {results?: TmdbRawItem[]};
+        page: String(pageNum),
+      })) as {
+        results?: TmdbRawItem[];
+        page?: number;
+        total_pages?: number;
+        total_results?: number;
+      };
       const items = (data.results || [])
         .filter((item) => item.media_type === 'movie' || item.media_type === 'tv')
-        .slice(0, 24)
         .map((item) => mapTmdbItem(item, item.media_type === 'tv' ? 'tv' : 'movie'));
-      res.json({results: items});
+      res.json({
+        results: items,
+        page: Number(data.page) || pageNum,
+        totalPages: Math.min(500, Number(data.total_pages) || 1),
+        totalResults: Number(data.total_results) || items.length,
+      });
     } catch {
       res.status(502).json({error: 'Unable to search TMDB right now.'});
     }
@@ -596,6 +999,182 @@ async function startServer() {
       contactSubmissions.pop();
     }
     res.status(201).json({id: record.id, receivedAt: record.receivedAt});
+  });
+
+  // --- Real Analytics Ingestion & Admin Auth/Dashboard Routes ---
+  app.post('/api/analytics/event', (req: Request, res: Response) => {
+    const body = req.body as Record<string, unknown> | undefined;
+    const type = body?.type;
+    if (type !== 'visit' && type !== 'watch') {
+      res.status(400).json({error: 'Invalid event type.'});
+      return;
+    }
+    const visitorId = cleanText(body?.visitorId, 64);
+    if (!visitorId || !/^[a-zA-Z0-9_-]{4,64}$/.test(visitorId)) {
+      res.status(400).json({error: 'Invalid visitorId.'});
+      return;
+    }
+    const rawPath = cleanText(body?.path, 200) || '/';
+    const safePath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    const category = cleanText(body?.category, 40).toLowerCase() || 'other';
+    const rawDevice = body?.device;
+    const device: DeviceType =
+      rawDevice === 'mobile' || rawDevice === 'tablet' || rawDevice === 'desktop'
+        ? rawDevice
+        : 'desktop';
+
+    const event: StoredAnalyticsEvent = {
+      type,
+      ts: Date.now(),
+      visitorId,
+      path: safePath,
+      category,
+      device,
+    };
+
+    if (type === 'watch') {
+      const seconds = Number(body?.seconds);
+      if (!Number.isFinite(seconds) || seconds < 1 || seconds > 300) {
+        res.status(400).json({error: 'Watch seconds must be between 1 and 300.'});
+        return;
+      }
+      const mediaId = cleanText(body?.mediaId, 40);
+      if (!mediaId) {
+        res.status(400).json({error: 'Missing mediaId for watch event.'});
+        return;
+      }
+      event.seconds = Math.round(seconds);
+      event.mediaId = mediaId;
+      event.title = cleanText(body?.title, 120) || `TMDB ${mediaId}`;
+    }
+
+    analyticsEvents.push(event);
+    if (analyticsEvents.length > ANALYTICS_MAX_EVENTS) {
+      analyticsEvents = analyticsEvents.slice(analyticsEvents.length - ANALYTICS_MAX_EVENTS);
+    }
+    scheduleAnalyticsFlush();
+    res.status(204).end();
+  });
+
+  app.get('/api/admin/status', (_req: Request, res: Response) => {
+    const envConfigured = isEnvAdminConfigured();
+    const claimed = Boolean(loadClaimedAdmin());
+    res.json({envConfigured, claimed, ready: envConfigured || claimed});
+  });
+
+  app.post('/api/admin/setup', (req: Request, res: Response) => {
+    if (isEnvAdminConfigured() || loadClaimedAdmin()) {
+      res.status(409).json({error: 'Admin account is already configured.'});
+      return;
+    }
+    const body = req.body as Record<string, unknown> | undefined;
+    const username = cleanText(body?.username, 40);
+    const password = typeof body?.password === 'string' ? body.password : '';
+    if (!/^[a-zA-Z0-9._-]{3,40}$/.test(username)) {
+      res.status(400).json({error: 'Username must be 3-40 letters, numbers, dots, underscores, or hyphens.'});
+      return;
+    }
+    if (password.length < 4 || password.length > 128) {
+      res.status(400).json({error: 'Password must be between 4 and 128 characters.'});
+      return;
+    }
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = hashPasswordScrypt(password, salt);
+    const record: StoredAdminAuth = {
+      username,
+      salt,
+      hash,
+      createdAt: Date.now(),
+    };
+    try {
+      writeJsonAtomic('admin-auth.json', record, 0o600);
+      const session = createAdminSession(username);
+      res.status(201).json(session);
+    } catch {
+      res.status(500).json({error: 'Unable to save admin credentials.'});
+    }
+  });
+
+  app.post('/api/admin/login', (req: Request, res: Response) => {
+    const ipKey = getClientIpKey(req);
+    if (isLoginRateLimited(ipKey)) {
+      res.status(429).json({error: 'Too many failed login attempts. Please wait 15 minutes.'});
+      return;
+    }
+    const body = req.body as Record<string, unknown> | undefined;
+    const username = cleanText(body?.username, 64);
+    const password = typeof body?.password === 'string' ? body.password : '';
+    if (!username || !password) {
+      res.status(400).json({error: 'Enter both username and password.'});
+      return;
+    }
+
+    let valid = false;
+    let resolvedUsername = username;
+
+    if (isEnvAdminConfigured()) {
+      const envUser = (process.env.ADMIN_USERNAME || '').trim();
+      const envPass = process.env.ADMIN_PASSWORD || '';
+      const userOk = safeEqualStrings(username.toLowerCase(), envUser.toLowerCase());
+      const passOk = safeEqualStrings(password, envPass);
+      valid = userOk && passOk;
+      resolvedUsername = envUser;
+    } else {
+      const claimed = loadClaimedAdmin();
+      if (!claimed) {
+        res.status(409).json({error: 'Admin account not set up yet. Complete first-run setup first.'});
+        return;
+      }
+      const computed = hashPasswordScrypt(password, claimed.salt);
+      const userOk = safeEqualStrings(username.toLowerCase(), claimed.username.toLowerCase());
+      const passOk = safeEqualStrings(computed, claimed.hash);
+      valid = userOk && passOk;
+      resolvedUsername = claimed.username;
+    }
+
+    if (!valid) {
+      recordLoginFailure(ipKey);
+      res.status(401).json({error: 'Invalid username or password.'});
+      return;
+    }
+
+    loginFailures.delete(ipKey);
+    res.json(createAdminSession(resolvedUsername));
+  });
+
+  app.post('/api/admin/logout', (req: Request, res: Response) => {
+    const header = req.headers.authorization || '';
+    if (header.startsWith('Bearer ')) {
+      adminSessions.delete(header.slice(7).trim());
+    }
+    res.status(204).end();
+  });
+
+  app.get('/api/admin/analytics', (req: Request, res: Response) => {
+    const session = verifyBearerSession(req);
+    if (!session) {
+      res.status(401).json({error: 'Unauthorized. Please sign in.'});
+      return;
+    }
+    const allowedRanges = new Set<AnalyticsRange>([
+      '24h',
+      '3d',
+      '7d',
+      '1m',
+      '3m',
+      '6m',
+      '1y',
+      'all',
+    ]);
+    const rawRange = typeof req.query.range === 'string' ? req.query.range : '7d';
+    const range: AnalyticsRange = allowedRanges.has(rawRange as AnalyticsRange)
+      ? (rawRange as AnalyticsRange)
+      : '7d';
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      source: 'server',
+      summary: aggregateServerAnalytics(analyticsEvents, range),
+    });
   });
 
   const isProd = process.env.NODE_ENV === 'production';
