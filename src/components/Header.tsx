@@ -90,19 +90,19 @@ export function Header({
             : 'border-b border-slate-200/50 dark:border-white/5 bg-white/80 dark:bg-[#070B14]/75 backdrop-blur-md'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-1.5 sm:gap-4 px-2 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
           <button
             type="button"
             onClick={() => handleGo('/')}
-            className="font-display text-[15px] sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 sm:gap-2 group"
+            className="font-display text-[13px] sm:text-lg font-black tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 sm:gap-2 group"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00A8FF] via-[#00E5FF] to-[#8758FF] text-xs font-black text-[#04101f] shadow-[0_6px_20px_-6px_rgba(0,229,255,0.75)] transition-transform group-hover:scale-105">
+            <span className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#00A8FF] via-[#00E5FF] to-[#8758FF] text-xs font-black text-[#04101f] shadow-[0_6px_20px_-6px_rgba(0,229,255,0.75)] transition-transform group-hover:scale-105">
               G
             </span>
             <span>
               GOOGOO{' '}
-              <span className="bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF] bg-clip-text text-transparent">
+              <span className="hidden min-[440px]:inline bg-gradient-to-r from-[#00A8FF] via-[#00E5FF] to-[#8758FF] bg-clip-text text-transparent">
                 MOVIES
               </span>
             </span>
@@ -132,13 +132,13 @@ export function Header({
             ))}
           </nav>
 
-          {/* Right: Smart Search + 3D Red Install App + Settings */}
+          {/* Right: Smart Search + 3D Green HELP + 3D Red Install App + Settings */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => handleGo('/search')}
               aria-label="Open Smart Search"
-              className="btn-secondary h-9 px-2.5 sm:px-3.5 text-xs whitespace-nowrap shrink-0"
+              className="btn-secondary h-9 w-9 p-0 sm:w-auto sm:px-3.5 text-xs whitespace-nowrap shrink-0"
             >
               <Search className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
               <span className="hidden sm:inline">Smart Search</span>
@@ -149,7 +149,7 @@ export function Header({
               onClick={() => handleGo('/help')}
               aria-label="Open Help & Support"
               title="Help & Support"
-              className="relative inline-flex h-9 items-center justify-center gap-1 rounded-xl border-t border-emerald-200/70 border-b-[3px] border-b-[#064e3b] bg-gradient-to-b from-[#34d399] via-[#10b981] to-[#047857] px-2.5 sm:px-3 text-[11px] sm:text-xs font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer shadow-[0_3px_0_#053e2f,0_8px_20px_-4px_rgba(16,185,129,0.72),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-150 hover:from-[#4ade80] hover:via-[#16c98e] hover:to-[#058a65] active:translate-y-[2px] active:border-b active:shadow-[0_1px_0_#053e2f,0_3px_10px_-2px_rgba(16,185,129,0.6)]"
+              className="relative inline-flex h-9 w-9 min-[420px]:w-auto items-center justify-center gap-1 rounded-xl border-t border-emerald-200/70 border-b-[3px] border-b-[#064e3b] bg-gradient-to-b from-[#34d399] via-[#10b981] to-[#047857] px-0 min-[420px]:px-2.5 sm:px-3 text-[11px] sm:text-xs font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer shadow-[0_3px_0_#053e2f,0_8px_20px_-4px_rgba(16,185,129,0.72),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-150 hover:from-[#4ade80] hover:via-[#16c98e] hover:to-[#058a65] active:translate-y-[2px] active:border-b active:shadow-[0_1px_0_#053e2f,0_3px_10px_-2px_rgba(16,185,129,0.6)]"
             >
               <span
                 aria-hidden="true"
@@ -160,7 +160,9 @@ export function Header({
                 strokeWidth={2.5}
                 aria-hidden="true"
               />
-              <span className="relative drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">HELP</span>
+              <span className="hidden min-[420px]:inline relative drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">
+                HELP
+              </span>
             </button>
 
             <PWAInstallButton variant="header3d" />

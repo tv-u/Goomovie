@@ -239,13 +239,21 @@ const tvRes = writeShardedUrlSet('sitemap-tv.xml', allTvRows);
 const animeRes = writeShardedUrlSet('sitemap-anime.xml', allAnimeRows);
 const industriesRes = writeShardedUrlSet('sitemap-industries.xml', industryRows);
 
-const indexFiles = [
-  ...mainRes.files,
-  ...moviesRes.files,
-  ...tvRes.files,
-  ...animeRes.files,
-  ...industriesRes.files,
-];
+const bulkShardFiles = fs
+  .readdirSync(path.resolve('public'))
+  .filter((name) => /^sitemap-(movies|tv|anime)-bulk-\d+\.xml$/.test(name))
+  .sort((a, b) => a.localeCompare(b, undefined, {numeric: true}));
+
+const indexFiles = Array.from(
+  new Set([
+    ...mainRes.files,
+    ...moviesRes.files,
+    ...tvRes.files,
+    ...animeRes.files,
+    ...industriesRes.files,
+    ...bulkShardFiles,
+  ]),
+);
 
 const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexFiles
   .map(
@@ -257,5 +265,5 @@ const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="h
 fs.writeFileSync(path.resolve('public/sitemap-index.xml'), indexXml);
 const imgCount = dedupedMedia.filter((r) => r.image).length;
 console.log(
-  `Generated ADVANCED Google-friendly sitemaps for ${SITE_URL}: ${mainRes.count} total unique URLs across ${indexFiles.length} sitemaps (movies=${moviesRes.count}, tv=${tvRes.count}, anime=${animeRes.count}, industries=${industriesRes.count}, static=${staticRoutes.length}, withImages=${imgCount}).`,
+  `Generated ADVANCED Google-friendly sitemaps for ${SITE_URL}: ${mainRes.count} core unique URLs across ${indexFiles.length} sitemaps (movies=${moviesRes.count}, tv=${tvRes.count}, anime=${animeRes.count}, industries=${industriesRes.count}, static=${staticRoutes.length}, withImages=${imgCount}, bulkShards=${bulkShardFiles.length}).`,
 );

@@ -26,11 +26,14 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
           TMDB_SYNC_PAGES: '8'
+          TARGET_URLS: '100000'
+          MAX_REQUESTS_PER_RUN: '800'
           SITE_URL: ${{ vars.SITE_URL || 'https://goomovie.pages.dev' }}
         run: |
           node scripts/sync-tmdb.mjs
           node scripts/tmdb-autosync-seo.mjs
           node scripts/enrich-seo-keywords.mjs
+          node scripts/sync-tmdb-bulk-sitemaps.mjs
           node scripts/validate-catalog.mjs
           node scripts/generate-sitemap.mjs
 

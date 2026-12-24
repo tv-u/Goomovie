@@ -1360,8 +1360,9 @@ export const ALL_COUNTRIES: string[] = Array.from(
 export function findCatalogItem(
   items: MediaItem[],
   slugOrId: string,
+  preferredCategory?: 'movie' | 'tv' | 'anime',
 ): MediaItem | undefined {
-  return resolveMediaByPermalink(items, slugOrId);
+  return resolveMediaByPermalink(items, slugOrId, preferredCategory);
 }
 
 export function getGenreSlug(genre: string): string {

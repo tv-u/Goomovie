@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {BackToTop} from './components/BackToTop';
 import {BannerAd} from './components/BannerAd';
 import {Footer} from './components/Footer';
@@ -18,7 +18,7 @@ import {
 } from './data/industries';
 import {recordVisit} from './lib/analytics';
 import {cachedFetchJson} from './lib/api-cache';
-import {buildMediaPermalink} from './lib/permalinks';
+import {buildMediaPermalink, parseMediaFromPermalink} from './lib/permalinks';
 import type {LiveHomeFeeds} from './lib/rails';
 import {assetUrl, isStaticHost, parseRoute, stripBasePath, withBasePath} from './lib/router';
 import {updateSEO} from './lib/seo';
@@ -63,6 +63,7 @@ export default function App() {
   const [liveFeeds, setLiveFeeds] = useState<LiveHomeFeeds | null>(null);
   const [tmdbLive, setTmdbLive] = useState<boolean>(false);
   const [aiAvailable, setAiAvailable] = useState<boolean>(false);
+  const fetchedDetailKeysRef = useRef<Set<string>>(new Set());
 
   const [myList, setMyList] = useState<MediaItem[]>(() => loadMyList());
   const [history, setHistory] = useState<WatchHistoryEntry[]>(() => loadHistory());
@@ -435,14 +436,141 @@ export default function App() {
     }
   }, []);
 
+  // Hydrate full live TMDB metadata for any unbundled permalink when backend TMDB is active
+  useEffect(() => {
+    if (route.name !== 'details' || !route.slug || isStaticHost() || !tmdbLive) return;
+    const category = route.category || 'movie';
+    const existing = findCatalogItem(catalog, route.slug, category);
+    const parsed = existing || parseMediaFromPermalink(category, route.slug);
+    if (!parsed || !/^\d+$/.test(parsed.id)) return;
+
+    const needsHydration =
+      !existing || !existing.poster || existing.overview.includes(' — TMDB ');
+    if (!needsHydration) return;
+
+    const fetchKey = `${parsed.mediaType}:${parsed.id}`;
+    if (fetchedDetailKeysRef.current.has(fetchKey)) return;
+    fetchedDetailKeysRef.current.add(fetchKey);
+
+    let active = true;
+    (async () => {
+      try {
+        const raw = await cachedFetchJson<Record<string, unknown>>(
+          `/api/tmdb/details/${parsed.mediaType}/${parsed.id}`,
+          {ttlMs: 30 * 60 * 1000},
+        );
+        if (!active || !raw || typeof raw !== 'object') return;
+        const title =
+          typeof raw.title === 'string' && raw.title
+            ? raw.title
+            : typeof raw.name === 'string' && raw.name
+              ? raw.name
+              : parsed.title;
+        const releaseDate =
+          typeof raw.release_date === 'string' && raw.release_date
+            ? raw.release_date
+            : typeof raw.first_air_date === 'string' && raw.first_air_date
+              ? raw.first_air_date
+              : parsed.releaseDate;
+        const yearNum = releaseDate ? Number(releaseDate.slice(0, 4)) || parsed.year : parsed.year;
+        const genres = Array.isArray(raw.genres)
+          ? raw.genres
+              .map((g) => (g && typeof g === 'object' ? String((g as {name?: unknown}).name || '') : ''))
+              .filter(Boolean)
+          : parsed.genres;
+        const isAnime =
+          category === 'anime' ||
+          (parsed.mediaType === 'tv' &&
+            String(raw.original_language || '').toLowerCase() === 'ja' &&
+            genres.some((g) => g.toLowerCase() === 'animation'));
+        const originCountry =
+          Array.isArray(raw.origin_country) && typeof raw.origin_country[0] === 'string'
+            ? raw.origin_country[0].toUpperCase()
+            : Array.isArray(raw.production_countries) &&
+                raw.production_countries[0] &&
+                typeof raw.production_countries[0] === 'object' &&
+                typeof (raw.production_countries[0] as {iso_3166_1?: unknown}).iso_3166_1 === 'string'
+              ? String((raw.production_countries[0] as {iso_3166_1: string}).iso_3166_1).toUpperCase()
+              : parsed.country;
+        const posterPath = typeof raw.poster_path === 'string' ? raw.poster_path : '';
+        const backdropPath = typeof raw.backdrop_path === 'string' ? raw.backdrop_path : '';
+        const seasons = Array.isArray(raw.seasons)
+          ? raw.seasons
+              .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
+              .filter((s) => Number(s.season_number) > 0 && Number(s.episode_count) > 0)
+              .map((s) => ({
+                seasonNumber: Number(s.season_number),
+                name: typeof s.name === 'string' && s.name ? s.name : `Season ${Number(s.season_number)}`,
+                episodeCount: Number(s.episode_count),
+              }))
+          : parsed.seasons;
+        const credits =
+          raw.credits && typeof raw.credits === 'object'
+            ? (raw.credits as {
+                crew?: Array<{job?: unknown; name?: unknown}>;
+              })
+            : undefined;
+        const director = Array.isArray(credits?.crew)
+          ? credits.crew.find((c) => c?.job === 'Director')?.name
+          : undefined;
+        const cleanSlug =
+          title
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 72) || parsed.slug;
+
+        const hydrated: MediaItem = {
+          ...parsed,
+          slug: cleanSlug,
+          title,
+          category: isAnime ? 'anime' : parsed.category,
+          overview:
+            typeof raw.overview === 'string' && raw.overview ? raw.overview : parsed.overview,
+          year: yearNum,
+          releaseDate,
+          rating: typeof raw.vote_average === 'number' ? Number(raw.vote_average.toFixed(1)) : parsed.rating,
+          runtimeMinutes:
+            typeof raw.runtime === 'number' && raw.runtime > 0 ? raw.runtime : parsed.runtimeMinutes,
+          genres: genres.length > 0 ? genres : parsed.genres,
+          country: originCountry,
+          language:
+            typeof raw.original_language === 'string' && raw.original_language
+              ? raw.original_language.toLowerCase()
+              : parsed.language,
+          poster: posterPath.startsWith('/') ? `https://image.tmdb.org/t/p/w500${posterPath}` : parsed.poster,
+          backdrop: backdropPath.startsWith('/')
+            ? `https://image.tmdb.org/t/p/w1280${backdropPath}`
+            : parsed.backdrop,
+          seasons,
+          directorOrCreator: typeof director === 'string' ? director : parsed.directorOrCreator,
+          source: 'tmdb',
+        };
+
+        setCatalog((prev) => {
+          const map = new Map(prev.map((i) => [`${i.mediaType}:${i.id}`, i]));
+          map.set(`${hydrated.mediaType}:${hydrated.id}`, hydrated);
+          return Array.from(map.values());
+        });
+      } catch {
+        // Keep clean permalink fallback item when TMDB is unreachable
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [route.name, route.slug, route.category, tmdbLive, catalog]);
+
   // Track recently viewed, canonicalize legacy slugs, and update dynamic per-route SEO
   useEffect(() => {
     if (route.name === 'details' && route.slug) {
-      const item = findCatalogItem(catalog, route.slug);
+      const existing = findCatalogItem(catalog, route.slug, route.category);
+      const item = existing || parseMediaFromPermalink(route.category || 'movie', route.slug);
       if (item) {
         const canonicalPath = buildMediaPermalink(item);
         const fullCanonicalPath = withBasePath(canonicalPath);
-        if (window.location.pathname !== fullCanonicalPath) {
+        if (existing && window.location.pathname !== fullCanonicalPath) {
           window.history.replaceState({}, '', fullCanonicalPath);
           setRouteUrl(canonicalPath);
         }
@@ -710,7 +838,10 @@ export default function App() {
       );
       break;
     case 'details': {
-      const item = route.slug ? findCatalogItem(catalog, route.slug) : undefined;
+      const item = route.slug
+        ? findCatalogItem(catalog, route.slug, route.category) ||
+          parseMediaFromPermalink(route.category || 'movie', route.slug)
+        : undefined;
       content = item ? (
         <DetailsPage
           item={item}
@@ -829,7 +960,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-white">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#070B14] dark:text-white">
       <Header
         route={route}
         uiLang={prefs.uiLang}
