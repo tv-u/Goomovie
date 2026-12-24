@@ -38,6 +38,7 @@ import {AdminPage} from './pages/AdminPage';
 import {CatalogPage} from './pages/CatalogPage';
 import {DetailsPage} from './pages/DetailsPage';
 import {CollectionsPage, GenresPage} from './pages/ExplorePages';
+import {HelpPage} from './pages/HelpPage';
 import {HomePage} from './pages/HomePage';
 import {IndustriesDirectoryPage, IndustryDetailPage} from './pages/IndustriesPage';
 import {
@@ -494,6 +495,7 @@ export default function App() {
       privacy: ['Privacy Policy', 'How GOOGOO MOVIES handles local storage, search requests, and embedded playback.'],
       terms: ['Terms of Use', 'Platform terms and authorized streaming guidelines for GOOGOO MOVIES.'],
       dmca: ['DMCA & Copyright Notice', 'Submit copyright notices or review content hosting policies.'],
+      help: ['Help & Support (24-48 Hours)', 'Need assistance? Email help.wowmovies@gmail.com for support within 24 to 48 hours in English or Hindi.'],
       admin: ['Admin Analytics', 'Protected real-time visits and watch-time analytics dashboard.'],
     };
 
@@ -815,6 +817,9 @@ export default function App() {
       break;
     case 'dmca':
       content = <DmcaPage onNavigate={navigate} />;
+      break;
+    case 'help':
+      content = <HelpPage onNavigate={navigate} />;
       break;
     case 'admin':
       content = <AdminPage catalog={catalog} tmdbLive={tmdbLive} />;

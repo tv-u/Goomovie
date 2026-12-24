@@ -144,6 +144,7 @@ export function Footer({
             <ul className="space-y-2 text-slate-600 dark:text-[#AAB6C8]">
               {[
                 ['About GOOGOO MOVIES', '/about'],
+                ['Help & Support', '/help'],
                 ['Contact', '/contact'],
                 ['Privacy Policy', '/privacy'],
                 ['Terms of Service', '/terms'],

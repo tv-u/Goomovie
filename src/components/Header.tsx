@@ -1,6 +1,7 @@
 import {
   Bookmark,
   Film,
+  HelpCircle,
   History,
   Home,
   Menu,
@@ -143,6 +144,25 @@ export function Header({
               <span className="hidden sm:inline">Smart Search</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => handleGo('/help')}
+              aria-label="Open Help & Support"
+              title="Help & Support"
+              className="relative inline-flex h-9 items-center justify-center gap-1 rounded-xl border-t border-emerald-200/70 border-b-[3px] border-b-[#064e3b] bg-gradient-to-b from-[#34d399] via-[#10b981] to-[#047857] px-2.5 sm:px-3 text-[11px] sm:text-xs font-extrabold tracking-wide text-white whitespace-nowrap shrink-0 cursor-pointer shadow-[0_3px_0_#053e2f,0_8px_20px_-4px_rgba(16,185,129,0.72),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-150 hover:from-[#4ade80] hover:via-[#16c98e] hover:to-[#058a65] active:translate-y-[2px] active:border-b active:shadow-[0_1px_0_#053e2f,0_3px_10px_-2px_rgba(16,185,129,0.6)]"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-1 top-0.5 h-[42%] rounded-t-lg bg-gradient-to-b from-white/30 to-transparent"
+              />
+              <HelpCircle
+                className="relative h-3.5 w-3.5 shrink-0 drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]"
+                strokeWidth={2.5}
+                aria-hidden="true"
+              />
+              <span className="relative drop-shadow-[0_1px_1px_rgba(0,0,0,0.4)]">HELP</span>
+            </button>
+
             <PWAInstallButton variant="header3d" />
 
             <div className="relative hidden sm:block">
@@ -258,6 +278,13 @@ export function Header({
                 className="rounded-xl bg-slate-100 dark:bg-[#141F32] px-3 py-2.5 text-left text-xs font-medium text-slate-800 dark:text-white cursor-pointer"
               >
                 Watch History
+              </button>
+              <button
+                type="button"
+                onClick={() => handleGo('/help')}
+                className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2.5 text-left text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"
+              >
+                Help &amp; Support
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-slate-200 dark:border-white/10 pt-3">

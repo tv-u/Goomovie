@@ -191,6 +191,7 @@ export interface RouteState {
     | 'privacy'
     | 'terms'
     | 'dmca'
+    | 'help'
     | 'admin'
     | 'not-found';
   slug?: string;

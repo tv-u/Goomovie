@@ -59,6 +59,7 @@ export function parseRoute(pathname: string, search: string): RouteState {
   if (clean === '/privacy') return {name: 'privacy'};
   if (clean === '/terms') return {name: 'terms'};
   if (clean === '/dmca') return {name: 'dmca'};
+  if (clean === '/help') return {name: 'help'};
   if (clean === '/admin') return {name: 'admin'};
 
   if (clean === '/search') {

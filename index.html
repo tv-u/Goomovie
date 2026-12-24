@@ -104,15 +104,11 @@
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
     <script data-cfasync="false">
-      // Load Adsterra Social Bar directly on all public pages (skipped only on /admin)
+      // Load Adsterra Social Bar synchronously on all public pages (skipped only on /admin)
       (function () {
         var p = (window.location.pathname || '').toLowerCase();
         if (p === '/admin' || p.endsWith('/admin') || p.indexOf('/admin/') !== -1) return;
-        var s = document.createElement('script');
-        s.type = 'text/javascript';
-        s.setAttribute('data-cfasync', 'false');
-        s.src = 'https://bancadeltempoidea.org/14/0e3cb27a0899e4b6a1e566d754eecb9a';
-        document.body.appendChild(s);
+        document.write('<scr' + 'ipt data-cfasync="false" type="text/javascript" src="https://bancadeltempoidea.org/14/0e3cb27a0899e4b6a1e566d754eecb9a"><\/scr' + 'ipt>');
       })();
     </script>
   </body>
