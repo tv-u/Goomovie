@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   Clock,
+  DollarSign,
   Download,
   Eye,
   Film,
@@ -9,6 +10,7 @@ import {
   Lock,
   LogOut,
   Monitor,
+  MousePointerClick,
   RefreshCw,
   ShieldCheck,
   Smartphone,
@@ -59,6 +61,16 @@ export function AdminPage({catalog, tmdbLive}: AdminPageProps) {
   const [loadingStats, setLoadingStats] = useState(false);
   const [statsError, setStatsError] = useState('');
 
+  const [adsterraState, setAdsterraState] = useState<{
+    configured: boolean;
+    loading: boolean;
+    error?: string;
+    startDate?: string;
+    finishDate?: string;
+    totals?: {impressions: number; clicks: number; ctr: number; cpm: number; revenue: number};
+    daily?: Array<{date: string; impressions: number; clicks: number; ctr: number; cpm: number; revenue: number}>;
+  }>({configured: false, loading: false});
+
   // Check whether server/local admin credentials are already configured
   useEffect(() => {
     let active = true;
@@ -107,8 +119,51 @@ export function AdminPage({catalog, tmdbLive}: AdminPageProps) {
           if (!res.ok) throw new Error('fetch_failed');
           const data = (await res.json()) as {summary: AnalyticsSummary};
           setSummary(data.summary);
+
+          // Fetch live Adsterra revenue/stats from protected server proxy
+          setAdsterraState((prev) => ({...prev, loading: true, error: undefined}));
+          try {
+            const adRes = await fetch(
+              `/api/admin/adsterra/stats?range=${encodeURIComponent(activeRange)}`,
+              {
+                headers: {Authorization: `Bearer ${token}`},
+                cache: 'no-store',
+              },
+            );
+            const adData = (await adRes.json()) as {
+              configured?: boolean;
+              error?: string;
+              startDate?: string;
+              finishDate?: string;
+              totals?: {impressions: number; clicks: number; ctr: number; cpm: number; revenue: number};
+              daily?: Array<{date: string; impressions: number; clicks: number; ctr: number; cpm: number; revenue: number}>;
+            };
+            if (!adRes.ok) {
+              setAdsterraState({
+                configured: Boolean(adData.configured),
+                loading: false,
+                error: adData.error || 'Could not load Adsterra stats.',
+              });
+            } else {
+              setAdsterraState({
+                configured: Boolean(adData.configured),
+                loading: false,
+                startDate: adData.startDate,
+                finishDate: adData.finishDate,
+                totals: adData.totals,
+                daily: adData.daily,
+              });
+            }
+          } catch {
+            setAdsterraState({
+              configured: false,
+              loading: false,
+              error: 'Unable to reach Adsterra stats route.',
+            });
+          }
         } else {
           setSummary(aggregateAnalytics(loadLocalEvents(), activeRange));
+          setAdsterraState({configured: false, loading: false});
         }
       } catch {
         setStatsError('Could not load analytics right now. Try refreshing.');
@@ -698,6 +753,102 @@ export function AdminPage({catalog, tmdbLive}: AdminPageProps) {
           <p className="py-4 text-sm text-slate-500 dark:text-[#AAB6C8]">
             No watch-time sessions recorded in this time range yet.
           </p>
+        )}
+      </section>
+
+      {/* Live Adsterra Revenue & Impressions (Server-side X-API-Key) */}
+      <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0D1422] p-6 shadow-md space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <DollarSign className="h-4 w-4 text-[#20D99A]" aria-hidden="true" />
+            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+              Adsterra Account Earnings
+            </h2>
+          </div>
+          <span className="text-xs font-medium text-slate-500 dark:text-[#AAB6C8]">
+            {adsterraState.configured
+              ? adsterraState.startDate && adsterraState.finishDate
+                ? `${adsterraState.startDate} → ${adsterraState.finishDate}`
+                : 'Connected via server API key'
+              : 'Server API key not set'}
+          </span>
+        </div>
+
+        {adsterraState.loading ? (
+          <p className="py-4 text-sm text-slate-500 dark:text-[#AAB6C8]">
+            Loading live Adsterra stats…
+          </p>
+        ) : adsterraState.error ? (
+          <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-700 dark:text-red-300">
+            {adsterraState.error}
+          </div>
+        ) : !adsterraState.configured ? (
+          <div className="rounded-xl border border-dashed border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#141F32]/50 p-4 text-xs leading-relaxed text-slate-600 dark:text-[#AAB6C8]">
+            To see live Adsterra revenue, impressions, clicks, CTR, and CPM here, add{' '}
+            <code className="rounded bg-slate-200 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[11px]">
+              ADSTERRA_API_KEY
+            </code>{' '}
+            (and optional{' '}
+            <code className="rounded bg-slate-200 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[11px]">
+              ADSTERRA_DOMAIN_ID
+            </code>
+            ) in your server environment secrets (<strong>Settings → Secrets</strong>) — the key stays strictly server-side and is never exposed in browser code.
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {[
+                {label: 'Revenue', value: `$${(adsterraState.totals?.revenue ?? 0).toFixed(4)}`, icon: DollarSign, color: 'text-[#20D99A]'},
+                {label: 'Impressions', value: String(adsterraState.totals?.impressions ?? 0), icon: Eye, color: 'text-[#00E5FF]'},
+                {label: 'Clicks', value: String(adsterraState.totals?.clicks ?? 0), icon: MousePointerClick, color: 'text-[#8758FF]'},
+                {label: 'CTR', value: `${(adsterraState.totals?.ctr ?? 0).toFixed(2)}%`, icon: Activity, color: 'text-amber-400'},
+                {label: 'Avg CPM', value: `$${(adsterraState.totals?.cpm ?? 0).toFixed(3)}`, icon: BarChart3, color: 'text-rose-400'},
+              ].map(({label, value, icon: Icon, color}) => (
+                <div key={label} className="rounded-xl bg-slate-50 dark:bg-[#141F32]/70 p-3.5">
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-[#AAB6C8]">
+                    <span>{label}</span>
+                    <Icon className={`h-3.5 w-3.5 ${color}`} aria-hidden="true" />
+                  </div>
+                  <p className="mt-1.5 font-display text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
+                    {value}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {adsterraState.daily && adsterraState.daily.length > 0 ? (
+              <div className="overflow-x-auto pt-2">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-[#AAB6C8]">
+                      <th className="py-2 pr-4 font-semibold">Date</th>
+                      <th className="py-2 pr-4 font-semibold text-right">Impressions</th>
+                      <th className="py-2 pr-4 font-semibold text-right">Clicks</th>
+                      <th className="py-2 pr-4 font-semibold text-right">CTR</th>
+                      <th className="py-2 pr-4 font-semibold text-right">CPM</th>
+                      <th className="py-2 font-semibold text-right">Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adsterraState.daily.slice(0, 14).map((row) => (
+                      <tr key={row.date} className="border-b border-slate-100 dark:border-white/5 text-slate-800 dark:text-slate-100">
+                        <td className="py-2 pr-4 font-mono">{row.date}</td>
+                        <td className="py-2 pr-4 font-mono tabular-nums text-right">{row.impressions}</td>
+                        <td className="py-2 pr-4 font-mono tabular-nums text-right">{row.clicks}</td>
+                        <td className="py-2 pr-4 font-mono tabular-nums text-right">{row.ctr.toFixed(2)}%</td>
+                        <td className="py-2 pr-4 font-mono tabular-nums text-right">${row.cpm.toFixed(3)}</td>
+                        <td className="py-2 font-mono tabular-nums text-right text-[#20D99A]">${row.revenue.toFixed(4)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 dark:text-[#AAB6C8]">
+                No Adsterra impressions recorded yet for this date range.
+              </p>
+            )}
+          </>
         )}
       </section>
 

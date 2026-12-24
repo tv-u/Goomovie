@@ -1,9 +1,11 @@
 import {Bookmark, BookmarkCheck, ChevronRight, Play} from 'lucide-react';
 import {useState} from 'react';
+import {BannerAd} from '../components/BannerAd';
 import {MediaCard} from '../components/MediaCard';
 import {PosterArtwork} from '../components/PosterArtwork';
 import {COUNTRY_LABELS, getGenreSlug} from '../data/catalog';
 import {buildFrameXTVEmbedUrl} from '../lib/framextv';
+import {buildMediaLongTailKeywords} from '../lib/seoKeywords';
 import type {MediaItem} from '../types';
 
 interface DetailsPageProps {
@@ -199,6 +201,8 @@ export function DetailsPage({
               </p>
             </div>
           )}
+
+          <BannerAd slotId={`details-${item.id}`} className="mx-0 max-w-[500px] items-start px-0" />
         </div>
       </div>
 
@@ -266,6 +270,24 @@ export function DetailsPage({
           </div>
         </section>
       )}
+      {/* Related Long-Tail Topics (SEO Crawlability) */}
+      <section className="space-y-3 border-t border-slate-200 dark:border-white/10 pt-8">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[#AAB6C8]">
+          Related Search Topics
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {buildMediaLongTailKeywords(item).map((kw) => (
+            <button
+              key={kw}
+              type="button"
+              onClick={() => onNavigate(`/search?q=${encodeURIComponent(item.title)}`)}
+              className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-[#0D1422] px-2.5 py-1 text-[11px] text-slate-600 dark:text-[#AAB6C8] hover:border-[#00E5FF]/50 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+            >
+              {kw}
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

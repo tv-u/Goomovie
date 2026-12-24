@@ -1,5 +1,17 @@
 import type {MediaItem} from '../types';
+import {buildMediaLongTailKeywords} from './seoKeywords';
 import {withBasePath} from './router';
+
+export const PRIMARY_SITE_ORIGIN = 'https://goomovie.pages.dev';
+
+function resolveCanonicalOrigin(): string {
+  if (typeof window === 'undefined') return PRIMARY_SITE_ORIGIN;
+  const host = window.location.hostname.toLowerCase();
+  if (host.endsWith('.github.io')) {
+    return window.location.origin;
+  }
+  return PRIMARY_SITE_ORIGIN;
+}
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector<HTMLMetaElement>(selector);
@@ -33,17 +45,6 @@ function setJsonLd(data: Record<string, unknown>) {
   el.textContent = JSON.stringify(data);
 }
 
-function buildLongTailKeywords(item: MediaItem): string {
-  const base = [
-    `${item.title} ${item.year || ''} TMDB ${item.id}`.trim(),
-    `${item.title} ${item.mediaType === 'tv' ? 'episodes season guide' : 'movie details'}`,
-    ...item.genres.slice(0, 3).map((g) => `${g.toLowerCase()} ${item.category} ${item.year || ''}`.trim()),
-    `${item.country} ${item.category} catalog`,
-    ...(item.audioTags || []).map((a) => `${item.title} ${a} audio info`),
-  ];
-  return base.filter(Boolean).join(', ');
-}
-
 export function updateSEO(params: {
   title: string;
   description: string;
@@ -54,12 +55,16 @@ export function updateSEO(params: {
   type?: 'website' | 'video.movie' | 'video.tv_show';
   mediaItem?: MediaItem;
   breadcrumbs?: {name: string; url: string}[];
+  noindex?: boolean;
 }) {
-  const origin = window.location.origin;
-  const siteRoot = `${origin}${withBasePath('/')}`.replace(/\/+$/, '');
-  const fullUrl = params.path
-    ? `${origin}${withBasePath(params.path)}`
-    : `${origin}${window.location.pathname}`;
+  const origin = resolveCanonicalOrigin();
+  const isLegacySubpath =
+    typeof window !== 'undefined' && window.location.hostname.toLowerCase().endsWith('.github.io');
+  const cleanAppPath = (params.path || (typeof window !== 'undefined' ? window.location.pathname : '/')).replace(/\/+$/, '') || '/';
+  const siteRoot = isLegacySubpath ? `${origin}${withBasePath('/')}`.replace(/\/+$/, '') : PRIMARY_SITE_ORIGIN;
+  const fullUrl = isLegacySubpath
+    ? `${origin}${withBasePath(cleanAppPath)}`
+    : `${PRIMARY_SITE_ORIGIN}${cleanAppPath === '/' ? '/' : cleanAppPath}`;
   const fullTitle = `${params.title} | GOOGOO MOVIES`;
 
   if (params.lang) {
@@ -68,23 +73,31 @@ export function updateSEO(params: {
 
   document.title = fullTitle;
   setMeta('meta[name="description"]', 'name', 'description', params.description);
-  setMeta('meta[name="robots"]', 'name', 'robots', 'index, follow, max-image-preview:large');
+  setMeta(
+    'meta[name="robots"]',
+    'name',
+    'robots',
+    params.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+  );
   setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
   setMeta('meta[property="og:description"]', 'property', 'og:description', params.description);
   setMeta('meta[property="og:type"]', 'property', 'og:type', params.type ?? 'website');
   setMeta('meta[property="og:url"]', 'property', 'og:url', fullUrl);
+  setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', fullUrl);
   setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
   setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', params.description);
   setCanonical(fullUrl);
 
-  const kw = params.keywords || (params.mediaItem ? buildLongTailKeywords(params.mediaItem) : '');
+  const kwList = params.mediaItem ? buildMediaLongTailKeywords(params.mediaItem) : [];
+  const kw = params.keywords || kwList.join(', ');
   if (kw) {
     setMeta('meta[name="keywords"]', 'name', 'keywords', kw);
   }
 
-  if (params.image && /^https?:\/\//.test(params.image)) {
-    setMeta('meta[property="og:image"]', 'property', 'og:image', params.image);
-    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', params.image);
+  const ogImage = params.image || params.mediaItem?.backdrop || params.mediaItem?.poster || '';
+  if (ogImage && /^https?:\/\//.test(ogImage)) {
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
   }
 
   if (params.mediaItem) {
@@ -96,8 +109,12 @@ export function updateSEO(params: {
           '@type': item.mediaType === 'tv' ? 'TVSeries' : 'Movie',
           name: item.title,
           description: item.overview,
-          datePublished: item.releaseDate || String(item.year),
+          datePublished: item.releaseDate || (item.year > 0 ? String(item.year) : undefined),
           genre: item.genres,
+          keywords: kwList.join(', '),
+          inLanguage: item.language || 'en',
+          countryOfOrigin: item.country ? {'@type': 'Country', name: item.country} : undefined,
+          image: ogImage || undefined,
           identifier: `TMDB:${item.id}`,
           url: fullUrl,
           ...(item.rating !== null
@@ -123,7 +140,12 @@ export function updateSEO(params: {
             {
               '@type': 'ListItem',
               position: 2,
-              name: item.category === 'anime' ? 'Anime' : item.mediaType === 'tv' ? 'TV Series' : 'Movies',
+              name:
+                item.category === 'anime'
+                  ? 'Anime'
+                  : item.mediaType === 'tv'
+                    ? 'TV Series'
+                    : 'Movies',
               item: `${siteRoot}/${item.category === 'anime' ? 'anime' : item.mediaType === 'tv' ? 'tv' : 'movies'}`,
             },
             {
@@ -136,7 +158,7 @@ export function updateSEO(params: {
         },
       ],
     });
-  } else {
+  } else if (!params.noindex) {
     setJsonLd({
       '@context': 'https://schema.org',
       '@type': 'WebSite',

@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /search
+Disallow: /admin
 
+Sitemap: https://goomovie.pages.dev/sitemap-index.xml
 Sitemap: https://goomovie.pages.dev/sitemap.xml
+Sitemap: https://goomovie.pages.dev/sitemap-movies.xml
+Sitemap: https://goomovie.pages.dev/sitemap-tv.xml
+Sitemap: https://goomovie.pages.dev/sitemap-anime.xml
+Sitemap: https://goomovie.pages.dev/sitemap-industries.xml

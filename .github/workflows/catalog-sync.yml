@@ -26,9 +26,10 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_API_KEY_2: ${{ secrets.TMDB_API_KEY_2 }}
           TMDB_SYNC_PAGES: '3'
-          SITE_URL: ${{ vars.SITE_URL || 'https://tv-u.github.io/Goomovie' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://goomovie.pages.dev' }}
         run: |
           node scripts/sync-tmdb.mjs
+          node scripts/enrich-seo-keywords.mjs
           node scripts/validate-catalog.mjs
           node scripts/generate-sitemap.mjs
 
@@ -49,6 +50,7 @@ jobs:
 
       - name: Deploy updated site to GitHub Pages
         if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main

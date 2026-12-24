@@ -3,20 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>GOOGOO MOVIES – Movies, TV Series, Anime & K-Drama Hub</title>
+    <meta name="google-site-verification" content="r4qiBWvH6r8g4r5B7QDJDwdewlm9aCNhUoaNleV1soA" />
+    <title>GOOGOO MOVIES – Movies, TV Series, Anime &amp; K-Drama Hub</title>
     <meta
       name="description"
-      content="Discover worldwide movies, TV shows, anime, and K-dramas with TMDB metadata, frameXTV embedded playback, watchlist sync, and smart search on GOOGOO MOVIES."
+      content="Discover worldwide movies, TV shows, anime, and K-dramas with TMDB metadata, frameXTV playback, watchlist sync, and smart search on GOOGOO MOVIES."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://goomovie.pages.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GOOGOO MOVIES" />
-    <meta property="og:title" content="GOOGOO MOVIES – Movies, TV Series, Anime & K-Drama Hub" />
+    <meta property="og:url" content="https://goomovie.pages.dev/" />
+    <meta property="og:title" content="GOOGOO MOVIES – Movies, TV Series, Anime &amp; K-Drama Hub" />
     <meta
       property="og:description"
-      content="Discover worldwide movies, TV shows, anime, and K-dramas with TMDB metadata, frameXTV embedded playback, watchlist sync, and smart search."
+      content="Discover worldwide movies, TV shows, anime, and K-dramas with TMDB metadata, frameXTV playback, watchlist sync, and smart search."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GOOGOO MOVIES – Movies, TV Series, Anime & K-Drama Hub" />
+    <meta name="twitter:url" content="https://goomovie.pages.dev/" />
+    <meta name="twitter:title" content="GOOGOO MOVIES – Movies, TV Series, Anime &amp; K-Drama Hub" />
     <meta
       name="twitter:description"
       content="Discover worldwide movies, TV shows, anime, and K-dramas with TMDB metadata, frameXTV playback, and watchlist tracking."
@@ -32,6 +37,9 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="%BASE_URL%sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="dns-prefetch" href="https://bancadeltempoidea.org" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
@@ -59,22 +67,34 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "GOOGOO MOVIES",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "All",
-        "description": "Entertainment discovery and streaming hub featuring worldwide movies, TV series, anime, K-dramas, watch history, and frameXTV player integration.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "GOOGOO MOVIES",
+            "url": "https://goomovie.pages.dev/",
+            "applicationCategory": "EntertainmentApplication",
+            "operatingSystem": "All",
+            "description": "Entertainment discovery and streaming hub featuring worldwide movies, TV series, anime, K-dramas, 158 global cinema industries, watch history, and frameXTV player integration.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "GOOGOO MOVIES",
+            "url": "https://goomovie.pages.dev/",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://goomovie.pages.dev/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
-      <link rel="preconnect" href="https://image.tmdb.org" crossorigin="">
-    <link rel="dns-prefetch" href="https://image.tmdb.org">
-    <meta name="google-site-verification" content="r4qiBWvH6r8g4r5B7QDJDwdewlm9aCNhUoaNleV1soA" />
-</head>
+  </head>
   <body class="bg-[#070B14] text-white antialiased selection:bg-[#00A8FF]/35 selection:text-white">
     <div id="root"></div>
     <noscript>
@@ -83,5 +103,17 @@
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
+    <script data-cfasync="false">
+      // Load Adsterra Social Bar directly on all public pages (skipped only on /admin)
+      (function () {
+        var p = (window.location.pathname || '').toLowerCase();
+        if (p === '/admin' || p.endsWith('/admin') || p.indexOf('/admin/') !== -1) return;
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.setAttribute('data-cfasync', 'false');
+        s.src = 'https://bancadeltempoidea.org/14/0e3cb27a0899e4b6a1e566d754eecb9a';
+        document.body.appendChild(s);
+      })();
+    </script>
   </body>
 </html>

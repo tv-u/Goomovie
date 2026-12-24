@@ -1,5 +1,6 @@
 import {ArrowLeft, Bookmark, BookmarkCheck} from 'lucide-react';
 import {useCallback, useEffect, useMemo, useRef} from 'react';
+import {BannerAd} from '../components/BannerAd';
 import {FrameXTVPlayer} from '../components/FrameXTVPlayer';
 import {MediaCard} from '../components/MediaCard';
 import {recordWatchTime} from '../lib/analytics';
@@ -255,6 +256,8 @@ export function WatchPage({
           )}
         </div>
       )}
+
+      <BannerAd slotId={`watch-${tmdbId}`} className="py-1" />
 
       {similar.length > 0 && (
         <section className="space-y-4 border-t border-slate-200 dark:border-white/10 pt-8">

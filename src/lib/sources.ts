@@ -28,12 +28,16 @@ export function pickNextMonetagDirectLink(): string {
   }
 }
 
+const SESSION_AD_TTL_MS = 30 * 60 * 1000;
+
 export function hasSeenSessionAd(sessionKey: string): boolean {
   try {
     const raw = window.sessionStorage.getItem(SESSION_AD_KEY);
     if (!raw) return false;
     const seen = JSON.parse(raw) as Record<string, number>;
-    return Boolean(seen[sessionKey]);
+    const ts = seen[sessionKey];
+    if (!ts) return false;
+    return Date.now() - ts < SESSION_AD_TTL_MS;
   } catch {
     return false;
   }

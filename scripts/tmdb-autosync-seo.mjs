@@ -3,8 +3,7 @@ import path from 'node:path';
 import {getTmdbKeys, tmdbGetJson} from './tmdb-client.mjs';
 
 const root = process.cwd();
-const ORIGIN = 'https://tv-u.github.io';
-const BASE = '/Goomovie';
+const SITE_URL = (process.env.SITE_URL || 'https://goomovie.pages.dev').replace(/\/+$/, '');
 const keys = getTmdbKeys();
 const PAGES_PER_FEED = Math.min(20, Math.max(1, Number(process.env.TMDB_SYNC_PAGES || 5)));
 
@@ -37,6 +36,27 @@ const GENRE_MAP = {
   10767: 'Talk',
   10768: 'War & Politics',
 };
+
+const LANG_LABELS = {
+  en: 'English', hi: 'Hindi', te: 'Telugu', ta: 'Tamil', ml: 'Malayalam', kn: 'Kannada',
+  bn: 'Bengali', mr: 'Marathi', pa: 'Punjabi', gu: 'Gujarati', ja: 'Japanese', ko: 'Korean',
+  zh: 'Chinese', es: 'Spanish', fr: 'French', de: 'German', tr: 'Turkish', it: 'Italian',
+};
+
+function buildLongTailKeywords({title, year, tmdbId, category, mediaType, genres, language, country}) {
+  const yr = year ? String(year) : '';
+  const langName = LANG_LABELS[language] || String(language || 'en').toUpperCase();
+  const kindWord = category === 'anime' ? 'anime' : mediaType === 'tv' ? 'web series TV show' : 'movie';
+  const topGenres = Array.isArray(genres) ? genres.slice(0, 3) : [];
+  const raw = [
+    `${title} ${yr} TMDB ${tmdbId}`.replace(/\s+/g, ' ').trim(),
+    `${title} ${yr} ${kindWord} synopsis cast guide`.replace(/\s+/g, ' ').trim(),
+    `${title} ${langName} ${mediaType === 'tv' ? 'episode list' : 'release date rating'}`.trim(),
+    topGenres[0] ? `best ${langName} ${topGenres[0].toLowerCase()} ${category} ${yr}`.replace(/\s+/g, ' ').trim() : '',
+    `${country || 'World'} ${category} ${yr} catalog`.replace(/\s+/g, ' ').trim(),
+  ].filter(Boolean);
+  return [...new Set(raw)];
+}
 
 const slugify = (s) =>
   String(s || 'item')
@@ -123,11 +143,23 @@ for (const [ep, kind, extra, pages] of FEEDS) {
       (r.original_language === 'ja' ||
         (Array.isArray(r.origin_country) && r.origin_country.includes('JP')));
     const category = isAnime ? 'anime' : kind;
-    const permalink = `${BASE}/${category}/${r.id}-${cleanSlug}${yearSuffix}`;
+    const permalink = `/${category}/${r.id}-${cleanSlug}${yearSuffix}`;
     const country =
       Array.isArray(r.origin_country) && r.origin_country[0]
         ? String(r.origin_country[0]).toUpperCase()
         : String(extra.with_origin_country || r.original_language || 'US').toUpperCase();
+    const language = String(r.original_language || 'en').toLowerCase();
+    const genres = genreIds.map((g) => GENRE_MAP[g]).filter(Boolean);
+    const seoKeywords = buildLongTailKeywords({
+      title,
+      year,
+      tmdbId: r.id,
+      category,
+      mediaType: kind,
+      genres,
+      language,
+      country,
+    });
 
     map.set(`${kind}-${r.id}`, {
       id: `${kind}-${r.id}`,
@@ -137,12 +169,13 @@ for (const [ep, kind, extra, pages] of FEEDS) {
       title,
       slug: cleanSlug,
       permalink,
-      canonical: `${ORIGIN}${permalink}`,
+      canonical: `${SITE_URL}${permalink}`,
       year,
       overview: r.overview || '',
-      genres: genreIds.map((g) => GENRE_MAP[g]).filter(Boolean),
+      genres,
+      seoKeywords,
       country,
-      language: String(r.original_language || 'en').toLowerCase(),
+      language,
       popularity: Number(r.popularity || 0),
       vote_average: Number(r.vote_average || 0),
       poster_path: r.poster_path || null,

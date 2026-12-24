@@ -9,6 +9,7 @@ import {
   Star,
 } from 'lucide-react';
 import {Fragment, useEffect, useMemo, useState} from 'react';
+import {BannerAd} from '../components/BannerAd';
 import {LazyRail} from '../components/LazyRail';
 import {MediaCard} from '../components/MediaCard';
 import {HERO_BACKDROP} from '../data/catalog';
@@ -402,6 +403,10 @@ export function HomePage({
                   mediaItem={byId.get(banner.mediaId)}
                   onNavigate={onNavigate}
                 />
+              )}
+
+              {(rail.number === '02' || rail.number === '08') && (
+                <BannerAd slotId={`home-rail-${rail.number}`} className="my-2" />
               )}
             </Fragment>
           );

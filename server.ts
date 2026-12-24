@@ -1059,7 +1059,12 @@ async function startServer() {
   app.get('/api/admin/status', (_req: Request, res: Response) => {
     const envConfigured = isEnvAdminConfigured();
     const claimed = Boolean(loadClaimedAdmin());
-    res.json({envConfigured, claimed, ready: envConfigured || claimed});
+    res.json({
+      envConfigured,
+      claimed,
+      ready: envConfigured || claimed,
+      adsterraConfigured: Boolean(process.env.ADSTERRA_API_KEY?.trim()),
+    });
   });
 
   app.post('/api/admin/setup', (req: Request, res: Response) => {
@@ -1175,6 +1180,179 @@ async function startServer() {
       source: 'server',
       summary: aggregateServerAnalytics(analyticsEvents, range),
     });
+  });
+
+  // Protected Adsterra Publisher API v3 proxy (strictly server-side X-API-Key)
+  const adsterraStatsCache = new Map<string, {expiresAt: number; payload: Record<string, unknown>}>();
+  const ADSTERRA_CACHE_TTL_MS = 2 * 60 * 1000;
+
+  function formatUtcDate(ms: number): string {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
+
+  function rangeToAdsterraDates(range: AnalyticsRange): {startDate: string; finishDate: string} {
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    const finishDate = formatUtcDate(now);
+    const daysBack =
+      range === '24h'
+        ? 1
+        : range === '3d'
+          ? 3
+          : range === '7d'
+            ? 7
+            : range === '1m'
+              ? 30
+              : range === '3m'
+                ? 90
+                : range === '6m'
+                  ? 180
+                  : 365;
+    return {
+      startDate: formatUtcDate(now - daysBack * day),
+      finishDate,
+    };
+  }
+
+  app.get('/api/admin/adsterra/stats', async (req: Request, res: Response) => {
+    const session = verifyBearerSession(req);
+    if (!session) {
+      res.status(401).json({error: 'Unauthorized. Please sign in.'});
+      return;
+    }
+
+    const apiKey = (process.env.ADSTERRA_API_KEY || '').trim();
+    res.setHeader('Cache-Control', 'no-store');
+    if (!apiKey) {
+      res.json({
+        configured: false,
+        message: 'Add ADSTERRA_API_KEY in server secrets to view live Adsterra revenue and impressions.',
+      });
+      return;
+    }
+
+    const allowedRanges = new Set<AnalyticsRange>([
+      '24h',
+      '3d',
+      '7d',
+      '1m',
+      '3m',
+      '6m',
+      '1y',
+      'all',
+    ]);
+    const rawRange = typeof req.query.range === 'string' ? req.query.range : '7d';
+    const range: AnalyticsRange = allowedRanges.has(rawRange as AnalyticsRange)
+      ? (rawRange as AnalyticsRange)
+      : '7d';
+
+    const cacheKey = `${range}:${(process.env.ADSTERRA_DOMAIN_ID || '').trim()}`;
+    const cached = adsterraStatsCache.get(cacheKey);
+    if (cached && Date.now() < cached.expiresAt) {
+      res.json(cached.payload);
+      return;
+    }
+
+    const {startDate, finishDate} = rangeToAdsterraDates(range);
+    const url = new URL('https://api3.adsterratools.com/publisher/stats.json');
+    url.searchParams.set('start_date', startDate);
+    url.searchParams.set('finish_date', finishDate);
+    url.searchParams.set('group_by', 'date');
+
+    const domainId = (process.env.ADSTERRA_DOMAIN_ID || '').trim();
+    if (/^\d{1,12}$/.test(domainId)) {
+      url.searchParams.set('domain', domainId);
+    }
+
+    try {
+      const response = await fetch(url.toString(), {
+        headers: {
+          Accept: 'application/json',
+          'X-API-Key': apiKey,
+        },
+        signal: AbortSignal.timeout(10000),
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        res.status(502).json({
+          configured: true,
+          error: 'Adsterra rejected the API key. Check ADSTERRA_API_KEY in your Adsterra account (Settings > API).',
+        });
+        return;
+      }
+      if (response.status === 429) {
+        res.status(429).json({
+          configured: true,
+          error: 'Adsterra API rate limit reached. Try again in a moment.',
+        });
+        return;
+      }
+      if (!response.ok) {
+        res.status(502).json({
+          configured: true,
+          error: 'Unable to fetch stats from Adsterra right now.',
+        });
+        return;
+      }
+
+      const json = (await response.json()) as {items?: Array<Record<string, unknown>>} | Array<Record<string, unknown>>;
+      const rawItems = Array.isArray(json)
+        ? json
+        : Array.isArray(json?.items)
+          ? json.items
+          : [];
+
+      let impressions = 0;
+      let clicks = 0;
+      let revenue = 0;
+
+      const daily = rawItems
+        .map((row) => {
+          const imp = Number(row.impression ?? row.impressions ?? 0) || 0;
+          const clk = Number(row.clicks ?? row.click ?? 0) || 0;
+          const rev = Number(row.revenue ?? 0) || 0;
+          const cpm = Number(row.cpm ?? 0) || (imp > 0 ? (rev / imp) * 1000 : 0);
+          const ctr = Number(row.ctr ?? 0) || (imp > 0 ? (clk / imp) * 100 : 0);
+          impressions += imp;
+          clicks += clk;
+          revenue += rev;
+          return {
+            date: String(row.date || '').slice(0, 10),
+            impressions: Math.round(imp),
+            clicks: Math.round(clk),
+            ctr: Number(ctr.toFixed(2)),
+            cpm: Number(cpm.toFixed(3)),
+            revenue: Number(rev.toFixed(4)),
+          };
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const payload = {
+        configured: true,
+        range,
+        startDate,
+        finishDate,
+        totals: {
+          impressions: Math.round(impressions),
+          clicks: Math.round(clicks),
+          ctr: impressions > 0 ? Number(((clicks / impressions) * 100).toFixed(2)) : 0,
+          cpm: impressions > 0 ? Number(((revenue / impressions) * 1000).toFixed(3)) : 0,
+          revenue: Number(revenue.toFixed(4)),
+        },
+        daily,
+      };
+
+      adsterraStatsCache.set(cacheKey, {
+        expiresAt: Date.now() + ADSTERRA_CACHE_TTL_MS,
+        payload,
+      });
+      res.json(payload);
+    } catch {
+      res.status(502).json({
+        configured: true,
+        error: 'Network error while connecting to Adsterra API.',
+      });
+    }
   });
 
   const isProd = process.env.NODE_ENV === 'production';

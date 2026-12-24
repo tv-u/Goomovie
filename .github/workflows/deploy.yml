@@ -21,7 +21,7 @@ jobs:
       GITHUB_PAGES: 'true'
       VITE_BASE_PATH: '/Goomovie/'
       VITE_STATIC_HOST: 'true'
-      SITE_URL: 'https://tv-u.github.io/Goomovie'
+      SITE_URL: 'https://goomovie.pages.dev'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {BackToTop} from './components/BackToTop';
+import {BannerAd} from './components/BannerAd';
 import {Footer} from './components/Footer';
 import {Header} from './components/Header';
 import {OfflineIndicator} from './components/OfflineIndicator';
@@ -505,6 +506,7 @@ export default function App() {
       description: d,
       path: stripBasePath(window.location.pathname),
       lang: prefs.uiLang,
+      noindex: route.name === 'admin' || route.name === 'search',
     });
   }, [route, catalog, prefs.uiLang]);
 
@@ -835,6 +837,11 @@ export default function App() {
         onChangeLang={(uiLang) => handleUpdatePrefs({uiLang})}
       />
       <main className="flex-1">{content}</main>
+      {route.name !== 'admin' && (
+        <div className="mx-auto w-full max-w-[1440px] px-4 pt-4">
+          <BannerAd slotId="global-footer" />
+        </div>
+      )}
       <Footer
         theme={prefs.theme}
         uiLang={prefs.uiLang}

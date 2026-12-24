@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_URL = (process.env.SITE_URL || 'https://tv-u.github.io/Goomovie').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://goomovie.pages.dev').replace(/\/+$/, '');
 const DATA_DIR = path.resolve('public/data');
 const TODAY = new Date().toISOString().slice(0, 10);
 
